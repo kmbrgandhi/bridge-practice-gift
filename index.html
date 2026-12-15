@@ -15,7 +15,8 @@
 --card:#fdfdfb;--cink:#16181b;--red:#c8102e;
 --paper:light-dark(#ffffff,#122219);--ink:light-dark(#16181b,#e9efe9);--mute:light-dark(#5a625d,#a8b5ad);
 --gold:#f2c14e;--line:light-dark(#dfe4e0,#24392d);--ok:light-dark(#11734b,#5fd39a);--bad:light-dark(#b3261e,#ff8a80);
---series:light-dark(#11734b,#36a873);--btn:light-dark(#f6f8f6,#1a2d22);--btnh:light-dark(#e9f3ed,#21402f);--rs:light-dark(#c8102e,#ff7b7b)}
+--series:light-dark(#11734b,#36a873);--accent:light-dark(#0f5c3d,#5fd39a);
+--lv1:light-dark(#257de0,#338ced);--lv2:light-dark(#f47230,#e76624);--lv3:light-dark(#00b894,#00a888);--lv4:light-dark(#f2a600,#d28e05);--btn:light-dark(#f6f8f6,#1a2d22);--btnh:light-dark(#e9f3ed,#21402f);--rs:light-dark(#c8102e,#ff7b7b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -63,10 +64,12 @@ label.tog input{width:20px;height:20px;accent-color:var(--gold)}
 .grid button.r{color:var(--rs)}
 .grid button:hover:not(:disabled),.calls button:hover:not(:disabled){border-color:var(--felt);background:var(--btnh)}
 .grid button:disabled,.calls button:disabled{opacity:.35;cursor:default}
-.calls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-top:8px}
+.calls{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-top:8px}
 .calls .pass{background:light-dark(#e3f2e8,#163a28)}
 .calls .dbl{background:#b3261e;border-color:#b3261e;color:#fff;font-size:17px}
 .calls .rdbl{background:#1f5fa8;border-color:#1f5fa8;color:#fff;font-size:17px}
+@media (max-width:430px){.calls .dbl,.calls .rdbl{font-size:16px;padding:0 2px}}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:4px;vertical-align:middle;white-space:nowrap}
 .grid .pick,.calls .pick{outline:3px solid var(--gold);opacity:1!important}
 .grid .best,.calls .best{background:light-dark(#dff3e8,#174b33)!important;border-color:var(--ok)!important;color:var(--ink)!important;opacity:1!important}
 .fb{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:none}
@@ -82,7 +85,7 @@ details.tip summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;
 .pbtn{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer}
 .grp h3{font:700 17px/1.3 "Source Sans 3",sans-serif;margin:18px 0 2px}
 .dr{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
-.dr input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--felt);flex:none}
+.dr input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent);flex:none}
 .dr>span>b{display:block}
 .dr>span>span{display:block;color:var(--mute);font-size:14px}
 .dr em{display:block;font-style:normal;font-size:13px;color:var(--bad)}
@@ -117,12 +120,18 @@ table.rec tr.all td{font-weight:700}
 .chart{position:relative;margin-top:4px}
 .chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
 .chart text{font:13px "Source Sans 3",sans-serif;fill:var(--mute)}
+.chart text.lab{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.chart svg:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--ink);margin:2px 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.tt b{font-size:15px;margin:0 4px}.chart .tt svg{display:inline-block;width:16px;height:10px;vertical-align:middle;overflow:visible}
 .tt{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));display:none;z-index:2}
 .qopts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0}
 /* full auctions */
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
 .seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;cursor:pointer;background:var(--btn)}
-.seg input{width:18px;height:18px;accent-color:var(--felt)}
+.seg input{width:18px;height:18px;accent-color:var(--accent)}
+.seg label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
 .steps{list-style:none;padding:0;margin:8px 0 0}
 .steps>li{border-top:1px solid var(--line);padding:10px 0}
 .steps .sw{font-weight:700;margin:0}
@@ -143,20 +152,20 @@ footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
 <header>
   <h1>Bridge practice</h1>
   <nav role="tablist" aria-label="Sections">
-    <button id="t-practice" role="tab" aria-selected="true">Practice</button>
-    <button id="t-drills" role="tab" aria-selected="false">Drills</button>
-    <button id="t-quiz" role="tab" aria-selected="false">Quiz</button>
-    <button id="t-auction" role="tab" aria-selected="false">Auctions</button>
-    <button id="t-progress" role="tab" aria-selected="false">Progress</button>
-    <button id="t-score" role="tab" aria-selected="false">Scoring</button>
+    <button id="t-practice" role="tab" aria-selected="true" aria-controls="v-practice" tabindex="0">Practice</button>
+    <button id="t-drills" role="tab" aria-selected="false" aria-controls="v-drills" tabindex="-1">Drills</button>
+    <button id="t-quiz" role="tab" aria-selected="false" aria-controls="v-quiz" tabindex="-1">Quiz</button>
+    <button id="t-auction" role="tab" aria-selected="false" aria-controls="v-auction" tabindex="-1">Auctions</button>
+    <button id="t-progress" role="tab" aria-selected="false" aria-controls="v-progress" tabindex="-1">Progress</button>
+    <button id="t-score" role="tab" aria-selected="false" aria-controls="v-score" tabindex="-1">Scoring</button>
   </nav>
 </header>
 
 <main>
-<section id="v-practice">
+<section id="v-practice" role="tabpanel" aria-labelledby="t-practice">
   <div class="bar" id="bar"></div>
   <div class="table">
-    <div class="stats" aria-live="polite">
+    <div class="stats" id="stats" aria-live="polite">
       <span>Correct <b id="s-ok">0</b> of <b id="s-n">0</b></span>
       <span>Streak <b id="s-st">0</b></span>
       <span>Best streak <b id="s-best">0</b></span>
@@ -185,12 +194,13 @@ footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
   </div>
 </section>
 
-<section id="v-drills" hidden>
+<section id="v-drills" role="tabpanel" aria-labelledby="t-drills" hidden>
   <div class="panel" style="margin-top:22px">
     <h2>What to practice</h2>
     <p class="hint">Tick as many drills as you like. Each new hand comes from one of the drills you tick.</p>
     <div class="presets" id="presets"></div>
     <div id="drills"></div>
+    <p class="bad" id="go-msg" role="alert" hidden></p>
     <button class="next" id="go">Start practicing</button>
   </div>
   <div class="panel">
@@ -200,11 +210,11 @@ footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
   </div>
 </section>
 
-<section id="v-quiz" hidden>
+<section id="v-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
   <div class="panel" style="margin-top:22px">
     <h2>Quiz</h2>
     <div id="qnow"></div>
-    <p class="hint">Each quiz deals hands from many drills at one level. You see the answer after each hand, and your score is saved at the end.</p>
+    <p class="hint">Each quiz deals hands from many drills at one level. You see the answer after each hand, and your score is saved at the end. Quiz answers do not count toward your practice totals. If you quit a quiz, nothing from it is saved.</p>
     <div class="qopts"><span>Questions:</span><div class="seg" id="qlen"><label><input type="radio" name="qlen" value="10" checked> 10</label><label><input type="radio" name="qlen" value="20"> 20</label></div></div>
     <div class="qgrid" id="qstart"></div>
   </div>
@@ -214,7 +224,7 @@ footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
   </div>
 </section>
 
-<section id="v-auction" hidden>
+<section id="v-auction" role="tabpanel" aria-labelledby="t-auction" hidden>
   <div class="bar" id="a-bar"></div>
   <div class="table">
     <div class="stats" id="a-stats"></div>
@@ -222,6 +232,7 @@ footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
     <div class="fan" id="a-fan" aria-label="Your hand"></div>
     <div class="line" id="a-line"></div>
     <div class="pts" id="a-pts"></div>
+    <div class="row"><label class="tog"><input type="checkbox" id="a-showpts"> Show my points before I bid</label></div>
   </div>
   <div class="panel">
     <h2 id="a-ask"></h2>
@@ -238,18 +249,19 @@ footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
       <label><input type="radio" name="amode" value="strict"> Stop at my first mistake</label>
     </div>
     <p class="hint" style="margin-top:12px">Kinds of auctions to deal:</p>
+    <div id="a-tnote"></div>
     <div id="a-types"></div>
   </div>
 </section>
 
-<section id="v-progress" hidden>
+<section id="v-progress" role="tabpanel" aria-labelledby="t-progress" hidden>
   <div class="panel" style="margin-top:22px">
     <h2>Your progress</h2>
     <div id="prog"></div>
   </div>
 </section>
 
-<section id="v-score" hidden>
+<section id="v-score" role="tabpanel" aria-labelledby="t-score" hidden>
   <div class="panel" style="margin-top:22px">
     <h2>Duplicate score calculator</h2>
     <p class="hint">Pick the contract and the result. The score updates as you go.</p>
@@ -281,7 +293,9 @@ const red=s=>s==='H'||s==='D',isMaj=s=>s==='H'||s==='S';
 const bt=b=>b==='P'?'Pass':b==='X'?'Double':b==='XX'?'Redouble':b[0]+SYM[b[1]];
 const bidIdx=b=>(+b[0]-1)*5+ST.indexOf(b[1]);
 const rnd=n=>Math.floor(Math.random()*n),coin=(a,b)=>Math.random()<.5?a:b;
-const DEF={sys:'sayc',ask:'1430',texas:true,garbage:false,superAccept:true,gerber:true,jacoby:true,splinter:true,bergen:false,drury:true,inverted:false,michaels:true,unusual:true,negx:true};
+/* Defaults follow the ACBL SAYC booklet (2006): Blackwood, Stayman, Jacoby transfers, super-accepts, Gerber,
+   Jacoby 2NT, Michaels, Unusual 2NT and negative doubles. Everything else is an add-on she can turn on. */
+const DEF={sys:'sayc',ask:'bw',texas:false,garbage:false,superAccept:true,gerber:true,jacoby:true,splinter:false,bergen:false,drury:false,inverted:false,michaels:true,unusual:true,negx:true};
 const ASKN={bw:'Blackwood','1430':'RKCB 1430','3014':'RKCB 3014'};
 
 /* ---------- hands ---------- */
@@ -316,6 +330,11 @@ function supPts(I,t){
   return I.tot+x;
 }
 function R(best,ok,why){return {best,ok:[...new Set([best,...ok])],why:why.filter(Boolean)}}
+const lenPts=I=>S.reduce((a,s)=>a+Math.max(0,I.len[s]-4),0);   /* one point for each card over four in a suit */
+const pts=I=>I.tot+lenPts(I);
+/* a weak two (or a two-level jump overcall) needs a good suit: two of the top three honors or three of the top five */
+const goodSuit=(I,s)=>hon(I,s,3)>=2||hon(I,s,5)>=3;
+const W2RULE='A weak two needs a good suit: two of the top three honors (A, K, Q) or three of the top five (A, K, Q, J, 10).';
 
 /* ---------- opening bids ---------- */
 function oneSuit(I){
@@ -343,12 +362,13 @@ function preempt(I){
   if(tot<5||tot>11)return null;
   const s8=S.find(s=>len[s]>=8);if(s8&&tot<=10)return ['4'+s8,['3'+s8],`With an eight-card suit and a weak hand, preempt at the four level: 4${SYM[s8]}.`];
   const s7=S.find(s=>len[s]===7);if(s7&&tot<=10)return ['3'+s7,[],`With a seven-card suit and a weak hand, preempt at the three level: 3${SYM[s7]}.`];
-  const s6=['S','H','D'].find(s=>len[s]===6);if(s6)return ['2'+s6,[],`With 5–11 HCP and a six-card ${NAME[s6]} suit, open a weak 2${SYM[s6]}.`];
+  const s6=['S','H','D'].find(s=>len[s]===6&&goodSuit(I,s));if(s6)return ['2'+s6,[],`With 5–11 HCP and a good six-card ${NAME[s6]} suit (${cards(I,s6)}), open a weak 2${SYM[s6]}. ${W2RULE}`];
   return null;
 }
 function openSolve(I){
   const {tot,bal,len,shape}=I;
-  if(tot>=22)return {cat:'big',best:'2C',ok:['2C'],why:[`${tot} HCP is 22 or more: open 2♣, the strong, artificial opening. It says nothing about clubs.`]};
+  if(bal&&tot>=25&&tot<=27)return {cat:'big',best:'3N',ok:['3N'],why:['Balanced with 25–27 HCP: open 3NT.','In SAYC, 2NT is 20–21, 3NT is 25–27, and other balanced hands of 22 or more start with 2♣.']};
+  if(tot>=22)return {cat:'big',best:'2C',ok:['2C'],why:[`${tot} HCP is 22 or more: open 2♣, the strong, artificial opening. It says nothing about clubs.`,bal?(tot<=24?'Balanced with 22–24: open 2♣, then rebid 2NT after partner answers.':'Balanced with 28 or more: open 2♣, then rebid 3NT after partner answers.'):null].filter(Boolean)};
   if(bal&&tot>=20&&tot<=21)return {cat:'big',best:'2N',ok:['2N'],why:['Balanced with 20–21 HCP: open 2NT.']};
   if(bal&&tot>=15&&tot<=17){
     const ok=['1N'],why=['Balanced with 15–17 HCP: open 1NT.'];
@@ -375,6 +395,8 @@ function openSolve(I){
   const why=[`With ${tot} HCP you don't have enough to open. Openings at the one level need about 12 HCP.`];
   if(tot>=10)why.push(`Rule of 20: ${tot} + ${shape[0]} + ${shape[1]} = ${r20}, short of 20.`);
   if(len.C===6&&tot>=5)why.push('There is no weak 2♣: in Standard American, 2♣ is the strong opening.');
+  const poor=['S','H','D'].find(s=>len[s]===6&&!goodSuit(I,s));
+  if(poor&&tot>=5&&tot<=11)why.push(`Your ${PL[poor]} (${cards(I,poor)}) are not good enough for a weak two. ${W2RULE}`);
   if(shape[0]>=6&&tot<5)why.push('Too weak even for a preempt, which needs about 5 HCP.');
   return {cat:'pass',best:'P',ok:['P'],why};
 }
@@ -389,6 +411,8 @@ function ntWhy(p){
   if(b==='4N')return `With ${p} HCP (16–17), invite slam: bid 4NT. Here it is a quantitative raise, not Blackwood: partner bids 6NT with a maximum.`;
   return `With ${p} HCP (18 or more), you have at least 33 points together, enough for a small slam: bid 6NT.`;
 }
+/* a six-card major with slam interest opposite 1NT: about 14 or more HCP, or 13 with a singleton or void */
+const slam6=I=>I.tot>=14||(I.tot>=13&&S.some(s=>I.len[s]<=1));
 function ntResp(I,C){
   const {len,tot:p}=I;
   if(len.H>=5&&len.S>=5){
@@ -396,10 +420,11 @@ function ntResp(I,C){
     if(p<=9)return R('2D',['2H'],['Five–five in the majors with invitational values (8–9): transfer to hearts with 2♦, then bid 2♠. Partner chooses the major and the level.']);
     return R('2H',['2D'],[`Five–five in the majors with game values (${p} HCP): transfer to spades with 2♥, then bid 3♥. Partner chooses the major, and you are in game.`]);
   }
-  const M6=['S','H'].find(s=>len[s]>=6);
-  if(M6&&C.texas&&p>=10&&p<=15){
+  const M6=['S','H'].find(s=>len[s]>=6&&len[s==='S'?'H':'S']<=3);
+  if(M6){
     const t=M6==='H'?'4D':'4H',j=M6==='H'?'2D':'2H';
-    return R(t,[j],[`You have ${len[M6]} ${PL[M6]} and ${p} HCP: enough for game but not for slam. Use a Texas transfer: bid ${bt(t)}, and partner bids 4${SYM[M6]}.`,`A Jacoby transfer (${bt(j)}) followed by 4${SYM[M6]} reaches the same contract, so it is also fine.`]);
+    if(slam6(I))return R('3'+M6,[],[`You have ${len[M6]} ${PL[M6]} and ${p} HCP${p<14?' with a singleton or void':''}: enough to think about slam. Jump to 3${SYM[M6]}. In SAYC it shows a six-card or longer suit and slam interest.`,`Partner signs off in 4${SYM[M6]} with a poor hand for slam, or asks for aces with 4NT with a good one.`,C.texas?`A Texas transfer (${bt(t)}) would stop in game, so it is the wrong choice with slam interest.`:null]);
+    if(C.texas&&p>=10)return R(t,[j],[`You have ${len[M6]} ${PL[M6]} and ${p} HCP: enough for game but not for slam. Use a Texas transfer: bid ${bt(t)}, and partner bids 4${SYM[M6]}.`,`A Jacoby transfer (${bt(j)}) followed by 4${SYM[M6]} reaches the same contract, so it is also fine.`]);
   }
   const M5=['S','H'].filter(s=>len[s]>=5);
   if(M5.length){
@@ -408,8 +433,9 @@ function ntResp(I,C){
     const w=[`With five or more ${PL[m]}, use a Jacoby transfer: bid ${bt(j)}, the suit just below ${PL[m]}. Partner must bid 2${SYM[m]}, so the strong hand plays the contract.`];
     if(p<=7)w.push(`Then pass. With ${p} HCP you just want to play 2${SYM[m]}, which is safer than 1NT.`);
     else if(p<=9)w.push(L>=6?`Then raise to 3${SYM[m]} to invite game.`:`Then bid 2NT to invite game. Partner can pass, bid 3NT, or choose ${PL[m]}.`);
-    else if(p<=15)w.push(L>=6?`Then bid 4${SYM[m]}.${C.texas?'':' (Texas transfers are turned off in your conventions.)'}`:`Then bid 3NT. Partner chooses between 3NT and 4${SYM[m]}.`);
-    else w.push(`Then look for slam.${L>=6&&C.texas?' A Texas transfer would sign off in game, so it is the wrong choice here.':''}`);
+    else if(p<=15)w.push(L>=6?`Then bid 4${SYM[m]}.${C.texas?'':' (Texas transfers are turned off in your conventions, so you transfer first and then bid game.)'}`:`Then bid 3NT. Partner chooses between 3NT and 4${SYM[m]}.`);
+    else if(p<=17)w.push(`Then invite slam with 4NT: together you have 31–34 HCP. Partner bids slam with a maximum.`);
+    else w.push(`Then bid slam: with ${p} HCP you have at least 33 together.`);
     return R(j,[],w);
   }
   const M4=['H','S'].filter(s=>len[s]>=4);
@@ -449,37 +475,54 @@ function ntReb(I,x,C){
 }
 
 /* ---------- responding to 1♥ or 1♠ ---------- */
+/* SAYC booklet (2006): 1NT = 6–9; new suit at the two level = 10+ (12+ and game forcing in 2/1);
+   2M = three or more trumps, 6–10 dummy points; 3M = limit raise, 10–11 dummy points; 2NT = Jacoby, 13+;
+   3NT = 15–17 balanced with two trumps; 4M = five trumps, a singleton or void, fewer than 10 HCP. */
 function majResp(I,M,C,passed){
   const {len,tot:p}=I,T=len[M],s=SYM[M],sp=supPts(I,M);
   const short=S.filter(x=>x!==M&&len[x]<=1);
-  const fit=T>=3&&sp>p?`Counting your short suits: ${p} HCP + ${sp-p} = ${sp} support points.`:null;
+  const f21=C.sys==='21'&&!passed,need=f21?12:10;
+  const fit=T>=3&&sp>p?`Counting dummy points: ${p} HCP + ${sp-p} for short suits = ${sp}.`:null;
+  const cand=S.filter(x=>x!==M&&ST.indexOf(x)<ST.indexOf(M)&&len[x]>=(x==='H'?5:4));
   if(T>=5&&short.length&&p<=9)return R('4'+M,[],[`You have ${T} ${PL[M]}, a short suit and ${p} HCP. Jump to 4${s}. This preemptive raise makes it hard for the opponents to find their best contract.`]);
-  if(p<=5&&!(C.bergen&&T>=4&&p>=3))return R('P',[],[`With ${p} HCP, pass. A response promises about 6 points.`]);
+  if((T>=3?sp:p)<=5&&!(C.bergen&&T>=4&&p>=3))return R('P',[],[T>=3?`With ${p} HCP and ${sp} dummy points, pass. A raise needs about 6 dummy points.`:`With ${p} HCP, pass. A response promises about 6 points.`]);
   if(passed&&C.drury&&T>=3&&sp>=10)return R('2C',[],[`You passed, and partner opened in third seat, maybe with a light hand. With ${T} ${PL[M]} and limit-raise values, bid 2♣ (Drury). It shows the raise and lets partner say whether the opening was full or light.`,fit]);
   if(!passed&&C.splinter&&T>=4&&short.length===1&&sp>=13&&p<=15){
     const x=short[0],b=M==='H'&&x==='S'?'3S':'4'+x;
     return R(b,C.jacoby?['2N']:[],[`You have ${T} ${PL[M]}, game values and a ${len[x]?'singleton':'void'} in ${PL[x]}. Show it with a splinter: ${bt(b)}, a double jump in your short suit.`,fit,C.jacoby?'Jacoby 2NT is also fine, but the splinter tells partner more.':null]);
   }
-  if(!passed&&T>=4&&sp>=13&&C.jacoby)return R('2N',[],[`You have ${T} ${PL[M]} and ${sp>p?sp+' support points':p+' HCP'} (13 or more). Bid 2NT (Jacoby): a game-forcing raise. Partner describes their hand next.`,fit,C.splinter&&short.length===1&&p>15?'A splinter is for hands up to about 15 HCP. With more, start with Jacoby 2NT.':null]);
+  if(!passed&&T>=4&&sp>=(C.bergen?13:12)&&C.jacoby)return R('2N',sp===12?['3'+M]:[],[`You have ${T} ${PL[M]} and ${sp} dummy points${sp===12?', enough for game opposite an opening bid':''}. Bid 2NT (Jacoby): a game-forcing raise with four or more trumps. Partner describes their hand next.`,fit,sp===12?`The booklet gives 13 or more for Jacoby 2NT and 10–11 for a limit raise, so with 12 a limit raise (3${s}) is also fine.`:null,C.splinter&&short.length===1&&p>15?'A splinter is for hands up to about 15 HCP. With more, start with Jacoby 2NT.':null]);
   if(T>=4&&C.bergen&&sp<=12){
     const f=v=>v<=6?'3'+M:v<=9?'3C':'3D',b=f(sp);
-    return R(b,[f(p)],[`Bergen raises with four or more ${PL[M]}: 3${s} = 0–6 (preemptive), 3♣ = 7–9, 3♦ = 10–12 (limit raise).`,fit,`You have ${sp} support points, so bid ${bt(b)}.`]);
+    return R(b,[f(p)],[`Bergen raises with four or more ${PL[M]}: 3${s} = 0–6 (preemptive), 3♣ = 7–9, 3♦ = 10–12 (limit raise).`,fit,`You have ${sp} dummy points, so bid ${bt(b)}.`]);
   }
-  if(T>=3&&sp>=10&&(sp<=12||passed)){
-    const ok=[],f21=C.sys==='21'&&T===3&&!passed;
-    if(p<=9)ok.push('2'+M);if(f21)ok.push('1N');
-    return R('3'+M,ok,[`You have ${T} ${PL[M]} and ${sp} support points (10–12). Make a limit raise: 3${s}. Partner bids game with more than a minimum.`,fit,p<=9?`Counting only high-card points (${p}), 2${s} is also reasonable.`:null,f21?`In 2/1, many players bid a forcing 1NT and then jump to 3${s} with only three trumps.`:null]);
+  if(T>=3&&sp>=10&&(sp<=11||passed)){
+    const best=sp===10&&T===3?'2'+M:'3'+M,ok=['3'+M];if(sp===10)ok.push('2'+M);
+    const f21b=f21&&T===3;if(f21b)ok.push('1N');
+    return R(best,ok,[passed?`You passed, so partner knows you have less than an opening bid. With ${T} ${PL[M]} and ${sp} dummy points, make a limit raise: 3${s}.`:`You have ${T} ${PL[M]} and ${sp} dummy points. A limit raise (3${s}) shows three or more trumps and 10–11 dummy points. Partner bids game with more than a minimum.`,fit,
+      sp===10?`With exactly 10, both raises fit the SAYC ranges: 2${s} is 6–10 and 3${s} is 10–11. ${T===3?`With only three trumps, 2${s} is the usual choice.`:`With four trumps, 3${s} is the usual choice.`}`:null,
+      f21b?`In 2/1, many players bid a forcing 1NT and then jump to 3${s} with only three trumps.`:null]);
   }
-  if(T>=3&&sp>=6&&sp<=9)return R('2'+M,[],[`You have ${T} ${PL[M]} and ${sp} support points (6–9). Raise to 2${s}.`,fit]);
+  if(T>=3&&sp>=6&&sp<=9)return R('2'+M,[],[`You have ${T} ${PL[M]} and ${sp} dummy points. Raise to 2${s}: it shows three or more trumps and 6–10 dummy points.`,fit]);
+  if(!passed&&T>=3&&sp>=12){
+    let nb,why2=null;
+    if(M==='H'&&len.S>=4)nb='1S';
+    else if(cand.length){const mx=Math.max(...cand.map(x=>len[x])),top=cand.filter(x=>len[x]===mx);nb='2'+(mx>=5?top[0]:top[top.length-1])}
+    else{nb=len.C>=3?'2C':'2D';why2=`You have no four-card suit to show, so bid your cheaper three-card minor, ${bt(nb)}. Partner will not pass, because a new suit by you is forcing.`}
+    return R(nb,sp===12?['3'+M]:[],[`You have ${T} ${PL[M]} and ${sp} dummy points: enough for game. ${C.jacoby&&T===3?'Jacoby 2NT needs four trumps, so bid':'Bid'} a new suit first, ${bt(nb)}, and jump to 4${s} at your next turn. That shows a raise with game values.`,fit,why2,sp===12?`With 12, a limit raise (3${s}) is also fine.`:null]);
+  }
+  if(!passed&&T===2&&I.bal&&p>=15&&p<=17&&!(M==='H'&&len.S>=4))return R('3N',cand.map(c=>'2'+c),[`With ${p} HCP, a balanced hand and two ${PL[M]}, bid 3NT. In SAYC it shows 15–17 HCP, balanced, with two-card support.`,cand.length?'Bidding a new suit first is also fine.':null]);
   if(M==='H'&&len.S>=4&&p>=6)return R('1S',[],[`You have ${len.S} spades. Bid 1♠: a new suit at the one level shows 6 or more points and is forcing for one round.`]);
-  const need=C.sys==='21'&&!passed?12:10;
-  const cand=S.filter(x=>x!==M&&ST.indexOf(x)<ST.indexOf(M)&&len[x]>=(x==='H'?5:4));
   if(p>=need&&cand.length){
     const mx=Math.max(...cand.map(x=>len[x])),top=cand.filter(x=>len[x]===mx),x=mx>=5?top[0]:top[top.length-1];
-    return R('2'+x,cand.map(c=>'2'+c),[`A new suit at the two level shows ${need} or more points${need===12?' and, in 2/1, forces to game':''}. Bid your ${mx>=5?'longest suit':'cheaper four-card suit'}: 2${SYM[x]}.`,T>=3?`You have ${T} ${PL[M]}, so you will support partner on the next round.`:null]);
+    return R('2'+x,cand.map(c=>'2'+c),[`A new suit at the two level shows ${need} or more points${need===12?' and, in 2/1, forces to game':' and four or more cards'}. Bid your ${mx>=5?'longest suit':'cheaper four-card suit'}: 2${SYM[x]}.`,T>=3?`You have ${T} ${PL[M]}, so you will support partner on the next round.`:null]);
   }
-  if(p>=13)return I.bal?R('3N',['2C'],[`With ${p} HCP, a balanced hand and no fit or long suit, 3NT is a practical bid.`,'Bidding a three-card club suit first (2♣) is also possible.']):R('2C',[],[`With ${p} HCP you must force. Bid 2♣, even with three clubs, and decide on the next round.`]);
-  if(p>=6)return R('1N',p>=10?cand.map(c=>'2'+c):[],[C.sys==='21'&&!passed?`With ${p} HCP and no fit or two-level suit to bid, respond 1NT. In 2/1 it is forcing for one round and shows 6–12.`:`With ${p} HCP, no fit, and no suit you can show at the one level, respond 1NT${p<=10?' (6–10)':''}.`,T===2?`Two ${PL[M]} are not enough to raise: you need three.`:null]);
+  if(p>=6){
+    const five=cand.find(x=>len[x]>=5);
+    return R('1N',[],[f21?`With ${p} HCP, no fit, and not enough for a new suit at the two level (12 or more in 2/1), respond 1NT. In 2/1 it is forcing for one round and shows about 6–12.`:`With ${p} HCP, no fit, and no suit you can show at the one level, respond 1NT. It shows 6–9 points and is not forcing.`,
+      five?`Your five-card ${NAME[five]} suit is not enough for a two-level bid: that needs ${need} or more points${f21?' and forces to game':''}.`:null,
+      T===2?`Two ${PL[M]} are not enough to raise: you need three.`:null]);
+  }
   return R('P',[],[`With ${p} HCP, pass.`]);
 }
 
@@ -496,36 +539,51 @@ function j2Reb(I,M){
 
 /* ---------- responding to 1♣ or 1♦ ---------- */
 function minResp(I,m,C){
-  const {len,tot:p}=I,sup=m==='C'?len.C>=5:len.D>=4,need=C.sys==='21'?12:10;
-  if(p<=5)return R('P',[],[`With ${p} HCP, pass. A response promises about 6 points.`]);
-  if(len.H>=4||len.S>=4){
-    const b=len.S>=5&&len.S>=len.H?'1S':len.H>=4?'1H':'1S';
-    const ok=m==='C'&&len.D>=5&&len.D>Math.max(len.H,len.S)&&p>=11?['1D']:[];
+  const {len,tot:p}=I,sup=m==='C'?len.C>=5:len.D>=4,need=C.sys==='21'?12:10,dp=sup?supPts(I,m):p;
+  const maj=len.H>=4||len.S>=4,mb=len.S>=5&&len.S>=len.H?'1S':len.H>=4?'1H':'1S';
+  const dpw=sup&&dp>p?`Counting dummy points: ${p} HCP + ${dp-p} for short suits = ${dp}.`:null;
+  if(p<=5){
+    if(sup&&dp>=6){const b=C.inverted?'3'+m:'2'+m;return R(b,maj?[mb]:[],[`You have only ${p} HCP, but ${len[m]} ${PL[m]} and short suits: ${dp} dummy points. Raise partner: ${bt(b)}.`,`A raise counts dummy points: HCP plus points for short suits.${C.inverted?' With inverted minors, the jump raise is the weak one.':''}`,maj?`Bidding your four-card major (${bt(mb)}) is also fine.`:null])}
+    return R('P',[],[`With ${p} HCP, pass. A response promises about 6 points.`]);
+  }
+  if(maj){
+    const b=mb,ok=m==='C'&&len.D>=5&&len.D>Math.max(len.H,len.S)&&p>=11?['1D']:[];
     const w=len.H>=4&&len.S>=4?(len.H===4&&len.S===4?'With four cards in both majors, bid them up the line: 1♥ first.':b==='1S'?'With five or more spades, and at least as many spades as hearts, bid 1♠ first.':'Bid your longer major first.'):`Show your ${b==='1S'?'spades':'hearts'} at the one level. Finding a major-suit fit comes first.`;
     return R(b,ok,[w,ok.length?'With longer diamonds and 11 or more HCP, 1♦ first is also fine.':null]);
   }
   if(m==='C'&&len.D>=4)return R('1D',[],[`No four-card major, but ${len.D} diamonds: bid 1♦.`]);
   if(sup&&p<=12){
     const nt=I.bal&&p<=(C.inverted?9:10)?['1N']:[];
-    const b=C.inverted?(p>=10?'2'+m:'3'+m):(p<=10?'2'+m:'3'+m);
-    const rule=C.inverted?`Inverted minors: 2${SYM[m]} = 10 or more and forcing; 3${SYM[m]} = weak, about 6–9.`:`Standard raises: 2${SYM[m]} = 6–10; 3${SYM[m]} = 11–12, inviting 3NT.`;
-    return R(b,nt,[`No four-card major, and support for partner: ${len[m]} ${PL[m]}. ${m==='C'?'A club raise needs five clubs, because 1♣ can be a three-card suit.':''}`,rule,`You have ${p} HCP: ${bt(b)}.`,nt.length?'With a balanced hand, 1NT is also fine.':null]);
+    const b=C.inverted?(p>=10?'2'+m:'3'+m):(dp<=10?'2'+m:'3'+m);
+    const rule=C.inverted?`Inverted minors: 2${SYM[m]} = 10 or more HCP and forcing; 3${SYM[m]} = weak, about 6–9.`:`Standard raises: 2${SYM[m]} = 6–10 dummy points; 3${SYM[m]} = 11–12, inviting 3NT.`;
+    return R(b,nt,[`No four-card major, and support for partner: ${len[m]} ${PL[m]}. ${m==='C'?'A club raise needs five clubs, because 1♣ can be a three-card suit.':''}`,rule,dpw,`You have ${C.inverted?p+' HCP':dp+' dummy points'}: ${bt(b)}.`,nt.length?'With a balanced hand, 1NT is also fine.':null]);
   }
   if(m==='D'&&len.C>=4&&p>=need)return R('2C',sup&&C.inverted?['2D']:[],[`No four-card major. With ${len.C} clubs and ${p} HCP, bid 2♣: a new suit at the two level shows ${need} or more${need===12?' and, in 2/1, forces to game':''}.`]);
   if(sup&&C.inverted)return R('2'+m,[],[`With inverted minors, 2${SYM[m]} shows 10 or more and is forcing. You have ${p} HCP.`]);
-  const b=p<=10?'1N':p<=15?'2N':'3N',mid=p>=11&&p<=12;
-  return R(b,mid?['1N']:[],[`No four-card major${sup?'':`, and not enough ${PL[m]} to raise`}. Notrump responses: 1NT = 6–10, 2NT = 13–15, 3NT = 16–17.`,mid?'With 11–12 there is no exact notrump bid. 2NT and 1NT are both reasonable.':`You have ${p} HCP: ${bt(b)}.`]);
+  const ntr='Notrump responses: 1NT = 6–10, 2NT = 13–15 (forcing to game), 3NT = 16–18. 2NT and 3NT need a balanced hand.';
+  if(I.bal){
+    const b=p<=10?'1N':p<=15?'2N':'3N',mid=p>=11&&p<=12;
+    return R(b,mid?['1N']:[],[`No four-card major${sup?'':`, and not enough ${PL[m]} to raise`}. ${ntr}`,mid?'With 11–12 there is no exact notrump bid. 2NT and 1NT are both reasonable.':`You have ${p} HCP and a balanced hand: ${bt(b)}.`]);
+  }
+  if(p<=10)return R('1N',[],[`No four-card major${sup?'':`, and not enough ${PL[m]} to raise`}. With ${p} HCP, 1NT (6–10) is the catch-all response, even with an unbalanced hand.`]);
+  if(sup&&p<=12)return R('3'+m,['2N'],[`Your hand is unbalanced, so a notrump response does not fit. With ${len[m]} ${PL[m]} and ${p} HCP, make an inviting jump raise: 3${SYM[m]}.`,'2NT is also possible.']);
+  if(sup){
+    const nb=m==='C'?(len.D>=3?'1D':null):(len.C>=3?'2C':null);
+    if(nb)return R(nb,['3N'],[`SAYC has no forcing raise of a minor. With ${p} HCP and a ${PL[m]} fit, bid a new suit first, ${bt(nb)}, which is forcing, and support ${PL[m]} later.`,'3NT is also possible.']);
+    return R('3N',['2N'],[`SAYC has no forcing raise of a minor. With ${p} HCP and no other suit to show, bid game in notrump: 3NT.`]);
+  }
+  return R('1N',['2N'],[`No four-card major, and your clubs are not strong enough to bid at the two level (${need} or more). Bid 1NT, the catch-all response.`,'2NT is also possible.']);
 }
 
 /* ---------- responding to 2♣ ---------- */
 function r2c(I){
-  const {len,tot:p}=I,g=S.filter(s=>len[s]>=5&&hon(I,s,3)>=2);
+  const {len,tot:p}=I,g=S.filter(s=>len[s]>=5);
   if(p>=8&&g.length){
     const mx=Math.max(...g.map(s=>len[s])),s=g.find(x=>len[x]===mx),b=(isMaj(s)?'2':'3')+s;
-    return R(b,['2D'],[`You have ${p} HCP (8 or more) and a good five-card ${NAME[s]} suit (${cards(I,s)}). Make a positive response: ${bt(b)}.`,'Many players answer 2♦ (waiting) with almost every hand, so 2♦ is also fine.']);
+    return R(b,I.bal?['2N','2D']:['2D'],[`You have ${p} HCP (8 or more) and a five-card or longer ${NAME[s]} suit (${cards(I,s)}). Make a positive response: ${bt(b)}. In SAYC it shows at least a five-card suit and 8 points.`,I.bal?'2NT (a balanced 8 or more) and 2♦ (waiting) are also fine.':'Many players answer 2♦ (waiting) with almost every hand, so 2♦ is also fine.']);
   }
   if(p>=8&&I.bal)return R('2N',['2D'],[`With ${p} HCP and a balanced hand, the positive response is 2NT.`,'2♦ (waiting) is also fine.']);
-  return R('2D',[],[p>=8?`You have ${p} HCP, but no good five-card suit and an unbalanced hand. Bid 2♦ (waiting) and show your values later.`:'Bid 2♦, the waiting response. It is artificial and says nothing about diamonds.','Partner\'s 2♣ is forcing, so you must not pass.']);
+  return R('2D',[],[p>=8?`You have ${p} HCP, but no five-card suit and an unbalanced hand. Bid 2♦ (waiting) and show your values later.`:'Bid 2♦, the waiting response. It is artificial and says nothing about diamonds.','Partner\'s 2♣ is forcing, so you must not pass.']);
 }
 
 /* ---------- responding to a weak two ---------- */
@@ -552,24 +610,31 @@ function kcResp(I,M,C){
 }
 
 /* ---------- overcalls, two-suiters ---------- */
+/* Booklet minimums: Michaels 8+ over a minor, 10+ over a major, no upper limit. The booklet gives no range
+   for Unusual 2NT; this app uses 6 or more HCP. */
 function ovSolve(I,x,C){
   const {len,tot:p}=I,oth=S.filter(s=>s!==x),lvl=s=>ST.indexOf(s)>ST.indexOf(x)?1:2;
   const two=oth.filter(s=>len[s]>=5);
-  if(two.length>=2&&p>=6&&p<=11){
+  if(two.length>=2){
     const unbid=ST.slice(0,4).filter(s=>s!==x),lo=unbid.slice(0,2),o=x==='H'?'S':'H';
     const un=two.includes(lo[0])&&two.includes(lo[1]);
     const mi=isMaj(x)?two.includes(o)&&(two.includes('C')||two.includes('D')):two.includes('H')&&two.includes('S');
     const hs=two[0],hb=lvl(hs)+hs,hok=(lvl(hs)===1&&p>=8)||(lvl(hs)===2&&p>=10)?[hb]:[];
     const also=hok.length?`Overcalling ${bt(hb)} is also possible, but it shows only one suit.`:null;
-    if(un&&C.unusual)return R('2N',hok,[`Unusual 2NT shows five or more cards in each of the two lowest unbid suits, here ${PL[lo[0]]} and ${PL[lo[1]]}.`,`You have ${len[lo[0]]} ${PL[lo[0]]} and ${len[lo[1]]} ${PL[lo[1]]} with ${p} HCP: bid 2NT.`,also]);
-    if(mi&&C.michaels)return R('2'+x,hok,[`A Michaels cue bid (2${SYM[x]}, their suit) shows five or more cards in ${isMaj(x)?PL[o]+' and a minor':'both majors'}.`,`You have that shape with ${p} HCP: bid 2${SYM[x]}.${isMaj(x)?' Partner bids 2NT to ask which minor you have.':''}`,also]);
+    const mMin=isMaj(x)?10:8;
+    if(un&&C.unusual&&p>=6)return R('2N',hok,[`Unusual 2NT shows five or more cards in each of the two lowest unbid suits, here ${PL[lo[0]]} and ${PL[lo[1]]}.`,`You have ${len[lo[0]]} ${PL[lo[0]]} and ${len[lo[1]]} ${PL[lo[1]]} with ${p} HCP: bid 2NT. The booklet sets no point range for it; this app uses 6 or more HCP.`,also]);
+    if(mi&&C.michaels&&p>=mMin)return R('2'+x,hok,[`A Michaels cue bid (2${SYM[x]}, their suit) shows five or more cards in ${isMaj(x)?PL[o]+' and a minor':'both majors'}. Over a ${isMaj(x)?'major it needs 10 or more points':'minor it needs 8 or more points'}, with no upper limit.`,`You have that shape with ${p} HCP: bid 2${SYM[x]}.${isMaj(x)?' Partner bids 2NT to ask which minor you have.':''}`,also]);
   }
   if(p>=15&&p<=18&&I.bal&&stop(I,x))return R('1N',[],[`A 1NT overcall shows 15–18 HCP, a balanced hand and a stopper in their suit. You have ${p} HCP and ${cards(I,x)} in ${PL[x]}.`]);
-  if(p>=17)return R('X',[],[`With ${p} HCP you are too strong for a simple overcall${I.bal?' and for 1NT':''}. Double first, then bid ${I.bal?'notrump':'your own suit'} on the next round. This shows a strong hand.`]);
-  const six=oth.filter(s=>len[s]>=6);
+  const own=oth.filter(s=>len[s]>=5);
+  if(p>=17&&(len[x]<=3||own.length))return R('X',[],[`With ${p} HCP you are too strong for a simple overcall${I.bal?' and for 1NT':''}. Double first, then bid ${own.length?`your own suit (${PL[own[0]]})`:I.bal?'notrump':'your best suit'} on the next round. This shows a strong hand.`,len[x]>=4?`You have ${len[x]} ${PL[x]}, but your long suit is your own, so the double is still right: you plan to bid ${PL[own[0]]} next.`:null]);
+  if(p>=17)return R('P',[],[`You have ${p} HCP, but ${len[x]} cards in their suit (${cards(I,x)}) and no long suit of your own.`,`A takeout double asks partner to bid one of the other suits, so do not double with length in their suit. ${I.bal?'You are too strong for a 1NT overcall (15–18), so pass':'Your hand is not balanced, so 1NT does not fit either. Pass'} and wait: if partner doubles later, you can pass it for penalty.`]);
+  const six=oth.filter(s=>len[s]>=6);let jn=null;
   if(six.length&&p>=5&&p<=10){
-    const s=six[0],b=(lvl(s)+1)+s,ok=lvl(s)===1&&p>=8?['1'+s]:[];
-    return R(b,ok,[`A weak jump overcall shows a six-card suit and about 5–10 HCP, like a weak two opening. You have ${len[s]} ${PL[s]} and ${p} HCP: jump to ${bt(b)}.`,ok.length?`A simple overcall of ${bt(ok[0])} is also fine.`:null]);
+    const s=six[0],jl=lvl(s)+1,b=jl+s,ok=lvl(s)===1&&p>=8?['1'+s]:[];
+    if(jl===2&&goodSuit(I,s))return R(b,ok,[`A weak jump overcall shows the same hand as a weak two opening: a good six-card suit and about 5–10 HCP. You have ${cards(I,s)} in ${PL[s]} and ${p} HCP: jump to ${bt(b)}.`,ok.length?`A simple overcall of ${bt(ok[0])} is also fine.`:null]);
+    if(jl===3&&len[s]>=7)return R(b,[],[`A jump overcall to the three level shows the same hand as a three-level opening: a seven-card suit and a weak hand. You have ${len[s]} ${PL[s]} and ${p} HCP: jump to ${bt(b)}.`]);
+    jn=jl===3?`A jump to ${bt(b)} would need a seven-card suit, like a three-level opening. You have six.`:`A jump to ${bt(b)} needs a good suit, like a weak two opening. ${W2RULE}`;
   }
   const ov=oth.filter(s=>len[s]>=5&&(lvl(s)===1?p>=8&&p<=16&&hon(I,s,5)>=2:p>=10&&p<=16&&(len[s]>=6||hon(I,s,3)>=2)));
   const tox=p>=12&&p<=16&&len[x]<=2&&oth.every(s=>len[s]>=3);
@@ -577,41 +642,56 @@ function ovSolve(I,x,C){
   if(ov.length){
     const mx=Math.max(...ov.map(s=>len[s])),s=ov.find(t=>len[t]===mx),b=lvl(s)+s;
     if(tox&&lvl(s)===2&&!isMaj(s))return R('X',[b],[toxWhy,`Overcalling ${bt(b)} is also possible, but the double can find a fit in a major.`]);
-    return R(b,tox?['X']:[],[lvl(s)===1?'A one-level overcall shows 8–16 HCP and a good five-card or longer suit.':'A two-level overcall shows about 10–16 HCP and a good suit: six cards, or five with two of the top three honors.',`Your ${PL[s]} are ${cards(I,s)}, and you have ${p} HCP: bid ${bt(b)}.`,tox?'A takeout double is also possible.':null]);
+    return R(b,tox?['X']:[],[lvl(s)===1?'A one-level overcall shows 8–16 HCP and a good five-card or longer suit.':'A two-level overcall shows about 10–16 HCP and a good suit: six cards, or five with two of the top three honors.',`Your ${PL[s]} are ${cards(I,s)}, and you have ${p} HCP: bid ${bt(b)}.`,jn,tox?'A takeout double is also possible.':null]);
   }
   if(tox)return R('X',[],[toxWhy,`You have ${p} HCP. Partner must bid their best suit.`]);
   const f5=oth.some(s=>len[s]>=5);
-  return R('P',[],[p>=12?`You have ${p} HCP, but no good suit to overcall, the wrong shape for a takeout double (${len[x]} ${PL[x]}), and not the right hand for 1NT. Pass.`:f5?`Your five-card suit is not good enough to overcall at this level with ${p} HCP. Pass.`:`With ${p} HCP and no good suit, pass.`]);
+  return R('P',[],[p>=12?`You have ${p} HCP, but no good suit to overcall, the wrong shape for a takeout double (${len[x]} ${PL[x]}), and not the right hand for 1NT. Pass.`:jn?`${jn} A simple overcall needs ${lvl(six[0])===1?'8':'10'} or more HCP${lvl(six[0])===2?' at the two level':''}. Pass.`:f5?`Your five-card suit is not good enough to overcall at this level with ${p} HCP. Pass.`:`With ${p} HCP and no good suit, pass.`]);
 }
 
 /* ---------- negative doubles ---------- */
+/* Booklet: 1m (1♥) X = exactly four spades; 1m (1♠) X = four hearts and 6+, or five hearts and 5–10;
+   a new major at the two level = five or more cards and 11 or more points. */
 function nxSolve(I,m,x){
   const {len,tot:p}=I,sup=m==='C'?len.C>=5:len.D>=4,st=stop(I,x),o=x==='H'?'spade':'heart';
+  if(x==='S'&&len.H>=5&&p>=5&&p<=10)return R('X',[],['After a 1♠ overcall, a negative double shows four hearts and 6 or more points, or five hearts and 5–10 points.',`You have ${len.H} hearts and ${p} HCP: double. 2♥ would need 11 or more.`]);
   if(p<=5)return R('P',[],[`With ${p} HCP, pass.`]);
   if(x==='H'){
     if(len.S===4)return R('X',[],['After partner opens and the next player overcalls 1♥, a negative double shows exactly four spades and 6 or more points.',`You have four spades and ${p} HCP: double.`]);
     if(len.S>=5)return R('1S',[],['After a 1♥ overcall, 1♠ shows five or more spades. A negative double would show exactly four.',`You have ${len.S} spades: bid 1♠.`]);
   }else{
-    if(len.H>=5&&p>=10)return R('2H',['X'],['After a 1♠ overcall, 2♥ shows five or more hearts and 10 or more points.',`You have ${len.H} hearts and ${p} HCP: bid 2♥. A negative double is also fine.`]);
-    if(len.H>=4)return R('X',[],['After a 1♠ overcall, a negative double shows four or more hearts and 6 or more points.',len.H>=5?'You have five hearts but fewer than 10 points, too few to bid 2♥, so double.':`You have four hearts and ${p} HCP: double.`]);
+    if(len.H>=5&&p>=11)return R('2H',[],['After a 1♠ overcall, 2♥ shows five or more hearts and 11 or more points.',`You have ${len.H} hearts and ${p} HCP: bid 2♥.`]);
+    if(len.H===4)return R('X',[],['After a 1♠ overcall, a negative double shows four hearts and 6 or more points (or five hearts and 5–10).',`You have four hearts and ${p} HCP: double.`]);
   }
+  const om=m==='C'?'D':'C';
   if(p<=10&&I.bal&&st)return R('1N',sup?['2'+m]:[],[`You have no four-card ${o} suit to show. With ${p} HCP, a balanced hand and a stopper in ${PL[x]} (${cards(I,x)}), bid 1NT.`]);
   if(p<=10&&sup)return R('2'+m,[],[`You have no four-card ${o} suit to show. With ${len[m]} ${PL[m]} and ${p} HCP, raise partner: 2${SYM[m]}.`]);
-  if(p>=11&&I.bal&&st){const b=p<=12?'2N':'3N';return R(b,[],[`With ${p} HCP, a balanced hand and a stopper in ${PL[x]}, bid ${bt(b)}.`])}
-  if(p>=11)return R('2'+x,[],[`With ${p} HCP and no clear bid, cue bid their suit (2${SYM[x]}). It shows a strong hand and asks partner to describe theirs.`]);
+  if(p>=11&&p<=12){
+    if(I.bal&&st)return R('2N',[],[`With ${p} HCP, a balanced hand and a stopper in ${PL[x]}, bid 2NT. It invites game.`]);
+    if(sup)return R('3'+m,[],[`With ${len[m]} ${PL[m]} and ${p} HCP, jump to 3${SYM[m]}. It invites game.`]);
+    if(len[om]>=5)return R('2'+om,[],[`With ${len[om]} ${PL[om]} and ${p} HCP, bid 2${SYM[om]}: a new suit at the two level shows 11 or more points.`]);
+  }
+  if(p>=13&&I.bal&&st)return R('3N',[],[`With ${p} HCP, a balanced hand and a stopper in ${PL[x]}, bid 3NT.`]);
+  if(p>=11)return R('2'+x,[],[`With ${p} HCP and no natural bid that fits, cue bid their suit (2${SYM[x]}). It shows a strong hand, forces partner to bid, and asks partner to describe the hand.`]);
   return R('P',[],[`You have no four-card ${o} suit, no fit for ${PL[m]}, and no stopper in ${PL[x]} for 1NT. Pass for now. Partner can reopen.`]);
 }
 
 /* ---------- advancing a takeout double ---------- */
 function advSolve(I,x){
   const {len,tot:p}=I,un=S.filter(s=>s!==x),lvl=s=>ST.indexOf(s)>ST.indexOf(x)?1:2;
-  const mx=Math.max(...un.map(s=>len[s])),top=un.filter(s=>len[s]===mx),s=top.find(isMaj)||top[0];
-  const maj4=un.filter(t=>isMaj(t)&&len[t]>=4);
   if(p>=12)return R('2'+x,[],[`With ${p} HCP (12 or more), cue bid their suit: 2${SYM[x]}. It is forcing, and you and partner find the best game together.`]);
-  const j=p<=8?0:1,b=(lvl(s)+j)+s;
-  const ok=un.filter(t=>t!==s&&((len[t]===mx&&isMaj(t)===isMaj(s))||(!isMaj(s)&&isMaj(t)&&len[t]>=4))).map(t=>(lvl(t)+j)+t);
-  if(!maj4.length&&I.bal&&stop(I,x)&&p>=6){const nb=p<=10?'1N':'2N';return R(nb,[b],[`With no four-card major, a balanced hand and a stopper in ${PL[x]} (${cards(I,x)}), bid ${nb==='1N'?'1NT (6–10)':'2NT (11)'}.`,`Bidding ${PL[s]} (${bt(b)}) is also fine.`])}
-  return R(b,ok,['Partner\'s double asks you to bid your best suit. You must bid even with nothing, because right-hand opponent passed.',top.length>1?`Your longest suits are the same length, so prefer ${isMaj(s)?'a major':'either minor'}: ${PL[s]}.`:`Bid your longest suit: ${len[s]} ${PL[s]}.${ok.length?` Showing your four-card major (${ok.map(bt).join(', ')}) is also fine.`:''}`,p<=8?`With ${p} HCP (0–8), bid at the cheapest level: ${bt(b)}.`:`With ${p} HCP (9–11), jump one level to invite game: ${bt(b)}.`]);
+  const maj4=un.filter(t=>isMaj(t)&&len[t]>=4);
+  let s,why0;
+  if(maj4.length){const mx=Math.max(...maj4.map(t=>len[t]));s=maj4.find(t=>len[t]===mx&&t==='H')||maj4.find(t=>len[t]===mx);why0=`Prefer a four-card or longer major: bid ${PL[s]} (${len[s]} cards).`}
+  else{const mx=Math.max(...un.map(t=>len[t])),top=un.filter(t=>len[t]===mx);s=top.find(isMaj)||top.sort((a,b)=>bidIdx(lvl(a)+a)-bidIdx(lvl(b)+b))[0];why0=top.length>1?`Outside their suit, your longest suits are the same length (${mx} cards), so prefer ${isMaj(s)?'the major':'the cheaper suit'}: ${PL[s]}.`:`You have no four-card major, so bid your longest suit outside theirs: ${len[s]} ${PL[s]}.`}
+  const jump=p>=9&&len[s]>=4,b=(lvl(s)+(jump?1:0))+s;
+  const nt=I.bal&&stop(I,x)&&p>=6&&!maj4.length?(p<=10?'1N':'2N'):null;
+  const ok=[];
+  for(const t of un)if(t!==s&&len[t]>=4&&(isMaj(t)||!maj4.length)&&len[t]>=len[s]-1){const tj=p>=9&&len[t]>=4;ok.push((lvl(t)+(tj?1:0))+t)}
+  if(nt)return R(nt,[b,...ok],[`With no four-card major, a balanced hand and a stopper in ${PL[x]} (${cards(I,x)}), bid ${nt==='1N'?'1NT (6–10)':'2NT (11–12, inviting game)'}.`,`Bidding ${PL[s]} (${bt(b)}) is also fine.`]);
+  return R(b,ok,['Partner\'s double asks you to bid your best suit. You must bid even with nothing, because right-hand opponent passed.',why0,
+    p<=8?`With ${p} HCP (0–8), bid at the cheapest level: ${bt(b)}.`:jump?`With ${p} HCP (9–11), jump one level to invite game: ${bt(b)}. A jump needs four or more cards in the suit.`:`With ${p} HCP you would like to invite game, but a jump needs four or more cards, and you have ${len[s]} ${PL[s]}. Bid at the cheapest level: ${bt(b)}.`,
+    ok.length?`${ok.map(bt).join(' or ')} is also fine.`:null]);
 }
 
 /* ---------- auctions ---------- */
@@ -639,26 +719,27 @@ const nSh=(I,M)=>S.filter(s=>s!==M&&I.len[s]<=1).length;
 const op=cls=>()=>({calls:[],h:draw(cls)});
 add('open','open','open','Mixed opening bids','Every kind of opening: one of a suit, 1NT, 2NT, 2♣, weak twos, preempts and passing.',op([[33,I=>oc(I)==='one'],[14,I=>oc(I)==='pass'],[15,I=>oc(I)==='nt'],[16,I=>oc(I)==='weak'],[10,I=>oc(I)==='r20'],[12,I=>oc(I)==='big']]));
 add('open','open','open-suit','Which suit to open','Longest suit first, the higher of two five-card suits, the better minor, and the Rule of 20.',op([[75,I=>oc(I)==='one'],[25,I=>oc(I)==='r20']]));
-add('open','open','open-bal','Balanced hands','1NT, 2NT, 2♣, or one of a suit with a notrump rebid in mind.',op([[40,I=>I.bal&&I.tot>=15&&I.tot<=17],[25,I=>I.bal&&I.tot>=12&&I.tot<=14],[15,I=>I.bal&&I.tot>=18&&I.tot<=19],[15,I=>I.bal&&I.tot>=20&&I.tot<=21],[5,I=>I.bal&&I.tot>=22]]));
+add('open','open','open-bal','Balanced hands','1NT, 2NT, 3NT, 2♣, or one of a suit with a notrump rebid in mind.',op([[40,I=>I.bal&&I.tot>=15&&I.tot<=17],[25,I=>I.bal&&I.tot>=12&&I.tot<=14],[15,I=>I.bal&&I.tot>=18&&I.tot<=19],[15,I=>I.bal&&I.tot>=20&&I.tot<=21],[4,I=>I.bal&&I.tot>=22&&I.tot<=24],[4,I=>I.bal&&I.tot>=25&&I.tot<=27]]));
 add('open','open','open-pre','Weak twos and preempts','Long suits with weak hands, and when to pass or open at the one level instead.',op([[60,I=>oc(I)==='weak'],[20,I=>I.shape[0]>=6&&oc(I)==='pass'],[20,I=>I.shape[0]>=6&&I.tot>=10&&I.tot<=14&&oc(I)!=='weak']]));
-add('open','open','open-big','Strong hands','18 or more points: one of a suit, 2NT, or 2♣.',op([[35,I=>I.tot>=22],[30,I=>I.bal&&I.tot>=20&&I.tot<=21],[35,I=>I.tot>=18&&I.tot<=21&&oc(I)==='one']]));
+add('open','open','open-big','Strong hands','18 or more points: one of a suit, 2NT, 3NT, or 2♣.',op([[30,I=>I.tot>=22&&!(I.bal&&I.tot>=25&&I.tot<=27)],[8,I=>I.bal&&I.tot>=25&&I.tot<=27],[27,I=>I.bal&&I.tot>=20&&I.tot<=21],[35,I=>I.tot>=18&&I.tot<=21&&oc(I)==='one']]));
 
 /* responding to 1NT */
 function ntCls(C){return{
   stay:I=>{const l=I.len,p=I.tot;return p>=8&&p<=15&&(l.H===4||l.S===4)&&l.H<5&&l.S<5},
   stay54:I=>{const l=I.len,p=I.tot;return p>=8&&p<=15&&Math.max(l.H,l.S)===5&&Math.min(l.H,l.S)===4},
-  tr:I=>{const l=I.len,p=I.tot,mj=['S','H'].filter(s=>l[s]>=5);if(mj.length!==1||p>17)return false;const m=mj[0],o=m==='S'?'H':'S';if(l[o]===4&&p>=8)return false;return !(C.texas&&l[m]>=6&&p>=10&&p<=15)},
-  texas:I=>{const l=I.len,p=I.tot,mj=['S','H'].filter(s=>l[s]>=6);return mj.length===1&&l[mj[0]==='S'?'H':'S']<=3&&p>=10&&p<=15},
+  tr:I=>{const l=I.len,p=I.tot,mj=['S','H'].filter(s=>l[s]>=5);if(mj.length!==1||p>17)return false;const m=mj[0],o=m==='S'?'H':'S';if(l[o]===4&&p>=8)return false;return !(l[m]>=6&&(slam6(I)||(C.texas&&p>=10)))},
+  texas:I=>{const l=I.len,p=I.tot,mj=['S','H'].filter(s=>l[s]>=6);return mj.length===1&&l[mj[0]==='S'?'H':'S']<=3&&p>=10&&!slam6(I)},
+  m3:I=>{const l=I.len,p=I.tot,mj=['S','H'].filter(s=>l[s]>=6);return mj.length===1&&l[mj[0]==='S'?'H':'S']<=3&&slam6(I)&&p<=19},
   garb:I=>I.tot<=7&&I.len.H>=4&&I.len.S>=4&&I.len.D>=4,
   weak4:I=>{const l=I.len;return I.tot<=7&&(l.H===4||l.S===4)&&l.H<5&&l.S<5&&!(C.garbage&&l.H>=4&&l.S>=4&&l.D>=4)},
   nt:I=>I.tot>=8&&I.tot<=19&&I.len.H<4&&I.len.S<4,
   ntw:I=>I.tot<=7&&I.len.H<4&&I.len.S<4,
 }}
 const ntr=ws=>C=>{const k=ntCls(C);return {calls:['1N','P'],h:draw(ws(k,C))}};
-add('ntr','nt','nt-mix','All responses to 1NT','A mix of everything in this group.',ntr((k,C)=>[[3,k.stay],[1,k.stay54],[3,k.tr],[C.texas?1:0,k.texas],[C.garbage?1:0,k.garb],[1,k.weak4],[3,k.nt],[1,k.ntw]]));
+add('ntr','nt','nt-mix','All responses to 1NT','A mix of everything in this group.',ntr((k,C)=>[[3,k.stay],[1,k.stay54],[3,k.tr],[1,k.m3],[C.texas?1:0,k.texas],[C.garbage?1:0,k.garb],[1,k.weak4],[3,k.nt],[1,k.ntw]]));
 add('ntr','nt','nt-stay','Stayman','2♣ asks for a four-card major. When to use it, and when not to.',ntr(k=>[[6,k.stay],[2,k.stay54],[2,k.weak4],[1,k.nt]]));
-add('ntr','nt','nt-jt','Jacoby transfers','2♦ shows hearts and 2♥ shows spades, at any strength.',ntr((k,C)=>[[7,k.tr],[2,k.stay54],[C.texas?1:0,k.texas]]));
-add('ntr','nt','nt-texas','Texas transfers','4♦ and 4♥ with a six-card major, game values and no slam interest.',ntr(k=>[[7,k.texas],[3,I=>k.tr(I)&&Math.max(I.len.H,I.len.S)>=6]]),['texas']);
+add('ntr','nt','nt-jt','Jacoby transfers','2♦ shows hearts and 2♥ shows spades, at any strength. With six and slam interest, jump to 3♥ or 3♠.',ntr((k,C)=>[[7,k.tr],[2,k.stay54],[1,k.m3],[C.texas?1:0,k.texas]]));
+add('ntr','nt','nt-texas','Texas transfers','4♦ and 4♥ with a six-card major, game values and no slam interest.',ntr(k=>[[7,k.texas],[3,I=>k.tr(I)&&Math.max(I.len.H,I.len.S)>=6],[2,k.m3]]),['texas']);
 add('ntr','nt','nt-garb','Garbage Stayman','2♣ with a weak hand and short clubs, planning to pass any answer.',ntr(k=>[[6,k.garb],[3,k.weak4],[1,I=>k.tr(I)&&I.tot<=7]]),['garbage']);
 add('ntr','nt','nt-raise','Notrump raises','Pass, 2NT, 3NT, 4NT or 6NT, by points.',ntr(k=>[[7,k.nt],[3,k.ntw]]));
 
@@ -676,9 +757,11 @@ function mjCls(C,M){
   const low=I=>S.some(s=>s!==M&&ST.indexOf(s)<ST.indexOf(M)&&I.len[s]>=5);
   const s1=I=>M==='H'&&I.len.S>=4;
   return {
-    pass:I=>I.tot<=5&&!(T(I)>=5&&nSh(I,M))&&!(C.bergen&&T(I)>=4&&I.tot>=3),
-    r1:I=>{const t=T(I),sp=supPts(I,M);return t>=3&&(C.bergen?t===3:t<=4)&&sp>=6&&sp<=9&&I.tot>=5},
+    pass:I=>(T(I)>=3?supPts(I,M):I.tot)<=5&&!(T(I)>=5&&nSh(I,M))&&!(C.bergen&&T(I)>=4&&I.tot>=3),
+    r1:I=>{const t=T(I),sp=supPts(I,M);return t>=3&&(C.bergen?t===3:t<=4)&&sp>=6&&sp<=10&&I.tot>=3},
     lim:I=>{const t=T(I),sp=supPts(I,M);return t>=3&&(C.bergen?t===3:true)&&sp>=10&&sp<=12&&I.tot>=8&&I.tot<=12&&!(t>=5&&nSh(I,M)&&I.tot<=9)},
+    gf3:I=>T(I)===3&&supPts(I,M)>=12&&I.tot>=11&&I.tot<=16,
+    nt3:I=>T(I)===2&&I.bal&&I.tot>=15&&I.tot<=17&&!s1(I),
     g4:I=>T(I)>=5&&nSh(I,M)>0&&I.tot>=3&&I.tot<=9,
     jac:I=>T(I)>=4&&I.tot>=13&&I.tot<=18&&(!C.splinter||nSh(I,M)!==1),
     spl:I=>T(I)>=4&&T(I)<=5&&nSh(I,M)===1&&I.tot>=12&&I.tot<=15,
@@ -691,9 +774,9 @@ function mjCls(C,M){
 }
 const mj=(ws,passed)=>C=>{const M=coin('H','S'),k=mjCls(C,M),cls=ws(k,C);
   return passed?{calls:['P','P','1'+M,'P'],M,passed:true,h:draw(cls,I=>oc(I)==='pass')}:{calls:['1'+M,'P'],M,h:draw(cls)}};
-add('maj','maj','maj-mix','All responses to a major','A mix of everything in this group.',mj((k,C)=>[[1,k.pass],[2,k.r1],[2,k.lim],[1,k.g4],[C.jacoby?1:0,k.jac],[C.splinter?1:0,k.spl],[C.bergen?2:0,k.berg],[2,k.nm],[2,k.t1],[2,k.nt1]]));
-add('maj','maj','maj-raise',"Raising partner's major",'Simple raise, limit raise, and the preemptive jump to game.',mj((k,C)=>[[3,k.r1],[3,k.lim],[2,k.g4],[C.bergen?3:0,k.berg],[1,k.pass]]));
-add('maj','maj','maj-new','New suits and 1NT','1♠ over 1♥, two-over-one, and the 1NT response.',mj(k=>[[3,k.nm],[3,k.t1],[3,k.nt1],[1,k.pass]]));
+add('maj','maj','maj-mix','All responses to a major','A mix of everything in this group.',mj((k,C)=>[[1,k.pass],[2,k.r1],[2,k.lim],[1,k.g4],[1,k.gf3],[C.jacoby?1:0,k.jac],[C.splinter?1:0,k.spl],[C.bergen?2:0,k.berg],[2,k.nm],[2,k.t1],[2,k.nt1],[1,k.nt3]]));
+add('maj','maj','maj-raise',"Raising partner's major",'Simple raise, limit raise, the game-forcing raise with three trumps, and the preemptive jump to game.',mj((k,C)=>[[3,k.r1],[3,k.lim],[2,k.g4],[1,k.gf3],[C.bergen?3:0,k.berg],[1,k.pass]]));
+add('maj','maj','maj-new','New suits and notrump','1♠ over 1♥, two-over-one, 1NT and 3NT.',mj(k=>[[3,k.nm],[3,k.t1],[3,k.nt1],[1,k.nt3],[1,k.pass]]));
 add('maj','maj','jacoby','Jacoby 2NT','A game-forcing raise with four or more trumps.',mj((k,C)=>[[6,k.jac],[2,k.lim],[C.splinter?2:0,k.spl]]),['jacoby']);
 add('maj','maj','splinter','Splinter bids','A double jump that shows a raise and a singleton or void.',mj((k,C)=>[[7,k.spl],[C.jacoby?3:0,k.jac],[1,k.lim]]),['splinter']);
 add('maj','maj','bergen','Bergen raises','3♣, 3♦ and 3 of the major with four trumps.',mj(k=>[[7,k.berg],[2,k.g4],[1,k.r1]]),['bergen']);
@@ -709,15 +792,16 @@ function mnCls(C,m){
     maj:I=>(I.len.H>=4||I.len.S>=4)&&I.tot>=6&&I.tot<=15,
     d1:m==='C'?I=>I.len.D>=4&&nomaj(I)&&I.tot>=6&&I.tot<=12:null,
     rs:I=>sup(I)&&nomaj(I)&&I.tot>=6&&I.tot<=12&&(m==='D'||I.len.D<4),
-    nt:I=>nomaj(I)&&!sup(I)&&I.bal&&((I.tot>=6&&I.tot<=9)||(I.tot>=13&&I.tot<=17))&&(m==='C'?I.len.D<4:(I.tot<=9||I.len.C<4)),
+    rw:I=>sup(I)&&I.tot>=3&&I.tot<=5&&supPts(I,m)>=6&&(m==='D'||I.len.D<4),
+    nt:I=>nomaj(I)&&!sup(I)&&I.bal&&((I.tot>=6&&I.tot<=9)||(I.tot>=13&&I.tot<=18))&&(m==='C'?I.len.D<4:(I.tot<=9||I.len.C<4)),
     c2:m==='D'?I=>I.len.C>=4&&!sup(I)&&nomaj(I)&&I.tot>=need&&I.tot<=15:null,
     pass:I=>I.tot<=5,
   };
 }
 const mn=ws=>C=>{const m=coin('C','D');return {calls:['1'+m,'P'],m,h:draw(ws(mnCls(C,m)))}};
 add('min','oth','min-resp','Responding to 1♣ or 1♦','Majors first, 1♦ over 1♣, raises, notrump, and 2♣ over 1♦.',mn(k=>[[4,k.maj],[1,k.d1],[2,k.rs],[2,k.nt],[1,k.c2],[1,k.pass]]));
-add('min','oth','min-raise',"Raising partner's minor",'Standard or inverted raises (set this under Conventions you play).',mn(k=>[[6,k.rs],[2,k.nt],[2,k.maj]]));
-const goodS=I=>S.some(s=>I.len[s]>=5&&hon(I,s,3)>=2);
+add('min','oth','min-raise',"Raising partner's minor",'Standard or inverted raises (set this under Conventions you play).',mn(k=>[[6,k.rs],[1,k.rw],[2,k.nt],[2,k.maj]]));
+const goodS=I=>S.some(s=>I.len[s]>=5);
 add('r2c','oth','resp-2c','Responding to 2♣','The 2♦ waiting bid, positive responses, and 2NT.',()=>({calls:['2C','P'],h:draw([[4,I=>I.tot<=7],[4,I=>I.tot>=8&&I.tot<=12&&goodS(I)],[2,I=>I.tot>=8&&I.tot<=12&&I.bal&&!goodS(I)]])}));
 add('w2','oth','resp-weak','Responding to a weak two','Raise to game, the preemptive raise, the 2NT ask, or pass.',()=>{const M=coin('H','S');return {calls:['2'+M,'P'],M,h:draw([[3,I=>I.len[M]>=4&&I.tot>=3&&I.tot<=14],[3,I=>I.len[M]===3&&I.tot>=4&&I.tot<=12],[2,I=>I.len[M]<=2&&I.tot>=15&&I.tot<=19],[3,I=>I.len[M]<=2&&I.tot>=6&&I.tot<=14]])}});
 
@@ -751,7 +835,8 @@ add('ov','comp','twosuit','Michaels and Unusual 2NT','Two-suited hands after the
   for(let i=0;i<20000;i++){
     const L={S:0,H:0,D:0,C:0};L[pr[0]]=5;L[pr[1]]=5;if(Math.random()<.25)L[pr[rnd(2)]]=6;
     const rest=S.filter(s=>!pr.includes(s)),left=13-L[pr[0]]-L[pr[1]],a=rnd(left+1);L[rest[0]]=a;L[rest[1]]=left-a;
-    const h=fromShape(L),I=info(h);if(I.tot>=6&&I.tot<=11)return {calls:['1'+x],x,h};
+    const lo=pr===mich?(isMaj(x)?10:8):6;
+    const h=fromShape(L),I=info(h);if(I.tot>=lo&&I.tot<=15)return {calls:['1'+x],x,h};
   }
   return {calls:['1'+x],x,h:deal()};
 },['michaels','unusual']);
@@ -762,10 +847,11 @@ function nxCls(m,x){
     five:I=>I.len[o]>=5&&I.tot>=6&&I.tot<=12,
     nt:I=>I.len[o]<=3&&I.bal&&stop(I,x)&&I.tot>=6&&I.tot<=10,
     raise:I=>I.len[o]<=3&&sup(I)&&!(I.bal&&stop(I,x))&&I.tot>=6&&I.tot<=10,
+    str:I=>I.len[o]<=3&&I.len[x==='H'?'S':'H']<4&&I.tot>=11&&I.tot<=15,
     pass:I=>I.tot<=5,
   };
 }
-add('nx','comp','negx','Negative doubles','Partner opens 1♣ or 1♦, and the next player overcalls 1♥ or 1♠.',()=>{const m=coin('C','D'),x=coin('H','S'),k=nxCls(m,x);return {calls:['1'+m,'1'+x],m,x,h:draw([[4,k.xk],[3,k.five],[2,k.nt],[2,k.raise],[1,k.pass]])}},['negx']);
+add('nx','comp','negx','Negative doubles','Partner opens 1♣ or 1♦, and the next player overcalls 1♥ or 1♠.',()=>{const m=coin('C','D'),x=coin('H','S'),k=nxCls(m,x);return {calls:['1'+m,'1'+x],m,x,h:draw([[4,k.xk],[3,k.five],[2,k.nt],[2,k.raise],[1,k.str],[1,k.pass]])}},['negx']);
 add('adv','comp','advance',"Advancing partner's takeout double",'The opponents open, partner doubles, and you choose a suit and a level.',()=>{const x=X4();return {calls:['1'+x,'X','P'],x,h:draw([[5,I=>I.tot<=8],[3,I=>I.tot>=9&&I.tot<=11],[2,I=>I.tot>=12&&I.tot<=15]])}});
 
 /* ---------- solving and wording ---------- */
@@ -808,13 +894,23 @@ function inv(p,yes,no,pre){
   return p>=16?R(yes,p===16?[no]:[],[...pre,`You have ${p} HCP${p===16?': accepting is normal, and declining is also fine':', a maximum'}. Bid ${bt(yes)}.`])
              :R(no,[],[...pre,`You have ${p} HCP, a minimum. Decline: ${no==='P'?'pass':bt(no)}.`]);
 }
+const PLACE=b=>/^[3-7]N$|^[4-7][HS]$|^[5-7][CD]$/.test(b);       /* game or higher: partner chose a contract */
 /* 1NT opener's first answer, for every response the app models */
 function ntO1(I,r,C){
-  const p=I.tot;
-  if(['2C','2D','2H','4C','4D','4H'].includes(r))return ntReb(I,r,C);
+  const {len,tot:p}=I;
+  if(r==='2C'||r==='2D'||r==='2H')return ntReb(I,r,C);
+  if(r==='4C')return C.gerber?ntReb(I,r,C):null;
+  if((r==='4D'||r==='4H')&&C.texas)return ntReb(I,r,C);
+  if(r==='2S')return AUTO('3C',['Partner\'s 2♠ asks you to bid 3♣. In SAYC it shows a weak hand with a long minor: partner passes with clubs or bids 3♦ with diamonds.']);
   if(r==='2N')return inv(p,'3N','P',['Partner bid 2NT: no major fit, and an invitation to 3NT with 8–9 HCP.']);
   if(r==='4N')return inv(p,'6N','P',['Partner bid 4NT: an invitation to 6NT with 16–17 HCP (quantitative, not Blackwood).']);
-  if(r==='3N'||r==='6N')return AUTO('P',[`Partner chose the contract, ${bt(r)}. Pass.`]);
+  if(r==='3C'||r==='3D'){const m=r[1],top=hon(I,m,3)>=1;
+    return top||p===17?R('3N',[],[`Partner's ${bt(r)} shows six or more ${PL[m]} and invites 3NT.`,top?`You have ${cards(I,m)} in ${PL[m]}, so partner's suit should run: bid 3NT.`:'With a maximum (17 HCP), accept: bid 3NT.']):R('P',[],[`Partner's ${bt(r)} shows six or more ${PL[m]} and invites 3NT.`,`With no ace, king or queen in ${PL[m]} and ${p} HCP, the suit may not run. Pass.`])}
+  if(r==='3H'||r==='3S'){const m=r[1],pre=`Partner's ${bt(r)} shows six or more ${PL[m]} and slam interest. You have at least two, so ${PL[m]} are trumps.`;
+    if(p>=16&&len[m]>=3)return R('4N',['4'+m],[pre,`You have ${len[m]} ${PL[m]} and ${p} HCP, a good hand for slam. Ask for ${C.ask==='bw'?'aces':'key cards'} with 4NT.`]);
+    return R('4'+m,p>=16?['4N']:[],[pre,p>=16?`You have only two ${PL[m]}, so sign off in 4${SYM[m]}. Partner can still bid on.`:`With ${p} HCP, a minimum, sign off in 4${SYM[m]}. Partner can still bid on with extra values.`]);
+  }
+  if(PLACE(r)||(r==='4H'&&!C.texas))return AUTO('P',[`Partner chose the contract, ${bt(r)}. Pass.`]);
   return null;
 }
 /* responder's second bid after 1NT */
@@ -833,7 +929,11 @@ function ntR2(I,r,a,C){
   }
   if(r==='2D'||r==='2H'){
     const m=r==='2D'?'H':'S',L=len[m];
-    if(a==='3'+m)return p<=4?R('P',[],[`Partner super-accepted, but with only ${p} HCP, pass.`]):R('4'+m,[],[`Partner super-accepted: four ${PL[m]} and a maximum. With ${p} HCP, bid game: 4${SYM[m]}.`]);
+    if(a==='3'+m){
+      if(p<=4)return R('P',[],[`Partner super-accepted, but with only ${p} HCP, pass.`]);
+      if(p>=16)return R('6'+m,[],[`Partner super-accepted: four ${PL[m]} and 17 HCP. With ${p} HCP you have at least 33 together and a fit of nine or more cards. The opponents hold at most 7 HCP, so they cannot have two aces: bid 6${SYM[m]}.`]);
+      return R('4'+m,[],[`Partner super-accepted: four ${PL[m]} and a maximum. With ${p} HCP, bid game: 4${SYM[m]}.`]);
+    }
     if(a!=='2'+m)return null;
     if(len.H>=5&&len.S>=5){
       if(p<=7)return R('P',[],['With a weak hand, pass and play in your major.']);
@@ -842,10 +942,24 @@ function ntR2(I,r,a,C){
     }
     if(p<=7)return R('P',[],[`With ${p} HCP, pass and play 2${SYM[m]}.`]);
     if(p<=9)return L>=6?R('3'+m,[],[`With six ${PL[m]} and ${p} HCP, invite game: 3${SYM[m]}.`]):R('2N',[],[`With five ${PL[m]} and ${p} HCP, invite with 2NT. Partner passes, bids 3NT, or chooses ${PL[m]}.`]);
-    return L>=6?R('4'+m,[],[`With six ${PL[m]} and ${p} HCP, bid game: 4${SYM[m]}.`]):R('3N',[],[`With five ${PL[m]} and ${p} HCP, bid 3NT. Partner chooses between 3NT and 4${SYM[m]}.`]);
+    if(p<=15)return L>=6?R('4'+m,[],[`With six ${PL[m]} and ${p} HCP, bid game: 4${SYM[m]}.`]):R('3N',[],[`With five ${PL[m]} and ${p} HCP, bid 3NT. Partner chooses between 3NT and 4${SYM[m]}.`]);
+    /* slam values: the 33-point rule */
+    if(p<=17)return R('4N',[],[`You have ${p} HCP and partner has 15–17: together 31–34. A slam needs about 33, so invite it: bid 4NT.`,`After a transfer, 4NT is quantitative, not an ace ask: partner bids slam with a maximum and passes with a minimum.`]);
+    return R(L>=6?'6'+m:'6N',[L>=6?'6N':'6'+m],[`You have ${p} HCP and partner has at least 15: together at least 33, enough for a small slam.`,`The opponents hold at most ${40-15-p} HCP, so they cannot have two aces, and you do not need to ask.`,L>=6?`You have ${L} ${PL[m]} and partner at least two: bid 6${SYM[m]}.`:`With five ${PL[m]}, partner may have only two, so 6NT is safe. 6${SYM[m]} is also fine.`]);
   }
-  if(r==='4D'||r==='4H')return AUTO('P',['You made a Texas transfer, and partner completed it. Pass.']);
-  if(r==='2N'||r==='4N')return AUTO('P',['Partner made the final decision. Pass.']);
+  if(r==='4D'||r==='4H'){const m=r==='4D'?'H':'S';return a==='4'+m?AUTO('P',['You made a Texas transfer, and partner completed it. Pass.']):null}
+  if(r==='2N')return a==='3N'?AUTO('P',['Partner accepted your invitation with 3NT. Pass.']):null;
+  if(r==='4N')return a==='6N'?AUTO('P',['Partner accepted your slam invitation with 6NT. Pass.']):null;
+  if(r==='3C'||r==='3D')return a==='3N'?AUTO('P',['Partner accepted your invitation with 3NT. Pass.']):null;
+  if(r==='2S'&&a==='3C')return len.C>=len.D?R('P',[],['You have clubs: pass 3♣.']):R('3D',[],['You have diamonds: bid 3♦, and partner passes.']);
+  if(r==='3H'||r==='3S'){
+    const m=r[1];
+    if(a==='4'+m){
+      if(p>=18)return R('4N',[],[`Partner signed off in 4${SYM[m]}. But with ${p} HCP you have at least 33 together: ask for ${C.ask==='bw'?'aces':'key cards'} with 4NT.`]);
+      return R('P',[],[`Partner signed off in 4${SYM[m]}: a minimum or a poor fit. With ${p} HCP, slam is unlikely. Pass.`]);
+    }
+    return null;
+  }
   if(r==='4C'){
     const mine=aces(I),opts={'4D':[0,4],'4H':[1],'4S':[2],'4N':[3]}[a];if(!opts)return null;
     const pa=opts.find(v=>v+mine<=4)??opts[0],tot=mine+pa;
@@ -858,8 +972,9 @@ function ntR2(I,r,a,C){
 function ntO2(I,r,a,b,C){
   const {len,tot:p}=I;
   if(b==='P')return null;
-  if(r==='4C')return AUTO('P',['Partner placed the contract. Pass.']);
+  if(r==='4C')return b!=='5C'&&['4D','4H','4S','4N'].includes(a)?AUTO('P',['After Gerber, any bid other than 5♣ is to play. Partner placed the contract. Pass.']):null;
   if(r==='2C'){
+    if(!['2D','2H','2S'].includes(a))return null;
     if(b==='2N'||b==='3N'){
       if(a==='2H'&&len.S>=4){
         const pre=['Partner used Stayman, so partner has a four-card major. It is not hearts, so it is spades, and you have four spades too.'];
@@ -871,9 +986,10 @@ function ntO2(I,r,a,b,C){
     if(b==='3H'||b==='3S'){
       const m=b[1];
       if(a==='2D')return len[m]>=3?R('4'+m,[],[`Partner showed five ${PL[m]} and game values. With three or more ${PL[m]}, bid 4${SYM[m]}.`]):R('3N',[],[`Partner showed five ${PL[m]} and game values. With only two ${PL[m]}, bid 3NT.`]);
-      return inv(p,'4'+m,'P',[`Partner raised your ${PL[m]} to the three level: an invitation to game.`]);
+      if(a[1]===m)return inv(p,'4'+m,'P',[`Partner raised your ${PL[m]} to the three level: an invitation to game.`]);
+      return null;
     }
-    if(b==='2H'||b==='2S'){
+    if((b==='2H'||b==='2S')&&a==='2D'){
       const m=b[1];
       return len[m]>=3?inv(p,'4'+m,'P',[`Partner showed five ${PL[m]} and an invitation (8–9). You have three or more ${PL[m]}.`]):inv(p,'3N','P',[`Partner showed five ${PL[m]} and an invitation. You have only two ${PL[m]}, so think of notrump.`]);
     }
@@ -881,42 +997,75 @@ function ntO2(I,r,a,b,C){
   }
   if(r==='2D'||r==='2H'){
     const m=r==='2D'?'H':'S';
+    if(a!=='2'+m&&a!=='3'+m)return null;
     if(b==='2N'){
       if(len[m]>=3)return p>=16?R('4'+m,p===16?['3'+m]:[],[`Partner showed five ${PL[m]} and an invitation. You have three ${PL[m]} and ${p} HCP: bid 4${SYM[m]}.`]):R('3'+m,[],[`Partner showed five ${PL[m]} and an invitation. With three ${PL[m]} but a minimum, bid 3${SYM[m]}.`]);
       return inv(p,'3N','P',[`Partner showed five ${PL[m]} and an invitation. You have only two ${PL[m]}, so think of notrump.`]);
     }
     if(b==='3'+m)return inv(p,'4'+m,'P',[`Partner showed six ${PL[m]} and an invitation.`]);
     if(b==='3N')return len[m]>=3?R('4'+m,[],[`Partner showed five ${PL[m]} and game values. With three ${PL[m]}, choose 4${SYM[m]}.`]):R('P',[],[`Partner showed five ${PL[m]} and game values. With only two ${PL[m]}, pass 3NT.`]);
-    if(b==='4'+m)return AUTO('P',['Partner chose game. Pass.']);
+    if(b==='4N'){const yes=len[m]>=3?'6'+m:'6N';return inv(p,yes,'P',[`Partner's 4NT after the transfer is quantitative: five or more ${PL[m]} and an invitation to slam. It does not ask for aces.`,len[m]>=3?`You have ${len[m]} ${PL[m]}, so with a maximum choose 6${SYM[m]}.`:`You have only two ${PL[m]}, so with a maximum choose 6NT.`])}
+    if(PLACE(b)&&(b[1]===m||b[1]==='N'||+b[0]>=6))return AUTO('P',['Partner chose the contract. Pass.']);
     if(m==='H'&&b==='2S'){const k=len.H>len.S?'H':'S';return p>=16?R('4'+k,[],[`Partner has five cards in both majors and an invitation. With ${p} HCP, bid game in your better fit: 4${SYM[k]}.`]):k==='S'?R('P',[],['Partner has five cards in both majors and an invitation. With a minimum and at least as many spades, pass.']):R('3H',[],['Partner has five cards in both majors and an invitation. With a minimum and more hearts, bid 3♥.'])}
     if(b==='3S'&&m==='H'){const k=len.S>len.H?'S':'H';return R('4'+k,len.H===len.S?['4H','4S']:[],[`Partner has five cards in both majors and game values. Bid game in your better fit: 4${SYM[k]}.`])}
     if(m==='S'&&b==='3H'){const k=len.H>len.S?'H':'S';return R('4'+k,len.H===len.S?['4H','4S']:[],[`Partner has five cards in both majors and game values. Bid game in your better fit: 4${SYM[k]}.`])}
     return null;
   }
+  if(r==='2S'&&a==='3C'&&b==='3D')return AUTO('P',['Partner showed a weak hand with long diamonds. Pass.']);
   return null;
+}
+/* responder's third call after 1NT: only the endings the app models */
+function ntR3(I,sq){
+  const [,r,a,b,c]=sq,{tot:p}=I;
+  if(r==='2C'&&a==='2H'&&b==='2N'&&c==='3S')return p>=9?R('4S',[],['Partner has four spades but a minimum. With 9 HCP, the top of your range, bid game: 4♠.']):R('P',[],['Partner has four spades but a minimum. With 8 HCP, pass 3♠.']);
+  const ok={'2C':{'2N':['3N','3S','4S'],'3N':['4S'],'3H':['4H','3N'],'3S':['4S','3N'],'2H':['4H','3N'],'2S':['4S','3N']},
+    'xf':{'2N':['3N','4M','3M'],'3M':['4M'],'3N':['4M'],'4N':['6M','6N'],'2S':['4H','4S','3H'],'3S':['4H','4S'],'3H':['4H','4S']}};
+  let list;
+  if(r==='2C')list=(ok['2C'][b]||[]);
+  else if(r==='2D'||r==='2H'){const m=r==='2D'?'H':'S';list=(ok.xf[b.replace(m,'M')]||[]).map(x=>x.replace('M',m))}
+  if(list&&list.includes(c))return AUTO('P',['Partner made the final decision. Pass.']);
+  return null;
+}
+/* responses to a 2NT or 3NT opening (SAYC: Stayman and Jacoby transfers one level higher) */
+function resp2N(I,C){
+  const {len,tot:p}=I,pre='Partner\'s 2NT shows 20–21 HCP, balanced.',M5=['S','H'].filter(s=>len[s]>=5).sort((a,b)=>len[b]-len[a]);
+  if(p>=13)return R('6N',[],[pre,`With ${p} HCP you have at least 33 together, enough for a small slam: bid 6NT.`]);
+  if(p>=11)return R('4N',[],[pre,`With ${p} HCP you have 31–33 together. Invite slam with 4NT: partner bids 6NT with a maximum.`]);
+  if(M5.length&&(p>=4||len[M5[0]]>=6)){const t=M5[0]==='H'?'3D':'3H';return R(t,[],[pre,`With five or more ${PL[M5[0]]}, transfer: ${bt(t)} asks partner to bid 3${SYM[M5[0]]}. Over 2NT, 3♦ and 3♥ are Jacoby transfers.`])}
+  if(p>=4&&(len.H===4||len.S===4))return R('3C',[],[pre,`With a four-card major and ${p} HCP, bid 3♣, Stayman.`]);
+  if(p>=4)return R('3N',[],[pre,`With ${p} HCP you have enough for game together: 3NT.`]);
+  return R('P',[],[pre,`With ${p} HCP, game is unlikely. Pass.`]);
+}
+function resp3N(I,C){
+  const {len,tot:p}=I,pre='Partner\'s 3NT shows 25–27 HCP, balanced.',M6=['S','H'].find(s=>len[s]>=6);
+  if(p>=12)return R('7N',['6N'],[pre,`With ${p} HCP you have at least 37 together, so the opponents cannot hold an ace. Bid 7NT.`]);
+  if(p>=8)return R('6N',[],[pre,`With ${p} HCP you have at least 33 together, enough for a small slam: bid 6NT.`]);
+  if(p>=6)return R('4N',[],[pre,`With ${p} HCP you have 31–34 together. Invite slam with 4NT: partner bids 6NT with a maximum.`]);
+  if(M6){const t=M6==='H'?'4D':'4H';return R(t,['P'],[pre,`With ${len[M6]} ${PL[M6]}, transfer to game in your suit: ${bt(t)} asks partner to bid 4${SYM[M6]}. Over 3NT, 4♦ and 4♥ are Jacoby transfers.`,'Passing 3NT is also fine.'])}
+  return R('P',[],[pre,`With ${p} HCP, slam is out of reach and 3NT is a good contract. Pass.`]);
 }
 /* major-suit raises: opener's rebid, responder's next bid, slam */
 const isSpl=(r,M)=>(M==='H'&&r==='3S')||r==='4C'||r==='4D'||(M==='S'&&r==='4H');
 function isRaise(r,M,C){return r==='2'+M||r==='3'+M||r==='4'+M||(r==='2N'&&C.jacoby)||(C.bergen&&(r==='3C'||r==='3D'))||(C.splinter&&isSpl(r,M))}
 function majO1(I,M,r,C){
-  const p=I.tot,s=SYM[M];
+  const p=I.tot,P=pts(I),s=SYM[M],cnt=P>p?`You have ${p} HCP and ${P-p} length point${P-p===1?'':'s'} (one for each card over four in a suit): ${P} points.`:null;
   if(r==='2'+M){
-    if(p>=19)return R('4'+M,[],[`Partner's simple raise shows 6–9 points. With ${p} HCP you have enough for game: 4${s}.`]);
-    if(p>=16)return R('3'+M,[],[`Partner's simple raise shows 6–9 points. With ${p} HCP, invite game: 3${s}.`]);
-    return R('P',[],[`Partner's simple raise shows 6–9 points, and you have a minimum (${p} HCP). Game is unlikely: pass.`]);
+    if(P>=19)return R('4'+M,[],[`Partner's simple raise shows 6–10 dummy points.`,cnt,`With ${P} points (19 or more), you have enough for game: 4${s}.`]);
+    if(P>=16)return R('3'+M,[],[`Partner's simple raise shows 6–10 dummy points.`,cnt,`With ${P} points (16–18), invite game: 3${s}. Partner bids game with the top of the range.`]);
+    return R('P',[],[`Partner's simple raise shows 6–10 dummy points, and you have a minimum (${P} points). Game is unlikely: pass.`,cnt]);
   }
   if(r==='3'+M&&C.bergen)return AUTO('P',['With Bergen raises, 3 of the major is preemptive (0–6). Pass.']);
-  if(r==='3'+M)return p>=14?R('4'+M,p===14?['P']:[],[`Partner's limit raise shows 10–12 points with support. With ${p} HCP, accept: 4${s}.`]):R('P',[],[`Partner's limit raise invites game. With a minimum (${p} HCP), pass.`]);
+  if(r==='3'+M)return P>=14?R('4'+M,P===14?['P']:[],[`Partner's limit raise shows 10–11 dummy points with support.`,cnt,`With ${P} points, accept: 4${s}.`]):R('P',[],[`Partner's limit raise invites game. With a minimum (${P} points), pass.`,cnt]);
   if(C.bergen&&(r==='3C'||r==='3D')){
     const lim=r==='3D',need=lim?14:17;
-    return p>=need?R('4'+M,[],[`Partner's ${bt(r)} is a Bergen raise (${lim?'10–12':'7–9'} with four trumps). With ${p} HCP, bid game: 4${s}.`]):R('3'+M,[],[`Partner's ${bt(r)} is a Bergen raise (${lim?'10–12':'7–9'} with four trumps). With ${p} HCP, sign off in 3${s}.`]);
+    return P>=need?R('4'+M,[],[`Partner's ${bt(r)} is a Bergen raise (${lim?'10–12':'7–9'} with four trumps). With ${P} points, bid game: 4${s}.`,cnt]):R('3'+M,[],[`Partner's ${bt(r)} is a Bergen raise (${lim?'10–12':'7–9'} with four trumps). With ${P} points, sign off in 3${s}.`,cnt]);
   }
   if(r==='4'+M)return AUTO('P',[`Partner's jump to 4${s} is a preempt. Pass.`]);
   if(r==='2N'&&C.jacoby)return j2Reb(I,M);
   if(C.splinter&&isSpl(r,M)){
     const x=r[1],waste=I.h[x].some(k=>k>=1&&k<=3);
     const why=[`Partner's ${bt(r)} is a splinter: four or more ${PL[M]}, game values, and a singleton or void in ${PL[x]}.`,waste?`Your ${cards(I,x)} in ${PL[x]} is partly wasted opposite the shortness: only the ace still counts fully.`:`You have no wasted king, queen or jack in ${PL[x]}, which is good for slam.`];
-    if(p>=16&&!waste)return R('4N',p===16?['4'+M]:[],[...why,`With ${p} HCP and no waste, look for slam: 4NT asks for key cards.`]);
+    if(p>=16&&!waste)return R('4N',p===16?['4'+M]:[],[...why,`With ${p} HCP and no waste, look for slam: 4NT asks for ${C.ask==='bw'?'aces':'key cards'}.`]);
     return R('4'+M,p>=17?['4N']:[],[...why,`Sign off in 4${s}.`]);
   }
   return null;
@@ -924,97 +1073,400 @@ function majO1(I,M,r,C){
 function majR2(I,M,r,o,C){
   const p=I.tot,s=SYM[M];
   if(o==='P')return null;
-  if(r==='2'+M&&o==='3'+M){const sp=supPts(I,M);return sp>=8?R('4'+M,sp===8?['P']:[],[`Partner invited game. You have ${sp} support points, the top of your 6–9 range: bid 4${s}.`]):R('P',[],[`Partner invited game. You have ${sp} support points, the bottom of your range: pass.`])}
+  if(r==='2'+M&&o==='3'+M){const sp=supPts(I,M);return sp>=8?R('4'+M,sp===8?['P']:[],[`Partner invited game. You have ${sp} dummy points, the top half of your 6–10 range: bid 4${s}.`]):R('P',[],[`Partner invited game. You have ${sp} dummy points, the bottom of your range: pass.`])}
   if(r==='2N'&&C.jacoby){
+    if(!/^3[CDHSN]$|^4[CDHS]$/.test(o))return null;
     const est=o==='4'+M?13:o==='3N'?16:o==='3'+M?18:14,tot=p+est;
     const what=o==='4'+M?'a minimum (12–14) with no short suit':o==='3N'?'15–17 with no short suit':o==='3'+M?'18 or more with no short suit':o[0]==='3'?`a singleton or void in ${PL[o[1]]}`:`a good five-card ${NAME[o[1]]} suit`;
     const off=o==='4'+M?'P':'4'+M,b2=tot>=31?'4N':off;
-    return R(b2,Math.abs(tot-31)<=1?['4N',off]:[],[`Partner's ${bt(o)} shows ${what}. That suggests about ${est} points opposite your ${p}: about ${tot} together.`,'A slam needs about 33 points. With 31 or more and a fit, ask for key cards with 4NT. Otherwise stop in game.',`${b2==='P'?'Pass':'Bid '+bt(b2)}.`]);
+    return R(b2,Math.abs(tot-31)<=1?['4N',off]:[],[`Partner's ${bt(o)} shows ${what}. That suggests about ${est} points opposite your ${p}: about ${tot} together.`,`A slam needs about 33 points. With 31 or more and a fit, ask for ${C.ask==='bw'?'aces':'key cards'} with 4NT. Otherwise stop in game.`,`${b2==='P'?'Pass':'Bid '+bt(b2)}.`]);
   }
-  if(o==='4'+M||o==='3'+M)return AUTO('P',['Partner placed the contract. Pass.']);
+  if(o==='4'+M)return AUTO('P',['Partner placed the contract. Pass.']);
+  if(o==='3'+M&&C.bergen&&(r==='3C'||r==='3D'))return AUTO('P',['Partner signed off. Pass.']);
   return null;
 }
-function slamDecide(I,M,ans,C){
+/* After an ace or key-card answer. "0 or 3" and "1 or 4" answers: take the lower count unless the
+   auction rules it out. The opponents can hold at most 40 HCP minus yours minus partner's shown minimum,
+   and each missing key card is worth at least 4 HCP (3 for the king of trumps). */
+function slamDecide(I,M,ans,C,pMin){
   const bw=C.ask==='bw',mine=aces(I)+(bw?0:(has(I,M,1)?1:0)),max=bw?4:5,s=SYM[M];
   const tab={bw:{'5C':[0,4],'5D':[1],'5H':[2],'5S':[3]},'1430':{'5C':[1,4],'5D':[0,3],'5H':[2],'5S':[2]},'3014':{'5C':[0,3],'5D':[1,4],'5H':[2],'5S':[2]}}[C.ask][ans];
   if(!tab)return null;
-  const fit=tab.filter(v=>v+mine<=max),pa=fit.length>1&&mine===0?fit[fit.length-1]:(fit[0]??tab[0]),tot=Math.min(max,mine+pa),miss=max-tot;
-  const what=bw?'aces':'key cards',head=`You have ${mine} ${what} and partner showed ${pa}: ${tot} of ${max} together.`;
-  if(miss>=2){const stop=ans==='5'+M?'P':bidIdx('5'+M)>bidIdx(ans)?'5'+M:'6'+M;return R(stop,[],[head,`Two are missing, so stop${stop==='P'?' and pass':stop[0]==='5'?' in 5'+s:'. You are already too high to stop below slam, so bid 6'+s}.`])}
-  if(miss===1)return R('6'+M,[],[head,`Only one is missing: bid the small slam, 6${s}.`]);
-  return R('6'+M,['7'+M],[head,`You hold every ${bw?'ace':'key card'}. Bid 6${s}. With enough extra tricks, 7${s} is possible too.`]);
+  const what=bw?'aces':'key cards',one=bw?'ace':'key card',fit=tab.filter(v=>v+mine<=max);
+  let pa=fit.length?fit[0]:tab[0],note=null;
+  if(fit.length>1){
+    const lo=fit[0],hi=fit[fit.length-1],theirs=max-mine-lo;
+    const lack=[];if(!bw&&!has(I,M,1))lack.push(3);for(const x of S)if(!has(I,x,0))lack.push(4);lack.sort((a,b)=>a-b);
+    const need=lack.slice(0,theirs).reduce((a,b)=>a+b,0),pm=pMin||0,room=40-I.tot-pm;
+    if(need>room){pa=hi;note=`Partner's ${bt(ans)} means ${lo} or ${hi}. If partner had ${lo}, the opponents would hold ${theirs} ${theirs===1?one:what}, worth at least ${need} HCP. But they hold at most ${room}: 40 minus your ${I.tot} minus the ${pm} or more partner has shown. So partner has ${hi}.`}
+    else note=`Partner's ${bt(ans)} means ${lo} or ${hi}. Take the lower count unless the auction rules it out. Here ${lo} is possible, so count ${lo}.`;
+  }
+  const tot=Math.min(max,mine+pa),miss=max-tot;
+  const head=`You have ${mine} ${mine===1?one:what} and partner has ${pa}: ${tot} of ${max} together.`;
+  if(miss>=2){const stop=ans==='5'+M?'P':bidIdx('5'+M)>bidIdx(ans)?'5'+M:'6'+M;return R(stop,[],[note,head,`Two are missing, so stop${stop==='P'?' and pass':stop[0]==='5'?' in 5'+s:'. You are already too high to stop below slam, so bid 6'+s}.`])}
+  if(miss===1)return R('6'+M,[],[note,head,`Only one is missing: bid the small slam, 6${s}.`]);
+  return R('6'+M,['7'+M],[note,head,`You hold every ${one}. Bid 6${s}. With enough extra tricks, 7${s} is possible too.`]);
 }
-/* opener's rebid after a one-level response, 1NT, or a raise */
-function openerRebid(I,o,r,C){
-  const {len,tot:p}=I,x=o[1];
+/* opener's rebid after a one-level response, 1NT, or a raise. passed = responder passed earlier. */
+function openerRebid(I,o,r,C,passed){
+  const {len,tot:p}=I,x=o[1],P=pts(I);
   if(isMaj(x)&&isRaise(r,x,C))return majO1(I,x,r,C);
   const six=len[x]>=6;
   const pick=a=>a.sort((u,v)=>len[v]-len[u]||ST.indexOf(v)-ST.indexOf(u))[0];
+  const cnt=P>p?`Counting length, you have ${P} points (${p} HCP plus one for each card over four in a suit).`:null;
   if(r==='1N'){
-    if(I.bal&&p<=14)return R('P',[],[`Partner's 1NT shows 6–10. With a balanced minimum (${p} HCP), 1NT is a fine contract: pass.`]);
-    if(I.bal&&p>=18)return R('2N',[],[`With a balanced ${p} HCP, invite game: 2NT.`]);
-    if(six)return R((p>=16?'3':'2')+x,[],[`With six ${PL[x]}, rebid them: ${p>=16?`3${SYM[x]} shows 16–18`:`2${SYM[x]} shows a minimum`}.`]);
+    const f=C.sys==='21'&&isMaj(x)&&!passed;
+    const pre=f?'In 2/1, partner\'s 1NT is forcing for one round, so you must bid again.':null;
+    if(!f&&I.bal&&p<=17)return R('P',p===17?['2N']:[],[`Partner's 1NT shows ${isMaj(x)?'6–9':'6–10'} points. With a balanced hand (${p} HCP), game is unlikely and 1NT is a fine contract: pass.`]);
+    if(I.bal&&p>=18)return R('2N',[],[pre,`With a balanced ${p} HCP, invite game: 2NT (18–19).`]);
+    if(six)return R((P>=16?'3':'2')+x,[],[pre,`With six ${PL[x]}, rebid them: ${P>=16?`3${SYM[x]} shows 16–18 points`:`2${SYM[x]} shows a minimum`}.`,cnt]);
     const lo=S.filter(s=>s!==x&&len[s]>=4&&ST.indexOf(s)<ST.indexOf(x)),hi=S.filter(s=>s!==x&&len[s]>=4&&ST.indexOf(s)>ST.indexOf(x));
-    if(lo.length){const z=pick(lo);return R('2'+z,[],[`Show your second suit: 2${SYM[z]}. A lower-ranking new suit at the two level is not forcing.`])}
-    if(hi.length&&p>=16){const z=pick(hi);return R('2'+z,[],[`With ${p} HCP, show your second suit with a reverse: 2${SYM[z]} (16 or more).`])}
-    return R('2'+x,[],[`With no good second suit to show and a minimum, rebid your ${PL[x]}: 2${SYM[x]}.`]);
+    if(lo.length){const z=pick(lo);return R('2'+z,[],[pre,`Show your second suit: 2${SYM[z]}. A lower-ranking new suit at the two level ${f?'shows four or more cards':'is not forcing'}.`])}
+    if(hi.length&&P>=16){const z=pick(hi);return R('2'+z,[],[pre,`With ${P} points, show your second suit with a reverse: 2${SYM[z]} (16 or more).`,cnt])}
+    if(f){const m3=len.C>=3?'C':len.D>=3?'D':null;if(m3)return R('2'+m3,[],[pre,`With no six-card suit and no four-card suit to show, bid your cheaper three-card minor: 2${SYM[m3]}. Partner knows it may be only three cards.`])}
+    return R('2'+x,[],[pre,`With no good second suit to show and a minimum, rebid your ${PL[x]}: 2${SYM[x]}.`]);
   }
+  if(/^2[CDH]$/.test(r)&&ST.indexOf(r[1])<ST.indexOf(x)&&r!=='2'+x)return rebid2(I,x,r[1],C,passed);
   if(r[0]!=='1'||r==='1N')return null;
   const y=r[1];
-  if(isMaj(y)&&len[y]>=4){const b=(p<=15?'2':p<=18?'3':'4')+y;return R(b,[],[`Partner bid ${PL[y]}, and you have four: you have a fit. Raise.`,p<=15?`With ${p} HCP (12–15), raise to 2${SYM[y]}.`:p<=18?`With ${p} HCP (16–18), jump to 3${SYM[y]}.`:`With ${p} HCP (19 or more), bid game: 4${SYM[y]}.`])}
+  if(isMaj(y)&&len[y]>=4){const sp=supPts(I,y),b=(sp<=15?'2':sp<=18?'3':'4')+y;return R(b,[],[`Partner bid ${PL[y]}, and you have four: you have a fit. Raise.`,sp>p?`Counting short suits, you have ${sp} dummy points.`:null,sp<=15?`With ${sp} points (13–15), raise to 2${SYM[y]}.`:sp<=18?`With ${sp} points (16–18), jump to 3${SYM[y]}.`:`With ${sp} points (19 or more), bid game: 4${SYM[y]}.`])}
   const up=['H','S'].filter(z=>z!==x&&len[z]>=4&&ST.indexOf(z)>ST.indexOf(y));
   if(up.length)return R('1'+up[0],[],[`Show your four-card ${NAME[up[0]]} suit at the one level: 1${SYM[up[0]]}. It is cheap, and it may find a major fit.`]);
   if(I.bal&&p<=14)return R('1N',[],[`With a balanced minimum (${p} HCP) and nothing new to show, rebid 1NT (12–14).`]);
   if(I.bal&&p>=18)return R('2N',[],[`With a balanced ${p} HCP, jump to 2NT (18–19).`]);
-  if(six)return R((p<=15?'2':'3')+x,[],[`With six ${PL[x]}, rebid them: ${p<=15?`2${SYM[x]}, a minimum`:`3${SYM[x]}, 16–18`}.`]);
+  if(six)return R((P<=15?'2':'3')+x,[],[`With six ${PL[x]}, rebid them: ${P<=15?`2${SYM[x]}, a minimum (13–15 points)`:`3${SYM[x]}, 16–18 points`}.`,cnt]);
   const lo=S.filter(s=>s!==x&&s!==y&&len[s]>=4&&ST.indexOf(s)<ST.indexOf(x));
   if(lo.length){const z=pick(lo);return R('2'+z,[],[`Show your second suit: 2${SYM[z]}. A lower-ranking suit at the two level does not promise extra strength.`])}
   const hi=S.filter(s=>s!==x&&s!==y&&len[s]>=4&&ST.indexOf(s)>ST.indexOf(x));
-  if(hi.length&&p>=16){const z=pick(hi);return R('2'+z,[],[`With ${p} HCP, show your second suit with a reverse: 2${SYM[z]} (16 or more, forcing).`])}
+  if(hi.length&&P>=16){const z=pick(hi);return R('2'+z,[],[`With ${P} points, show your second suit with a reverse: 2${SYM[z]} (16 or more, forcing).`,cnt])}
   if(y==='D'&&len.D>=4)return R('2D',[],['Raise partner\'s diamonds: 2♦.']);
   return R('2'+x,isMaj(y)&&len[y]===3&&p<=15?['2'+y]:[],[`With nothing new to show, rebid your ${PL[x]}: 2${SYM[x]}.`,isMaj(y)&&len[y]===3?`Raising ${PL[y]} with three cards (2${SYM[y]}) is also possible.`:null]);
 }
-/* who bids what, for any modeled auction. seq = our side's calls, opener first. */
+/* opener's rebid after a new suit at the two level (1♠–2♣, 1♥–2♦, 1♠–2♥, 1♦–2♣) */
+function rebid2(I,x,y,C,passed){
+  const {len,tot:p}=I,P=pts(I),gf=C.sys==='21'&&isMaj(x)&&!passed,cnt=P>p?`Counting length, you have ${P} points.`:null;
+  const pre=passed?`Partner's 2${SYM[y]} shows ${PL[y]} and about 10–11 points.`:gf?`Partner's 2${SYM[y]} shows ${PL[y]} and forces to game (2/1).`:`Partner's 2${SYM[y]} shows four or more ${PL[y]} and 10 or more points. It is forcing, so you must bid again.`;
+  const sup=len[y]>=(y==='H'?3:4);
+  if(sup&&isMaj(y))return R(P>=16&&!gf?'4H':'3H',[],[pre,`You have ${len.H} hearts, and partner has five or more: a fit. ${P>=16&&!gf?'With extra values, bid game: 4♥.':'Raise to 3♥.'}`,cnt]);
+  if(len[x]>=6)return R((P>=16&&!gf?'3':'2')+x,[],[pre,`With six ${PL[x]}, rebid them: ${P>=16&&!gf?`3${SYM[x]} shows 16–18 points`:`2${SYM[x]}${gf?'. In 2/1 you do not need to jump':' shows a minimum'}`}.`,cnt]);
+  if(sup)return R('3'+y,[],[pre,`You have ${len[y]} ${PL[y]}: support for partner's suit. Raise to 3${SYM[y]}.`]);
+  const lo=S.filter(s=>s!==x&&s!==y&&len[s]>=4&&ST.indexOf(s)<ST.indexOf(x)&&ST.indexOf(s)>ST.indexOf(y));
+  if(lo.length)return R('2'+lo[0],[],[pre,`Show your second suit: 2${SYM[lo[0]]}. It is lower-ranking than your ${PL[x]}, so it does not promise extra strength.`]);
+  const hi=S.filter(s=>s!==x&&s!==y&&len[s]>=4&&ST.indexOf(s)>ST.indexOf(x));
+  if(hi.length&&P>=16)return R('2'+hi[0],[],[pre,`With ${P} points, show your second suit with a reverse: 2${SYM[hi[0]]} (16 or more).`,cnt]);
+  if(I.bal)return R(p<=14?'2N':'3N',[],[pre,p<=14?`With a balanced minimum (${p} HCP), rebid 2NT (12–14).`:`With a balanced ${p} HCP, bid game: 3NT.`]);
+  const low3=S.filter(s=>s!==x&&s!==y&&len[s]>=4&&ST.indexOf(s)<ST.indexOf(y));
+  if(low3.length&&P>=16)return R('3'+low3[0],[],[pre,`With ${P} points, show your second suit at the three level: 3${SYM[low3[0]]}.`,cnt]);
+  return R('2'+x,[],[pre,`With nothing new to show, rebid your ${PL[x]}: 2${SYM[x]}.`]);
+}
+/* responder's plan after 1♥ or 1♠ – new suit – opener's rebid: the delayed game raise */
+function r2Plan(I,M,y,o,C){
+  const sp=supPts(I,M),s=SYM[M];
+  if(I.len[M]>=3&&sp>=12&&!PLACE(o)&&ok4(o,M))return R('4'+M,[],[`You bid 2${SYM[y]} first because you have ${I.len[M]} ${PL[M]} and game values (${sp} dummy points). Now carry out the plan: bid game in partner's suit, 4${s}.`]);
+  return null;
+}
+const ok4=(o,M)=>bidIdx(o)<bidIdx('4'+M);
+/* who bids what, for any modeled auction. seq = our side's calls, dealer first; it may start with a pass. */
 function decide(I,seq,C){
-  const n=seq.length;
+  let k=0;while(seq[k]==='P')k++;
+  const passed=k===1,sq=seq.slice(k),n=sq.length,N=seq.length;
   if(n===0)return openSolve(I);
-  const o=seq[0],last=seq[n-1],prev=seq[n-2];
+  /* ace and key-card asks, answers and the sign-off after them, in any auction */
+  const A=natRead(seq,C),pa=A.pl[1-N%2],mt=A.meta,last=seq[N-1];
+  if(mt[N-1].ask==='kc')return kcResp(I,mt[N-1].trump,C);
+  if(N>=2&&mt[N-2].ask==='kc'&&mt[N-1].ans)return slamDecide(I,mt[N-2].trump,last,C,pa.min);
+  if(N>=3&&mt[N-3].ask==='kc'&&mt[N-2].ans)return PLACE(last)?AUTO('P',['Partner placed the contract. Pass.']):null;
+  const o=sq[0];
   if(n===1){
     if(o==='1N')return ntResp(I,C);
-    if(o==='1H'||o==='1S')return majResp(I,o[1],C,false);
+    if(o==='1H'||o==='1S')return majResp(I,o[1],C,passed);
     if(o==='1C'||o==='1D')return minResp(I,o[1],C);
     if(o==='2C')return r2c(I);
     if(o==='2H'||o==='2S')return rWeak(I,o[1]);
+    if(o==='2N')return resp2N(I,C);
+    if(o==='3N')return resp3N(I,C);
     return null;
   }
   if(o==='1N'){
-    if(n===2)return ntO1(I,seq[1],C);
-    if(n===3)return ntR2(I,seq[1],seq[2],C);
-    if(n===4)return ntO2(I,seq[1],seq[2],seq[3],C);
-    if(n===5)return AUTO('P',['Partner made the final decision. Pass.']);
+    if(n===2)return ntO1(I,sq[1],C);
+    if(n===3)return ntR2(I,sq[1],sq[2],C);
+    if(n===4)return ntO2(I,sq[1],sq[2],sq[3],C);
+    if(n===5)return ntR3(I,sq);
     return null;
   }
   if(o==='1H'||o==='1S'){
     const M=o[1];
-    if(last==='4N')return kcResp(I,M,C);
-    if(prev==='4N'&&/^5[CDHS]$/.test(last))return slamDecide(I,M,last,C);
-    if(n>=3&&seq[n-3]==='4N')return AUTO('P',['Partner placed the contract. Pass.']);
-    if(n===2)return openerRebid(I,o,seq[1],C);
-    if(n===3&&isRaise(seq[1],M,C))return majR2(I,M,seq[1],seq[2],C);
-    if(n===4&&isRaise(seq[1],M,C))return AUTO('P',['Partner placed the contract. Pass.']);
+    if(n===2)return openerRebid(I,o,sq[1],C,passed);
+    if(n===3&&isRaise(sq[1],M,C))return majR2(I,M,sq[1],sq[2],C);
+    if(n===3&&/^2[CDH]$/.test(sq[1])&&ST.indexOf(sq[1][1])<ST.indexOf(M))return r2Plan(I,M,sq[1][1],sq[2],C);
+    if(n===4&&isRaise(sq[1],M,C)&&PLACE(sq[3]))return AUTO('P',['Partner placed the contract. Pass.']);
     return null;
   }
-  if((o==='1C'||o==='1D')&&n===2)return openerRebid(I,o,seq[1],C);
+  if((o==='1C'||o==='1D')&&n===2)return openerRebid(I,o,sq[1],C,passed);
   return null;
+}
+
+/* ================= natural bidding =================
+   When a call leaves the sequences above, both players continue with plain, natural bidding:
+   raise with a fit to the level the combined points justify, otherwise notrump with a balanced hand,
+   otherwise rebid a long suit, and pass when the contract is reasonable. natRead works out what each
+   call has shown, so the next decision (and its explanation) uses the real auction. */
+function natRead(seq,C){
+  const mk=()=>({min:0,max:37,len:{S:0,H:0,D:0,C:0},bal:false,passed:false,bids:[],nb:[]});
+  const pl=[mk(),mk()],meta=[];
+  let k=0;while(seq[k]==='P'){pl[k%2].passed=true;pl[k%2].max=11;meta.push({});k++}
+  const op=k%2;let agreed=null,gf=false,last=null;
+  const lo=(P,v)=>{if(v>P.min)P.min=v;if(P.max<P.min)P.max=P.min},hi=(P,v)=>{if(v<P.max)P.max=Math.max(v,P.min)},rg=(P,a,b)=>{lo(P,a);hi(P,b)};
+  const ln=(P,s,v)=>{if(v>P.len[s])P.len[s]=v},all=(P,v)=>S.forEach(s=>ln(P,s,v));
+  for(let i=k;i<seq.length;i++){
+    const c=seq[i],me=pl[i%2],pa=pl[1-i%2],m={};meta.push(m);
+    if(c==='P')continue;
+    const L=+c[0],s=c[1],pm=i>k?meta[i-1]:{},pc=i>k?seq[i-1]:null,isOp=(i%2)===op,first=me.bids.length===0,o=seq[k];
+    const cheap=last?(+last[0]+(ST.indexOf(s)>ST.indexOf(last[1])?0:1)):1,jump=L-cheap;
+    const mine=me.nb.includes(s),his=s!=='N'&&pa.nb.includes(s),r1=meta[k+1]||{};
+    const suit=s!=='N',ntO=o==='1N'||o==='2N'||o==='3N';
+    const tx=t=>{m.txt=t};
+    if(PLACE(c))m.place=true;
+    if(i===k){
+      if(c==='1N'){rg(me,15,17);me.bal=true;all(me,2);tx('shows 15–17 HCP and a balanced hand')}
+      else if(c==='2N'){rg(me,20,21);me.bal=true;all(me,2);tx('shows 20–21 HCP and a balanced hand')}
+      else if(c==='3N'){rg(me,25,27);me.bal=true;all(me,2);tx('shows 25–27 HCP and a balanced hand')}
+      else if(c==='2C'){lo(me,22);m.art=1;m.force=1;gf=true;tx('is strong and artificial: 22 or more points')}
+      else if(L===1){rg(me,12,21);ln(me,s,s==='C'?3:s==='D'?4:5);tx(`shows 12–21 points and ${s==='C'?'three':s==='D'?'four':'five'} or more ${PL[s]}`)}
+      else if(L===2&&suit){rg(me,5,11);ln(me,s,6);tx(`is a weak two: six ${PL[s]} and 5–11 HCP`)}
+      else if(suit){rg(me,5,10);ln(me,s,Math.min(8,L+4));tx(`is a preempt: a long ${NAME[s]} suit and a weak hand`)}
+      else{lo(me,22);tx('shows a very strong balanced hand')}
+    }
+    /* answers to conventions */
+    else if(pm.ask==='kc'&&/^5[CDHS]$/.test(c)){m.ans=1;m.art=1;tx(`answers partner's 4NT: it counts ${C.ask==='bw'?'aces':'key cards'}`)}
+    else if(pm.ask==='gerber'&&['4D','4H','4S','4N'].includes(c)){m.ans=1;m.art=1;tx('answers Gerber: it counts aces')}
+    else if(pm.stay&&L===+pc[0]&&s!=='C'&&s!=='N'){m.art=1;if(s==='D')tx('says there is no four-card major');else{ln(me,s,4);tx(`shows four ${PL[s]}`)}}
+    else if(pm.xfer&&s===pm.xfer){m.art=1;if(jump>0){ln(me,s,4);lo(me,17);agreed=s;tx(`super-accepts: four ${PL[s]} and a maximum`)}else tx(`completes the transfer to ${PL[s]}`)}
+    else if(pm.relay&&c==='3C'){m.art=1;tx('is the forced answer to 2♠')}
+    else if(pm.jac&&isOp&&me.bids.length===1){
+      const M=pm.jac;m.art=1;
+      if(c==='3'+M){lo(me,18);tx('shows 18 or more and no short suit')}
+      else if(c==='3N'){rg(me,15,17);tx('shows 15–17 and no short suit')}
+      else if(c==='4'+M){rg(me,12,14);m.place=true;tx('shows a minimum and no short suit')}
+      else if(L===3&&suit){tx(`shows a singleton or void in ${PL[s]}`)}
+      else if(L===4&&suit){ln(me,s,5);tx(`shows a good five-card ${NAME[s]} suit`)}
+    }
+    /* responder's first call */
+    else if(first&&!isOp){
+      if(ntO){
+        const lv=+o[0]+1;   /* Stayman and transfers start one level above the opening */
+        if(c===lv+'C'){m.stay=1;m.art=1;m.force=1;lo(me,o==='1N'&&!C.garbage?8:o==='1N'?0:4);tx('is Stayman: it asks for a four-card major')}
+        else if(c===lv+'D'||c===lv+'H'){const t=s==='D'?'H':'S';m.xfer=t;m.art=1;m.force=1;ln(me,t,5);tx(`is a transfer: five or more ${PL[t]}`)}
+        else if(o==='1N'&&c==='2S'){m.relay=1;m.art=1;m.force=1;tx('asks opener to bid 3♣: a weak hand with a long minor')}
+        else if(o==='1N'&&c==='2N'){rg(me,8,9);m.inv=1;tx('invites 3NT with 8–9 HCP')}
+        else if(o==='1N'&&(c==='3C'||c==='3D')){ln(me,s,6);rg(me,5,9);tx(`shows six or more ${PL[s]} and invites 3NT`)}
+        else if(o==='1N'&&(c==='3H'||c==='3S')){ln(me,s,6);lo(me,13);agreed=s;gf=true;m.force=1;tx(`shows six or more ${PL[s]} and slam interest`)}
+        else if(c==='4C'&&C.gerber&&o!=='3N'){m.ask='gerber';m.art=1;m.force=1;tx('is Gerber: it asks for aces')}
+        else if(o==='1N'&&C.texas&&(c==='4D'||c==='4H')){const t=s==='D'?'H':'S';m.xfer=t;m.tex=1;m.art=1;m.force=1;ln(me,t,6);tx(`is a Texas transfer: six or more ${PL[t]}`)}
+        else if(c==='4N'){const r0={'1N':[16,17],'2N':[11,12],'3N':[6,7]}[o];rg(me,r0[0],r0[1]);m.quant=1;tx('is quantitative: it invites slam in notrump')}
+        else if(s==='N'){const r0={'1N':{3:[10,15],6:[18,19],7:[20,22]},'2N':{3:[4,10],6:[13,15],7:[17,19]},'3N':{6:[8,11],7:[12,14]}}[o][L];if(r0)rg(me,r0[0],r0[1]);tx('chooses the contract')}
+        else{ln(me,s,L>=4?6:5);tx(L>=4?`is natural: a long ${NAME[s]} suit, to play`:`is natural: five or more ${PL[s]}`)}
+      }
+      else if(o==='2C'){
+        gf=true;
+        if(c==='2D'){m.art=1;tx('is the waiting response')}
+        else if(c==='2N'){lo(me,8);me.bal=true;tx('is positive: 8 or more HCP and a balanced hand')}
+        else{lo(me,8);ln(me,s,5);tx(`is positive: 8 or more points and five or more ${PL[s]}`)}
+      }
+      else if(+o[0]>=2){
+        const x=o[1];
+        if(s===x){ln(me,s,3);agreed=s;tx('raises partner\'s preempt: it is to play')}
+        else if(c==='4N'){lo(me,16);m.ask='kc';m.art=1;m.force=1;m.trump=x;agreed=x;tx(`asks for ${C.ask==='bw'?'aces':'key cards'} (${C.ask==='bw'?'Blackwood':ASKN[C.ask]})`)}
+        else if(c==='2N'&&+o[0]===2){lo(me,15);m.force=1;m.art=1;tx('asks partner to describe a weak two')}
+        else if(s==='N'){lo(me,15);tx('chooses the contract')}
+        else{ln(me,s,5);lo(me,15);if(!PLACE(c))m.force=1;tx(`shows five or more ${PL[s]}${PLACE(c)?'':' and is forcing'}`)}
+      }
+      else{
+        const x=o[1],mj=isMaj(x),pas=me.passed,f21=C.sys==='21'&&mj&&!pas;
+        if(s===x){
+          agreed=x;ln(me,x,mj?(L>=4?5:3):x==='C'?5:4);
+          if(L===2){if(!mj&&C.inverted){lo(me,10);m.force=1;tx('is an inverted raise: 10 or more and forcing')}else{rg(me,6,10);tx('is a single raise: 6–10 dummy points')}}
+          else if(L===3){if(mj&&C.bergen){rg(me,0,6);tx('is a preemptive Bergen raise')}else if(!mj&&C.inverted){rg(me,6,9);tx('is a weak jump raise')}else{rg(me,10,12);m.inv=1;tx('is a limit raise: about 10–11 dummy points')}}
+          else{rg(me,0,9);tx('is a preemptive raise to game')}
+        }
+        else if(c==='1N'){rg(me,6,f21?12:mj?9:10);if(f21)m.force=1;tx(f21?'shows 6–12 points and is forcing for one round':`shows ${mj?'6–9':'6–10'} points and no fit`)}
+        else if(c==='2N'){if(mj&&C.jacoby&&!pas){lo(me,13);ln(me,x,4);agreed=x;gf=true;m.force=1;m.jac=x;m.art=1;tx('is Jacoby 2NT: four or more trumps and game values')}else{rg(me,13,15);me.bal=true;gf=!pas;m.force=1;tx('shows 13–15 HCP and a balanced hand')}}
+        else if(c==='3N'){if(mj){rg(me,15,17);ln(me,x,2)}else rg(me,16,18);me.bal=true;tx('shows a balanced hand and enough for game')}
+        else if(mj&&C.splinter&&!pas&&isSpl(c,x)){lo(me,10);ln(me,x,4);agreed=x;gf=true;m.art=1;m.force=1;tx(`is a splinter: four or more ${PL[x]}, game values and a singleton or void in ${PL[s]}`)}
+        else if(mj&&C.bergen&&(c==='3C'||c==='3D')){ln(me,x,4);agreed=x;m.art=1;if(s==='C')rg(me,7,9);else rg(me,10,12);tx(`is a Bergen raise: four ${PL[x]} and ${s==='C'?'7–9':'10–12'} points`)}
+        else if(pas&&mj&&C.drury&&c==='2C'){ln(me,x,3);lo(me,10);agreed=x;m.art=1;m.force=1;tx('is Drury: a limit raise by a passed hand')}
+        else if(jump>0&&suit&&L<=3&&pas){ln(me,s,5);rg(me,10,11);tx(`shows five or more ${PL[s]} and the top of a passed hand, about 10–11 points`)}
+        else if(jump>0&&suit&&L<=3){lo(me,17);ln(me,s,5);gf=true;m.force=1;tx(`is a strong jump shift: five or more ${PL[s]} and about 17 or more points`)}
+        else if(L===1){lo(me,6);ln(me,s,4);if(!pas)m.force=1;tx(`shows four or more ${PL[s]} and 6 or more points`)}
+        else if(L===2&&suit){const need=f21?12:10;lo(me,need);ln(me,s,mj&&x==='S'&&s==='H'?5:4);if(!pas)m.force=1;if(f21)gf=true;tx(`shows four or more ${PL[s]} and ${need} or more points${f21?'; in 2/1 it forces to game':''}`)}
+        else{if(suit)ln(me,s,6);tx('is natural')}
+      }
+    }
+    /* responder's second call after 1NT */
+    else if(o==='1N'&&!isOp&&me.bids.length===1&&r1.xfer&&!r1.tex&&s===r1.xfer&&L===3&&jump===0){rg(me,8,9);m.inv=1;tx(`shows five or more ${PL[s]} and invites game`)}
+    else if(o==='1N'&&!isOp&&me.bids.length===1&&r1.xfer&&!r1.tex&&c==='3N'){rg(me,10,15);m.choice=r1.xfer;tx(`offers a choice: 3NT, or 4${SYM[r1.xfer]} with three or more ${PL[r1.xfer]}`)}
+    else if(o==='1N'&&!isOp&&me.bids.length===1&&r1.xfer&&!r1.tex&&suit&&L<=3&&!PLACE(c)){ln(me,s,4);lo(me,10);gf=true;m.force=1;tx(`is natural: four or more ${PL[s]}, and it forces to game`)}
+    else if(o==='1N'&&!isOp&&me.bids.length===1&&r1.stay&&(c==='3C'||c==='3D')){ln(me,s,5);lo(me,13);gf=true;m.force=1;tx(`shows five or more ${PL[s]} and slam interest`)}
+    else if(o==='1N'&&!isOp&&me.bids.length===1&&r1.relay&&c==='3D'){ln(me,'D',6);m.place=true;tx('shows a long diamond suit and a weak hand: it is to play')}
+    else if(o==='1N'&&!isOp&&me.bids.length===1&&c==='2N'){rg(me,8,9);m.inv=1;tx('invites 3NT with 8–9 HCP')}
+    else if(o==='1N'&&!isOp&&me.bids.length===1&&r1.stay&&L===2&&isMaj(s)){ln(me,s,5);rg(me,8,9);m.inv=1;tx(`shows five ${PL[s]} and invites game`)}
+    else if(o==='2C'&&!isOp&&me.bids.length===1&&pa.bids.length===2&&pc==='2N'&&c==='3C'){m.stay=1;m.art=1;m.force=1;tx('is Stayman: it asks for a four-card major')}
+    else if(o==='2C'&&!isOp&&me.bids.length===1&&pa.bids.length===2&&pc==='2N'&&(c==='3D'||c==='3H')){const t=s==='D'?'H':'S';m.xfer=t;m.art=1;m.force=1;ln(me,t,5);tx(`is a transfer: five or more ${PL[t]}`)}
+    /* a new suit after partner raised your suit (or you raised partner's) */
+    else if(agreed&&isMaj(agreed)&&!gf&&suit&&s!==agreed&&!mine&&!his&&bidIdx(c)<bidIdx('3'+agreed)&&!(o==='1N'||o==='2N'||o==='3N')){m.force=1;m.gtry=agreed;lo(me,isOp?16:10);tx(`is a game try: it shows extra values and asks partner to judge`)}
+    /* later calls */
+    else if(c==='4N'&&(agreed||(pc&&pc[1]!=='N'&&!pm.art)||(!pc&&agreed))){m.ask='kc';m.art=1;m.force=1;m.trump=agreed||pc[1];tx(`asks for ${C.ask==='bw'?'aces':'key cards'} (${C.ask==='bw'?'Blackwood':ASKN[C.ask]})`)}
+    else if(c==='4N'){m.quant=1;lo(me,me.min+2);tx('invites slam in notrump')}
+    else if(c==='4C'&&C.gerber&&pc&&/^[12]N$/.test(pc)&&!pm.art){m.ask='gerber';m.art=1;m.force=1;tx('is Gerber: it asks for aces')}
+    else if(s==='N'){
+      if(isOp&&me.bids.length===1&&o==='2C'&&L<=3){me.bal=true;if(pc!=='2D'){lo(me,22);tx('shows a balanced hand with 22 or more HCP')}else if(L===2){rg(me,22,24);tx('shows 22–24 HCP and a balanced hand')}else{lo(me,28);tx('shows 28 or more HCP and a balanced hand')}}
+      else if(isOp&&me.bids.length===1&&/^1[CDHS]$/.test(o)&&L===1){rg(me,12,14);me.bal=true;tx('shows 12–14 HCP and a balanced hand')}
+      else if(isOp&&me.bids.length===1&&/^1[CDHS]$/.test(o)&&L===2){rg(me,18,19);me.bal=true;tx('shows 18–19 HCP and a balanced hand')}
+      else if(!isOp&&L===2){rg(me,Math.max(me.min,10),Math.max(me.min,10)+2);m.inv=1;tx('invites game in notrump')}
+      else tx(PLACE(c)?'chooses the contract':'is natural');
+    }
+    else if(mine){
+      const prev=me.len[s];ln(me,s,Math.max(prev+1,6));
+      if(jump>0&&!PLACE(c)){lo(me,isOp?16:10);tx(`shows a long ${NAME[s]} suit and extra values`)}
+      else tx(PLACE(c)?`shows a long ${NAME[s]} suit and chooses the contract`:`shows a long ${NAME[s]} suit`);
+    }
+    else if(his){
+      const pl0=pa.len[s];
+      const pref=!isOp&&jump===0&&pa.nb.length>=2&&pa.nb[0]===s;
+      ln(me,s,pref?2:pl0>=5?3:4);if(!pref)agreed=s;
+      if(isOp){if(jump>=2||(PLACE(c)&&jump>=1&&!pm.force))lo(me,19);else if(jump===1)lo(me,16)}
+      else if(jump===1&&!PLACE(c))lo(me,10);
+      tx(pref?`returns to partner's first suit`:`supports ${PL[s]}${jump>0&&!PLACE(c)?' with extra values':''}`);
+    }
+    else if(suit){
+      ln(me,s,4);
+      if(isOp&&me.bids.length===1&&/^1[CDHS]$/.test(o)){
+        const os=o[1],rev=L===2&&ST.indexOf(s)>ST.indexOf(os)&&jump===0;
+        if(jump>0){lo(me,19);gf=true;m.force=1;tx(`is a jump shift: four or more ${PL[s]} and 19 or more points`)}
+        else if(rev){lo(me,16);m.force=1;tx(`is a reverse: four or more ${PL[s]} and 16 or more points`)}
+        else tx(`shows four or more ${PL[s]}`);
+      }else{if(!PLACE(c)&&!me.passed)m.force=1;tx(`shows four or more ${PL[s]}${m.force?' and is forcing':''}`)}
+    }
+    if(pm.inv&&!PLACE(c)&&!m.force&&!m.art){hi(me,me.min+(ntO&&isOp?0:2));m.txt=(m.txt||'is natural')+', and it declines the invitation: a minimum'}
+    me.bids.push(c);last=c;
+    if(m.xfer&&!m.ans)me.nb.push(m.xfer);
+    else if(suit&&(!m.art||(pm.stay&&s!=='D'))&&!me.nb.includes(s))me.nb.push(s);
+    /* a limited hand stays limited */
+    const cap=me.passed?12:i===k||!isOp?null:{'1N':17,'2N':21,'3N':27}[o]??(+o[0]>=2&&o!=='2C'?11:null);
+    if(cap!=null){if(me.max>cap)me.max=cap;if(me.min>cap)me.min=cap}
+  }
+  return {pl,meta,agreed,gf,op,k};
+}
+const rngTxt=P=>P.max>=30?`${P.min} or more points`:P.min===P.max?`about ${P.min} points`:`about ${P.min}–${P.max} points`;
+function natural(I,seq,C){
+  const n=seq.length;let k=0;while(seq[k]==='P')k++;
+  if(k===n)return openSolve(I);
+  const A=natRead(seq,C),me=A.pl[n%2],pa=A.pl[1-n%2],pm=A.meta[n-1]||{},mym=A.meta[n-2]||{},{len,tot:p}=I;
+  const lb=seq[n-1],lbL=+lb[0],lbS=lb[1];
+  const ok=b=>b==='P'||(b.length===2&&+b[0]<=7&&bidIdx(b)>bidIdx(lb));
+  const cheap=s=>{const l=lbL+(ST.indexOf(s)>ST.indexOf(lbS)?0:1);return l<=7?l+s:null};
+  const nat=r=>r&&({...r,ok:r.ok.filter(ok),nat:true});
+  const said=`Partner's ${bt(lb)} ${pm.txt||'is natural'}.`;
+  /* 1. answers that conventions require */
+  if(pm.ask==='kc')return nat(kcResp(I,pm.trump,C));
+  if(pm.ask==='gerber'){const a=aces(I);return nat(R(['4D','4H','4S','4N','4D'][a],[],[`Partner's 4♣ is Gerber, asking for aces. You have ${a}.`,'Answer in steps: 4♦ = 0 or 4 aces, 4♥ = 1, 4♠ = 2, 4NT = 3.']))}
+  if(pm.ans&&mym.ask==='kc'){const r=slamDecide(I,mym.trump,lb,C,pa.min);if(r)return nat(r)}
+  if(pm.ans&&mym.ask==='gerber'){
+    const mine=aces(I),opts={'4D':[0,4],'4H':[1],'4S':[2],'4N':[3]}[lb],pa0=opts.find(v=>v+mine<=4)??opts[0],t=mine+pa0;
+    if(t>=3)return nat(R('6N',[],[`You have ${mine} ace${mine===1?'':'s'} and partner has ${pa0}: ${t} together. Bid 6NT.`]));
+    return nat(lb==='4N'?R('P',[],[`Two aces are missing. Pass 4NT.`]):R('4N',[],[`You have ${mine} and partner has ${pa0}: two aces are missing. Sign off in 4NT.`]));
+  }
+  if(pm.stay){const l=lbL;const b=len.H>=4?l+'H':len.S>=4?l+'S':l+'D';return nat(R(b,[],[`Partner's ${bt(lb)} is Stayman, asking for a four-card major.`,b[1]==='D'?`You have none, so bid ${bt(b)}. It says nothing about diamonds.`:`Show your four ${PL[b[1]]}: ${bt(b)}.`]))}
+  if(pm.xfer){const t=pm.xfer,b=cheap(t);if(b)return nat(R(b,[],[`Partner's ${bt(lb)} is a transfer: partner has length in ${PL[t]}. Complete it by bidding ${bt(b)}.`]))}
+  if(pm.relay)return nat(R('3C',[],['Partner\'s 2♠ asks you to bid 3♣.']));
+  if(pm.quant&&lbL===4){const mid=(me.min+Math.min(me.max,me.min+4))/2;return nat(p>=mid?R('6N',[],[said,`You have ${p} HCP, the top half of what you have shown. Accept: 6NT.`]):R('P',[],[said,`You have ${p} HCP, the bottom of what you have shown. Pass.`]))}
+  if(pm.jac)return nat(j2Reb(I,pm.jac));
+  if(pm.gtry&&len[pm.gtry]>=3){const t=pm.gtry,sp=supPts(I,t),top=me.max>=30?me.min+3:(me.min+me.max)/2,g=sp>=top||(sp>=me.min+2&&len[lbS]>=3&&hon(I,lbS,4)>=1)||(len[lbS]<=1&&sp>=me.min+1);
+    if(ok('4'+t))return nat(R(g?'4'+t:'3'+t,[],[said,g?`You have ${sp} dummy points${len[lbS]<=1?` and a short ${NAME[lbS]} suit`:''}: the better part of what you have shown. Accept: 4${SYM[t]}.`:`You have ${sp} dummy points, near the bottom of what you have shown. Decline: 3${SYM[t]}.`]))}
+  if(pm.choice){const t=pm.choice;return nat(len[t]>=3?R('4'+t,[],[said,`You have ${len[t]} ${PL[t]}, so you have an eight-card fit. Bid 4${SYM[t]}.`]):R('P',[],[said,`You have only ${len[t]} ${PL[t]}, so there is no eight-card fit. Pass 3NT.`]))}
+  if(A.pl[1-n%2].bids.length===1&&seq[k]==='2C'&&me.bids.length===0)return nat(r2c(I));
+  /* 2. what the two hands hold together */
+  let fit=A.agreed&&len[A.agreed]+pa.len[A.agreed]>=7?A.agreed:null;
+  if(fit&&!isMaj(fit)){const mj=['S','H'].find(s=>len[s]+pa.len[s]>=8);if(mj)fit=mj}
+  if(!fit){const c=S.filter(s=>len[s]+pa.len[s]>=8).sort((a,b)=>(isMaj(b)-isMaj(a))||((len[b]+pa.len[b])-(len[a]+pa.len[a]))||(ST.indexOf(b)-ST.indexOf(a)));fit=c[0]||null}
+  const supp=fit&&pa.len[fit]>=len[fit]&&len[fit]>=3;
+  const mp=supp?supPts(I,fit):pts(I);
+  const pe=pa.max>=30?pa.min+2:Math.min(pa.max,pa.min+Math.min(2,Math.floor((pa.max-pa.min)/2)));
+  const tp=mp+pe,tmax=mp+pa.max,hmin=p+pa.min;
+  const semi=I.bal||(I.shape[3]>=2&&I.shape[0]<=5);
+  const ntOK=semi&&(pa.bal||S.every(s=>pa.len[s]>=4||stop(I,s)||len[s]>=4));
+  const forced=!!pm.force||(A.gf&&!PLACE(lb));
+  const myLong=S.filter(s=>len[s]>=6||(len[s]>=5&&!me.nb.includes(s))).sort((a,b)=>len[b]-len[a]||(isMaj(b)-isMaj(a)))[0];
+  const paSuits=S.filter(s=>pa.len[s]>=4).sort((a,b)=>pa.len[b]-pa.len[a]);
+  const why=[said,`Partner has shown ${rngTxt(pa)}${paSuits.length?` and ${paSuits.map(s=>`${pa.len[s]}+ ${PL[s]}`).join(', ')}`:pa.bal?' and a balanced hand':''}.`];
+  why.push(`You have ${mp} ${supp?'dummy points':'points'}${mp>p?` (${p} HCP plus ${supp?'short suits':'length'})`:''}, so together you have about ${tp}.`);
+  /* 3. how high: 33 HCP for slam, 25 points for game, 23–24 to invite */
+  const strain=fit&&(isMaj(fit)||!ntOK)?fit:ntOK?'N':fit?fit:myLong?myLong:null;
+  const G={N:3,S:4,H:4,D:5,C:5};
+  let tl,goal;
+  if(hmin>=37&&(fit||ntOK)){tl=7;goal=`You have at least ${hmin} HCP together, so the opponents cannot hold an ace: bid a grand slam.`}
+  else if(hmin>=33&&(fit||ntOK)){tl=6;goal=`You have at least ${hmin} HCP together, so the opponents hold at most ${40-hmin} and cannot have two aces: bid a small slam.`}
+  else if(tp>=25||(A.gf&&!PLACE(lb))){tl=strain?G[strain]:3;goal='That is enough for game.'}
+  else if(tp>=23&&tmax>=25){tl=strain==='N'?2:3;goal='That is close to game, so invite.'}
+  else{tl=0;goal='That is not enough for game.'}
+  if(strain&&strain!=='N'&&!isMaj(strain)&&tl===5&&tp<27&&hmin<33){tl=3;goal='That is enough for game in notrump or a major, but eleven tricks in a minor need more, so stay low.'}
+  /* 4. pass when partner chose a contract, or the contract is reasonable */
+  const fixLvl=fit&&!goodStrain0(lbS)&&cheap(fit)&&+cheap(fit)[0]===lbL;
+  const placeNote=PLACE(lb)&&tl<6&&!fixLvl;
+  function goodStrain0(x){return x===fit||(x==='N'&&(ntOK||pa.bal||!fit))||(x!=='N'&&pa.len[x]>=6)||(x!=='N'&&len[x]+pa.len[x]>=7&&!fit)}
+  const goodStrain=lbS===fit||(lbS==='N'&&(ntOK||pa.bal||!fit))||(lbS!=='N'&&pa.len[lbS]>=6)||(lbS!=='N'&&len[lbS]+pa.len[lbS]>=7&&!fit);
+  const reached=goodStrain&&lbL>=(tl||1)&&!(tl>=6&&lbL<6);
+  const slamWhy=tp>=31?`A slam needs about 33 HCP together, and you can count on only ${hmin}: your ${p} and partner's ${pa.min} or more.`:'';
+  if(!forced&&(placeNote||reached)){
+    const half=tl>0&&tl<G[lbS];
+    return nat(R('P',[],[...why,placeNote?(lbL>=6?`Partner chose a slam, ${bt(lb)}. Pass.`:`Partner chose ${bt(lb)}. ${slamWhy||'You have no reason to bid on.'} Pass.`):half?`That is close to game, but not enough to bid it. ${bt(lb)} is high enough, so pass.`:lbL>=6&&tl>=6?`${goal.replace(/: bid a (small|grand) slam\./,'.')} ${bt(lb)} is the slam you want, so pass.`:`${goal} ${bt(lb)} is a reasonable contract, so pass.`]));
+  }
+  /* 5. slam with a fit: ask for aces first */
+  const asked=me.bids.includes('4N')||A.meta.some(x=>x.ask);
+  if(tl>=6&&fit&&(A.agreed===fit||lbS===fit)&&!asked&&ok('4N')&&!(lbS==='N'))
+    return nat(R('4N',[],[...why,goal.replace(/: bid a (small|grand) slam\./,'.'),`Before you bid a slam, ask for ${C.ask==='bw'?'aces':'key cards'}: 4NT (${ASKN[C.ask]}).`]));
+  /* 6. otherwise bid: the fit, then notrump, then a long suit */
+  const at=(s,l)=>{const c0=cheap(s);if(!c0)return null;return l&&l>=+c0[0]?Math.min(l,7)+s:c0};
+  const ownMaj=me.nb.find(s=>isMaj(s)&&len[s]>=5);
+  let b=null,how='',act='';
+  const fin=x=>tl>=6?goal:tl>=G[x[1]]?`${goal} Bid ${bt(x)}.`:tl?`${goal} Bid ${bt(x)}.`:`That is not enough for game, but ${bt(x)} is a better contract than ${bt(lb)}.`;
+  if(fit&&isMaj(fit)){b=at(fit,tl);how=`You have a fit in ${PL[fit]}: your ${len[fit]} cards and partner's ${pa.len[fit]} or more.`}
+  else if(ntOK&&(tl||!goodStrain)&&!(at('N',tl)==='4N'&&tl<6)){b=at('N',tl);how=`You have no eight-card major fit, and your hand is ${I.bal?'balanced':'fairly balanced'}${pa.bal?'':', with something in the unbid suits'}, so play in notrump.`}
+  else if(fit){
+    if(tl>=6||(tl===5&&!forced))b=at(fit,tl);
+    else{b=cheap(fit);if(b&&+b[0]>4&&!forced)b=null;act=b&&+b[0]<G[fit]?`Raise at the cheapest level, ${bt(b)}, and let partner describe the hand further.`:''}
+    how=`You have a fit in ${PL[fit]}.`;
+  }
+  else if(myLong){
+    if(isMaj(myLong)&&len[myLong]>=6&&tl>=4&&!forced)b=at(myLong,4);
+    else{b=cheap(myLong);if(b&&+b[0]>3&&!forced)b=null;act=b?`Show it at the cheapest level: ${bt(b)}.`:''}
+    how=`You have no fit with partner yet, so show your long suit: ${len[myLong]} ${PL[myLong]}.`;
+  }
+  if(b&&!forced&&+b[0]>Math.max(tl,G[b[1]])&&!(fixLvl&&+b[0]===lbL))b=null;
+  if(b&&fixLvl&&+b[0]===lbL&&b[1]===fit&&lbS!==fit){how=`You have a fit in ${PL[fit]}: your ${len[fit]} cards and partner's ${pa.len[fit]} or more.`;act=`${bt(lb)} is higher than you want to be, but ${PL[fit]} make a better trump suit. Correct to ${bt(b)} at the same level.`}
+  if(b&&!tl&&!forced&&!act){if(goodStrain||+b[0]>lbL+1)b=null}
+  if(!b&&forced){
+    const pref=paSuits.find(s=>len[s]>=3);
+    const newS=S.filter(s=>len[s]>=4&&!pa.nb.includes(s)&&!me.nb.includes(s))[0];
+    const s0=fit||ownMaj||(semi?'N':null)||pref||newS||paSuits.find(s=>len[s]>=2)||'N';
+    b=cheap(s0);how='';
+    act=`Partner's ${bt(lb)} is forcing, so you must bid again. Make the cheapest natural bid: ${b?bt(b):'pass'}${s0===ownMaj?`, rebidding your ${PL[s0]}`:s0==='N'?', in notrump':s0===fit?`, raising ${PL[s0]}`:''}.`;
+  }
+  if(!b)return nat(R('P',[],[...why,`${goal} No better contract is in sight, so pass.`]));
+  const alt=[];
+  if(tl>=3&&fit&&isMaj(fit)&&ntOK&&b[1]===fit&&ok('3N')&&tl<6)alt.push('3N');
+  if(+b[0]===G[b[1]]&&tp<=26&&!forced){const inv0=(b[1]==='N'?2:3)+b[1];if(ok(inv0))alt.push(inv0)}
+  if(tl&&tl<G[b[1]]&&tp>=24){const g0=G[b[1]]+b[1];if(ok(g0))alt.push(g0)}
+  return nat(R(b,alt,[...why,how,act||fin(b)]));
 }
 
 /* ---------- running an auction ---------- */
 const AUC=[
   ['pnt','Partner opens 1NT','Stayman, transfers and invitations, then your next bid.'],
   ['ynt','You open 1NT','Answer partner, then accept or decline invitations.'],
-  ['pmaj','Partner opens 1♥ or 1♠','Raise, then decide on game or slam, with key-card asks.'],
+  ['pmaj','Partner opens 1♥ or 1♠','Raise, then decide on game or slam, with the ace ask.'],
   ['ymaj','You open 1♥ or 1♠','Open, then answer partner\'s raise and look for slam.'],
-  ['reb','You open and rebid','Choose your opening, then your rebid after partner\'s response.'],
+  ['reb','You open and rebid','Choose your opening, then your rebid after partner\'s response. The deal stops after your rebid.'],
 ];
 function dealRest(used){
   const d=[];for(let i=0;i<52;i++){const s=S[i/13|0],r=i%13;if(!used[s].includes(r))d.push(i)}
@@ -1031,7 +1483,7 @@ function pair(pa,pb){
   return null;
 }
 function newDeal(type,C){
-  const nt=ntCls(C),ntc=[[3,nt.stay],[1,nt.stay54],[3,nt.tr],[C.texas?1:0,nt.texas],[C.garbage?1:0,nt.garb],[2,nt.nt],[1,nt.ntw]];
+  const nt=ntCls(C),ntc=[[3,nt.stay],[1,nt.stay54],[3,nt.tr],[1,nt.m3],[C.texas?1:0,nt.texas],[C.garbage?1:0,nt.garb],[2,nt.nt],[1,nt.ntw]];
   let op,hs;
   if(type==='pnt'||type==='ynt'){hs=pair(ntBase,pickW(ntc));op=type==='pnt'?'N':'S'}
   else if(type==='pmaj'||type==='ymaj'){
@@ -1049,15 +1501,18 @@ function newDeal(type,C){
   A.S=op==='S'?A.O:A.R;A.N=op==='S'?A.R:A.O;
   return A;
 }
+/* A.op is the dealer: seq[0] is the dealer's call. */
 const turnS=A=>(A.op==='S')===(A.seq.length%2===0);
 function advance(A,C){
   while(!A.over){
-    const n=A.seq.length;
-    if(n>0&&A.seq[n-1]==='P'){A.over=true;break}
-    const s=turnS(A);let d=decide(info(s?A.S:A.N),A.seq,C);
+    const n=A.seq.length;let k=0;while(A.seq[k]==='P')k++;
+    if(n>0&&A.seq[n-1]==='P'&&(k<n||n>=2)){A.over=true;A.out=k===n;break}  /* a pass after a bid, or four passes */
+    if(A.type==='reb'&&k===0&&n>0&&A.seq[0]!=='P'&&A.log.filter(x=>x.w==='S').length>=2){A.over=true;A.cut=true;break}
+    const s=turnS(A),I=info(s?A.S:A.N);
     const lb=A.seq.filter(b=>b!=='P').pop(),up=b=>b==='P'||!lb||bidIdx(b)>bidIdx(lb);
-    if(!d||!up(d.best)){A.over=true;A.cut=true;break}      /* outside what the app models */
-    d={...d,ok:d.ok.filter(up)};
+    let d=null;
+    if(!A.off&&n<24){d=decide(I,A.seq,C);if(d&&up(d.best))d={...d,ok:d.ok.filter(up)};else d=null}
+    if(!d){d=n<24?natural(I,A.seq,C):R('P',[],['The auction has gone on long enough. Pass.']);if(!d.auto)d={...d,nat:true};A.off=true}
     if(s&&!d.auto){A.wait=d;return A}
     A.seq.push(d.best);A.log.push({w:s?'S':'N',b:d.best,d,auto:!!d.auto});
   }
@@ -1070,9 +1525,9 @@ function choose(A,b,C,strict){
   return advance(A,C);
 }
 function ideal(A,C){
-  const B={...A,seq:[],log:[],over:false,cut:false,wait:null};
+  const B={...A,seq:[],log:[],over:false,cut:false,off:false,out:false,halted:false,wait:null};
   advance(B,C);let g=0;
-  while(B.wait&&g++<20){const b=B.wait.best;B.log.push({w:'S',b,d:B.wait,good:true});B.seq.push(b);B.wait=null;advance(B,C)}
+  while(B.wait&&g++<30){const b=B.wait.best;B.log.push({w:'S',b,d:B.wait,good:true});B.seq.push(b);B.wait=null;advance(B,C)}
   return B;
 }
 function contract(A){
@@ -1099,34 +1554,35 @@ const LVN={easy:'Easy',medium:'Medium',hard:'Hard',all:'Everything'};
 /* ---------- reminders shown under each hand ---------- */
 function tips(f,C){
   const T={
-    open:['1NT = 15–17 HCP, balanced. 2NT = 20–21, balanced. 2♣ = 22 or more (artificial).','One of a suit = 12–21 HCP. Open your longest suit. With two five-card suits, open the higher-ranking one.','1♥ and 1♠ need five cards. With no five-card major, open your longer minor: 1♦ with 4–4, 1♣ with 3–3.','Weak two (2♦, 2♥, 2♠) = a six-card suit and 5–11 HCP. Three-level preempt = a seven-card suit. Four-level = eight cards.','Rule of 20: with 10–11 HCP, open if your HCP plus the lengths of your two longest suits is 20 or more.'],
-    ntr:['Pass with 0–7, 2NT with 8–9, 3NT with 10–15, 4NT with 16–17 (partner bids 6NT with a maximum), 6NT with 18–19.','Stayman (2♣): 8 or more HCP and a four-card major. With five cards in one major and four in the other, use Stayman first.','Jacoby transfers: 2♦ shows five or more hearts, 2♥ shows five or more spades. Use them at any strength.',C.texas?'Texas transfers: 4♦ shows six or more hearts, 4♥ six or more spades, with game values and no interest in slam.':null,C.garbage?'Garbage Stayman: with 0–7 HCP and short clubs (four or more cards in spades, hearts and diamonds), bid 2♣ and pass any answer.':null],
+    open:['1NT = 15–17 HCP, balanced. 2NT = 20–21, balanced. 3NT = 25–27, balanced. 2♣ = 22 or more (artificial).','One of a suit = 12–21 HCP. Open your longest suit. With two five-card suits, open the higher-ranking one.','1♥ and 1♠ need five cards. With no five-card major, open your longer minor: 1♦ with 4–4, 1♣ with 3–3.','Weak two (2♦, 2♥, 2♠) = a good six-card suit and 5–11 HCP. A good suit has two of the top three honors (A, K, Q) or three of the top five (A, K, Q, J, 10).','Three-level preempt = a seven-card suit. Four-level = eight cards.','Rule of 20: with 10–11 HCP, open if your HCP plus the lengths of your two longest suits is 20 or more.'],
+    ntr:['Pass with 0–7, 2NT with 8–9, 3NT with 10–15, 4NT with 16–17 (partner bids 6NT with a maximum), 6NT with 18–19.','Stayman (2♣): 8 or more HCP and a four-card major. With five cards in one major and four in the other, use Stayman first.','Jacoby transfers: 2♦ shows five or more hearts, 2♥ shows five or more spades. Use them at any strength.','3♥ or 3♠: six or more cards and slam interest (about 14 or more HCP, or 13 with a singleton or void).',C.texas?'Texas transfers (add-on): 4♦ shows six or more hearts, 4♥ six or more spades, with game values and no interest in slam.':'Six-card major and game values without slam interest: transfer, then bid game.',C.garbage?'Garbage Stayman (add-on): with 0–7 HCP and short clubs (four or more cards in spades, hearts and diamonds), bid 2♣ and pass any answer.':null],
     ntb:['After Stayman (2♣): 2♥ = four or more hearts (with both majors, bid hearts first), 2♠ = four spades, 2♦ = no four-card major.','After a Jacoby transfer (2♦ or 2♥), bid the next suit up.'+(C.superAccept?' Super-accept by jumping to the three level with four trumps and 17 HCP.':''),C.texas?'After a Texas transfer (4♦ or 4♥), bid the next suit up: 4♥ or 4♠.':null,C.gerber?'Gerber (4♣) asks for aces: 4♦ = 0 or 4, 4♥ = 1, 4♠ = 2, 4NT = 3.':null],
-    maj:['Pass with 0–5.','Support points, when you have a fit: HCP plus 5 for a void, 3 for a singleton and 1 for a doubleton (with only three trumps: 3, 2 and 1).','Raise to 2: three or more trumps, 6–9 support points.','Limit raise to 3: three or more trumps (usually four), 10–12.','Jump to game: five or more trumps, a singleton or void, and fewer than 10 HCP. This is a preempt.',C.jacoby?'Jacoby 2NT: four or more trumps and 13 or more support points. Forcing to game.':null,C.splinter?'Splinter: a double jump in a new suit (3♠ over 1♥; 4♣, 4♦ or 4♥ over 1♠) shows four or more trumps, game values, and a singleton or void in that suit.':null,C.bergen?'Bergen raises, with four or more trumps: 3♣ = 7–9, 3♦ = 10–12, 3 of the major = 0–6.':null,C.drury?'Drury, after you passed: 2♣ shows three or more trumps and 10–12 support points.':null,'1♠ over 1♥: four or more spades and 6 or more points.',C.sys==='21'?'Two over one: a new suit at the two level shows 12 or more and forces to game. 1NT is forcing for one round and shows 6–12.':'Two over one: a new suit at the two level shows 10 or more. 1NT shows 6–10 and is not forcing.'],
+    maj:['Pass with 0–5.','Dummy points, when you have three or more trumps: HCP plus 5 for a void, 3 for a singleton and 1 for a doubleton (with only three trumps: 3, 2 and 1).','Raise to 2: three or more trumps and 6–10 dummy points.','Limit raise to 3: three or more trumps and 10–11 dummy points.','Jump to game: five or more trumps, a singleton or void, and fewer than 10 HCP. This is a preempt.',C.jacoby?'Jacoby 2NT: four or more trumps and 13 or more dummy points. Forcing to game.':null,'Three trumps and 12 or more dummy points: bid a new suit first, then jump to game.',C.splinter?'Splinter (add-on): a double jump in a new suit shows four or more trumps, game values, and a singleton or void in that suit. Over 1♥: 3♠, 4♣ or 4♦. Over 1♠: 4♣, 4♦ or 4♥.':null,C.bergen?'Bergen raises (add-on), with four or more trumps: 3♣ = 7–9, 3♦ = 10–12, 3 of the major = 0–6.':null,C.drury?'Drury (add-on), after you passed: 2♣ shows three or more trumps and 10–12 dummy points.':null,'1♠ over 1♥: four or more spades and 6 or more points.',C.sys==='21'?'Two over one: a new suit at the two level shows 12 or more and forces to game. 1NT is forcing for one round and shows 6–12.':'Two over one: a new suit at the two level shows 10 or more and four or more cards. 1NT shows 6–9 and is not forcing.','3NT: 15–17 HCP, balanced, with two cards in partner\'s major.'],
     j2:['After 1♥ or 1♠ and partner\'s Jacoby 2NT:','3 of a new suit = a singleton or void in that suit.','4 of a new suit = a good five-card suit (two of the top three honors).','3 of the major = 18 or more. 3NT = 15–17. 4 of the major = 12–14, a minimum.'],
-    min:['Pass with 0–5.','Show a four-card major first: with 4–4 bid 1♥, with 5–5 bid 1♠, otherwise bid the longer major.','1♦ over 1♣: four or more diamonds and no four-card major.','A raise needs five clubs over 1♣ (it can be a three-card suit) or four diamonds over 1♦. '+(C.inverted?'Inverted: 2 = 10 or more and forcing; 3 = weak (about 6–9).':'Standard: 2 = 6–10; 3 = 11–12.'),'Notrump: 1NT = 6–10, 2NT = 13–15, 3NT = 16–17.','2♣ over 1♦: four or more clubs and '+(C.sys==='21'?'12 or more (forcing to game in 2/1).':'10 or more.')],
-    r2c:['Partner\'s 2♣ is forcing. Never pass it.','2♦ = waiting. It is the usual answer.','Positive response: 8 or more HCP and a good five-card suit (two of the top three honors): 2♥, 2♠, 3♣ or 3♦. 2NT = 8 or more, balanced.'],
+    min:['Pass with 0–5, unless you can raise: a raise counts dummy points.','Show a four-card major first: with 4–4 bid 1♥, with 5–5 bid 1♠, otherwise bid the longer major.','1♦ over 1♣: four or more diamonds and no four-card major.','A raise needs five clubs over 1♣ (it can be a three-card suit) or four diamonds over 1♦. '+(C.inverted?'Inverted (add-on): 2 = 10 or more HCP and forcing; 3 = weak (about 6–9).':'Standard: 2 = 6–10 dummy points; 3 = 11–12, inviting 3NT.'),'Notrump, with a balanced hand: 1NT = 6–10, 2NT = 13–15, 3NT = 16–18.','2♣ over 1♦: four or more clubs and '+(C.sys==='21'?'12 or more (forcing to game in 2/1).':'10 or more.')],
+    r2c:['Partner\'s 2♣ is forcing. Never pass it.','2♦ = waiting. It is the usual answer.','Positive response: 8 or more points and a five-card or longer suit: 2♥, 2♠, 3♣ or 3♦. 2NT = 8 or more, balanced.'],
     w2:['Partner has six cards in the suit and 5–11 HCP.','Four or more trumps: bid game at once, to make it or as a preempt.','Three trumps: raise to the three level. This is a preempt, not an invitation.','15 or more HCP: 2NT asks partner to show an outside ace or king (a feature), or a minimum.','Otherwise, pass.'],
-    kc:[C.ask==='bw'?'Blackwood answers: 5♣ = 0 or 4 aces, 5♦ = 1, 5♥ = 2, 5♠ = 3.':`Key cards are the four aces and the king of trumps. ${ASKN[C.ask]} answers: 5♣ = ${C.ask==='1430'?'1 or 4':'0 or 3'}, 5♦ = ${C.ask==='1430'?'0 or 3':'1 or 4'}, 5♥ = 2 without the trump queen, 5♠ = 2 with the trump queen.`],
-    ov:['1NT overcall: 15–18 HCP, balanced, with a stopper in their suit.','One-level overcall: 8–16 HCP and a good five-card suit. Two-level overcall: 10–16 and a good suit (six cards, or five with two of the top three honors).','Weak jump overcall: a six-card suit and 5–10 HCP.','Takeout double: 12 or more HCP, short in their suit, and three or more cards in each other suit. Also any hand of 17 or more that is too strong to overcall.',C.michaels?'Michaels cue bid (2 of their suit): five or more cards in both majors over a minor, or in the other major and a minor over a major.':null,C.unusual?'Unusual 2NT: five or more cards in each of the two lowest unbid suits.':null,C.michaels||C.unusual?'In this app, two-suited bids are for about 6–11 HCP. With more, overcall and bid again.':null],
-    nx:['After 1♣ or 1♦ and a 1♥ overcall: double = exactly four spades; 1♠ = five or more spades.','After a 1♠ overcall: double = four or more hearts (or five hearts with 6–9); 2♥ = five or more hearts and 10 or more points.','No major to show: bid 1NT with 6–10, a balanced hand and a stopper; or raise partner\'s minor; or pass.'],
-    adv:['You must bid: partner\'s double asks for your best suit, and a pass would turn it into a penalty double.','Bid your longest unbid suit. Prefer a major.','0–8 HCP: bid at the cheapest level. 9–11: jump one level. 12 or more: cue bid their suit.','1NT: 6–10, balanced, with a stopper in their suit and no four-card major.'],
+    kc:[C.ask==='bw'?'Blackwood answers: 5♣ = 0 or 4 aces, 5♦ = 1, 5♥ = 2, 5♠ = 3.':`Key cards are the four aces and the king of trumps. ${ASKN[C.ask]} answers: 5♣ = ${C.ask==='1430'?'1 or 4':'0 or 3'}, 5♦ = ${C.ask==='1430'?'0 or 3':'1 or 4'}, 5♥ = 2 without the trump queen, 5♠ = 2 with the trump queen.`,'When an answer has two meanings, the asker takes the lower count unless the auction rules it out.'],
+    ov:['1NT overcall: 15–18 HCP, balanced, with a stopper in their suit.','One-level overcall: 8–16 HCP and a good five-card suit. Two-level overcall: 10–16 and a good suit (six cards, or five with two of the top three honors).','Weak jump overcall: like an opening at that level. Two-level jump = a good six-card suit and 5–10 HCP. Three-level jump = a seven-card suit.','Takeout double: 12 or more HCP, short in their suit, and three or more cards in each other suit. Also a hand of 17 or more that is too strong to overcall. Never double with four or more cards in their suit, unless you are strong and plan to bid your own long suit.',C.michaels?'Michaels cue bid (2 of their suit): five or more cards in both majors over a minor (8 or more points), or in the other major and a minor over a major (10 or more points).':null,C.unusual?'Unusual 2NT: five or more cards in each of the two lowest unbid suits. The booklet gives no point range; this app uses 6 or more HCP.':null],
+    nx:['After 1♣ or 1♦ and a 1♥ overcall: double = exactly four spades; 1♠ = five or more spades.','After a 1♠ overcall: double = four hearts and 6 or more points, or five hearts and 5–10; 2♥ = five or more hearts and 11 or more points.','No major to show: bid 1NT with 6–10, a balanced hand and a stopper; or raise partner\'s minor; or pass. With 11–12, bid 2NT or jump in partner\'s minor.'],
+    adv:['You must bid: partner\'s double asks for your best suit, and a pass would turn it into a penalty double.','Bid a four-card or longer major if you have one. Otherwise bid your longest suit.','0–8 HCP: bid at the cheapest level. 9–11: jump one level, but only with four or more cards in the suit. 12 or more: cue bid their suit.','1NT: 6–10, balanced, with a stopper in their suit and no four-card major. 2NT: 11–12.'],
   };
   return (T[f]||[]).filter(Boolean);
 }
+/* [key, name, description, part of SAYC?] */
 const CONV=[
-  ['texas','Texas transfers','Over 1NT, 4♦ and 4♥ transfer to 4♥ and 4♠.'],
-  ['garbage','Garbage Stayman','Over 1NT, 2♣ with a weak hand and short clubs, planning to pass any answer.'],
-  ['superAccept','Super-accepts','After a transfer, the 1NT opener jumps with four trumps and 17 HCP.'],
-  ['gerber','Gerber','Over 1NT, 4♣ asks for aces.'],
-  ['jacoby','Jacoby 2NT','Over 1♥ or 1♠, 2NT is a game-forcing raise.'],
-  ['splinter','Splinter bids','A double jump in a new suit: a raise with a singleton or void there.'],
-  ['bergen','Bergen raises','With four trumps: 3♣ = 7–9, 3♦ = 10–12, 3 of the major = weak.'],
-  ['drury','Drury','After you pass, 2♣ over partner\'s 1♥ or 1♠ shows a limit raise.'],
-  ['inverted','Inverted minors','A raise to 2♣ or 2♦ is 10 or more and forcing; a jump raise is weak.'],
-  ['michaels','Michaels cue bids','A cue bid of their suit shows a two-suited hand.'],
-  ['unusual','Unusual 2NT','A jump to 2NT shows the two lowest unbid suits.'],
-  ['negx','Negative doubles','After partner opens and the next player overcalls, double shows the other major.'],
+  ['superAccept','Super-accepts','After a transfer, the 1NT opener jumps with four trumps and 17 HCP.',true],
+  ['gerber','Gerber','Over 1NT or 2NT, 4♣ asks for aces.',true],
+  ['jacoby','Jacoby 2NT','Over 1♥ or 1♠, 2NT is a game-forcing raise.',true],
+  ['michaels','Michaels cue bids','A cue bid of their suit shows a two-suited hand.',true],
+  ['unusual','Unusual 2NT','A jump to 2NT shows the two lowest unbid suits.',true],
+  ['negx','Negative doubles','After partner opens and the next player overcalls, double shows the other major.',true],
+  ['texas','Texas transfers','Over 1NT, 4♦ and 4♥ transfer to 4♥ and 4♠ with no slam interest.',false],
+  ['garbage','Garbage Stayman','Over 1NT, 2♣ with a weak hand and short clubs, planning to pass any answer.',false],
+  ['splinter','Splinter bids','A double jump in a new suit: a raise with a singleton or void there.',false],
+  ['bergen','Bergen raises','With four trumps: 3♣ = 7–9, 3♦ = 10–12, 3 of the major = weak.',false],
+  ['drury','Drury','After you pass, 2♣ over partner\'s 1♥ or 1♠ shows a limit raise.',false],
+  ['inverted','Inverted minors','A raise to 2♣ or 2♦ is 10 or more and forcing; a jump raise is weak.',false],
 ];
 const CONVN=Object.fromEntries(CONV.map(([k,n])=>[k,n]));
 /*ENGINE END*/
@@ -1136,12 +1592,14 @@ const $=id=>document.getElementById(id);
 const col=t=>String(t).replace(/[♥♦]/g,'<span class="rs">$&</span>');
 const KEY='bridge-practice-v2';
 const DEFSEL=['open','nt-mix','maj-mix','min-resp','resp-2c','resp-weak'];
-let st={ctx:null,pick:null,view:'practice',conv:{...DEF},sel:[...DEFSEL],stats:{},tot:{n:0,ok:0,st:0,best:0},missed:[],showpts:false,mode:'normal',arm:false,
+const OLDDEF={sys:'sayc',ask:'1430',texas:true,garbage:false,superAccept:true,gerber:true,jacoby:true,splinter:true,bergen:false,drury:true,inverted:false,michaels:true,unusual:true,negx:true};
+let st={ctx:null,pick:null,res:null,view:'practice',conv:{...DEF},sel:[...DEFSEL],stats:{},tot:{n:0,ok:0,st:0,best:0},missed:[],showpts:false,mode:'normal',arm:false,
   quiz:null,qsaved:null,qhist:[],qlast:null,qlen:10,qarm:false,qearm:false,au:null,amode:'branch',atypes:AUC.map(x=>x[0]),ast:{deals:0,perfect:0,dec:0,ok:0}};
 try{
   const s=JSON.parse(localStorage.getItem(KEY)||'null');
   if(s){
-    if(s.conv)st.conv={...DEF,...s.conv};
+    /* Version 1 saved the old defaults (RKCB, Texas, splinters, Drury). If she never changed them, move her to the SAYC defaults. */
+    if(s.conv)st.conv=(!s.v&&Object.keys(OLDDEF).every(k=>s.conv[k]===OLDDEF[k]))?{...DEF}:{...DEF,...s.conv};
     if(Array.isArray(s.sel))st.sel=s.sel.filter(id=>DRM[id]);
     if(s.stats)st.stats=s.stats;
     if(s.tot)st.tot={n:0,ok:0,st:0,best:0,...s.tot};
@@ -1154,18 +1612,25 @@ try{
     if(s.amode==='strict')st.amode='strict';
     if(Array.isArray(s.atypes))st.atypes=s.atypes.filter(t=>AUC.some(x=>x[0]===t));
     if(s.ast)st.ast={...st.ast,...s.ast};
+    const okCtx=c=>c&&DRM[c.d]&&c.h&&Array.isArray(c.calls);
+    if(s.cur&&okCtx(s.cur.ctx)){st.ctx=s.cur.ctx;st.pick=typeof s.cur.pick==='string'?s.cur.pick:null;st.res=st.pick!==null&&s.cur.res&&Array.isArray(s.cur.res.ok)?s.cur.res:null;if(s.cur.mode==='missed'&&st.missed.length)st.mode='missed'}
+    if(s.au&&s.au.S&&s.au.N&&Array.isArray(s.au.seq)&&Array.isArray(s.au.log)&&AUC.some(x=>x[0]===s.au.type))st.au=s.au;
   }else{
     const v1=JSON.parse(localStorage.getItem('bridge-practice-v1')||'null');
     if(v1&&v1.stats){st.tot={n:0,ok:0,st:0,best:0,...v1.stats};st.stats.open={n:v1.stats.n||0,ok:v1.stats.ok||0};st.showpts=!!v1.showpts}
   }
 }catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({conv:st.conv,sel:st.sel,stats:st.stats,tot:st.tot,missed:st.missed,showpts:st.showpts,
-  qhist:st.qhist,qlast:st.qlast,qlen:st.qlen,quiz:st.quiz?{...st.quiz,q:st.ctx,p:st.pick}:null,amode:st.amode,atypes:st.atypes,ast:st.ast}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:2,conv:st.conv,sel:st.sel,stats:st.stats,tot:st.tot,missed:st.missed,showpts:st.showpts,
+  qhist:st.qhist,qlast:st.qlast,qlen:st.qlen,quiz:st.quiz?{...st.quiz,q:st.ctx,p:st.pick,r:st.res}:null,amode:st.amode,atypes:st.atypes,ast:st.ast,
+  cur:st.quiz?null:{ctx:st.ctx,pick:st.pick,res:st.res,mode:st.mode},au:st.au}))}catch(e){}}
 
 const avail=d=>!d.need||d.need.some(k=>st.conv[k]);
 function active(){const a=DR.filter(d=>st.sel.includes(d.id)&&avail(d));return a.length?a:[DRM.open]}
 function fresh(){const a=active(),d=a[rnd(a.length)],c=d.gen(st.conv);c.d=d.id;c.k=Date.now().toString(36)+rnd(1e9).toString(36);return c}
 const solved=()=>solveCtx(st.ctx,st.conv);
+/* the verdict is stored when she answers, so a later change of conventions does not rewrite it */
+const verdict=()=>st.res||solved();
+const focusBid=id=>{const b=$(id)?.querySelector('button[data-b]:not([disabled])');b?.focus({preventScroll:true})};
 
 /* ---------- practice table ---------- */
 function drawBar(){
@@ -1173,9 +1638,11 @@ function drawBar(){
   if(st.quiz){const q=st.quiz;$('bar').innerHTML=`<span class="chip">Quiz · ${LVN[q.lv]}</span><span>Question ${Math.min(st.pick===null?q.i+1:q.i,q.n)} of ${q.n} · ${q.right} right</span><button class="link" data-act="quit">${st.qarm?'Tap again to quit':'Quit quiz'}</button>`;return}
   $('bar').innerHTML=st.mode==='missed'
     ?`<span class="chip">Missed hands: ${st.missed.length} left</span><button class="link" data-act="leave">Back to my drills</button>`
-    :`<span class="chip">${col(DRM[st.ctx.d].name)}</span><span>${a.length===1?'1 drill picked':a.length+' drills picked'}</span><button class="link" data-act="drills">Change drills</button>`;
+    :DR.some(d=>st.sel.includes(d.id)&&avail(d))
+      ?`<span class="chip">${col(DRM[st.ctx.d].name)}</span><span>${a.length===1?'1 drill picked':a.length+' drills picked'}</span><button class="link" data-act="drills">Change drills</button>`
+      :`<span class="chip">${col(DRM[st.ctx.d].name)}</span><span>No drills are ticked, so new hands come from Opening bids.</span><button class="link" data-act="drills">Pick drills</button>`;
 }
-function drawStats(){const t=st.tot;$('s-ok').textContent=t.ok;$('s-n').textContent=t.n;$('s-st').textContent=t.st;$('s-best').textContent=t.best}
+function drawStats(){const t=st.tot;$('s-ok').textContent=t.ok;$('s-n').textContent=t.n;$('s-st').textContent=t.st;$('s-best').textContent=t.best;$('stats').hidden=!!st.quiz}
 function callHTML(x){return x==='P'?'Pass':x==='X'?'Dbl':x==='XX'?'Rdbl':col(x[0]+SYM[x[1]])}
 function aucHTML(c,dl,q){
   const cells=[];
@@ -1213,12 +1680,12 @@ function drawHand(){
 function drawBox(){
   const L=legal(st.ctx.calls),done=st.pick!==null;
   $('box').innerHTML=boxHTML(L,done);
-  if(done){const r=solved();const q=b=>$('box').querySelector(`[data-b="${b}"]`);q(st.pick)?.classList.add('pick');q(r.best)?.classList.add('best')}
+  if(done){const r=verdict();const q=b=>$('box').querySelector(`[data-b="${b}"]`);q(st.pick)?.classList.add('pick');q(r.best)?.classList.add('best')}
 }
 function drawFb(){
   const done=st.pick!==null;$('fb').classList.toggle('on',done);
   if(!done)return;
-  const r=solved(),I=info(st.ctx.h),good=r.ok.includes(st.pick),others=r.ok.filter(b=>b!==r.best);
+  const r=verdict(),I=info(st.ctx.h),good=r.ok.includes(st.pick),others=r.ok.filter(b=>b!==r.best);
   const v=$('verdict');v.className='verdict '+(good?'ok':'bad');
   v.textContent=good?(st.pick===r.best?'Correct.':'Also fine.'):'Not quite.';
   $('fbtext').innerHTML=col((st.pick===r.best?`${bt(r.best)} is the standard bid.`:`You chose ${bt(st.pick)}. The standard bid is ${bt(r.best)}.`)+(others.length?` Also accepted: ${others.map(bt).join(', ')}.`:''));
@@ -1231,36 +1698,48 @@ function render(){
   drawBox();drawFb();
   $('tip').innerHTML=tips(DRM[st.ctx.d].fam,st.conv).map(t=>`<li>${col(t)}</li>`).join('');
   $('showpts').checked=st.showpts;
-  $('skip').hidden=!!st.quiz;
+  $('skip').hidden=!!st.quiz||(st.mode==='missed'&&st.missed.length<2);
+  $('skip').textContent=st.mode==='missed'?'Next missed hand':'New hand';
   $('next').textContent=st.quiz?(st.quiz.i>=st.quiz.n?'See my results':'Next question'):'Next hand';
 }
 function answer(b){
   if(st.pick!==null)return;
-  st.pick=b;const r=solved(),good=r.ok.includes(b),d=st.ctx.d;
-  const s=st.stats[d]||(st.stats[d]={n:0,ok:0}),t=st.tot;
-  s.n++;t.n++;
-  if(good){s.ok++;t.ok++;t.st++;t.best=Math.max(t.best,t.st)}else t.st=0;
-  if(st.quiz){const q=st.quiz;q.i++;if(good)q.right++;else q.miss.push({d,pick:b,best:r.best})}
-  const i=st.missed.findIndex(c=>c.k===st.ctx.k);
-  if(st.ctx.re){if(i>=0){const [c]=st.missed.splice(i,1);if(!good)st.missed.push(c)}}
-  else if(!good&&i<0){const c={...st.ctx};delete c.re;st.missed.push(c);if(st.missed.length>40)st.missed.shift()}
+  const r=solved(),good=r.ok.includes(b),d=st.ctx.d;
+  st.pick=b;st.res={best:r.best,ok:[...r.ok],why:[...r.why]};
+  if(st.quiz){
+    /* quiz answers count only toward the quiz; missed quiz hands are saved when the quiz ends */
+    const q=st.quiz;q.i++;if(good)q.right++;else{const c={...st.ctx};delete c.re;q.miss.push({d,pick:b,best:r.best,k:c.k,ctx:c})}
+  }else{
+    const s=st.stats[d]||(st.stats[d]={n:0,ok:0}),t=st.tot;
+    s.n++;t.n++;
+    if(good){s.ok++;t.ok++;t.st++;t.best=Math.max(t.best,t.st)}else t.st=0;
+    const i=st.missed.findIndex(c=>c.k===st.ctx.k);
+    if(st.ctx.re){if(i>=0){const [c]=st.missed.splice(i,1);if(!good)st.missed.push(c)}}
+    else if(!good&&i<0){const c={...st.ctx};delete c.re;st.missed.push(c);if(st.missed.length>40)st.missed.shift()}
+  }
   save();render();
   $('next').focus({preventScroll:true});
 }
 function next(){
-  if(st.quiz){if(st.quiz.i>=st.quiz.n){finishQuiz();return}st.ctx=quizCtx();st.pick=null;save();render();return}
+  if(st.quiz){if(st.quiz.i>=st.quiz.n){finishQuiz();return}st.ctx=quizCtx();st.pick=null;st.res=null;save();render();focusBid('box');return}
   if(st.mode==='missed'&&st.missed.length){st.ctx=JSON.parse(JSON.stringify(st.missed[0]));st.ctx.re=1}
   else{st.mode='normal';st.ctx=fresh()}
-  st.pick=null;render();
+  st.pick=null;st.res=null;save();render();focusBid('box');
+}
+/* in missed-hands mode, skipping moves this hand to the back of the queue */
+function skip(){
+  if(st.mode==='missed'&&st.pick===null){const i=st.missed.findIndex(c=>c.k===st.ctx.k);if(i>=0){const [c]=st.missed.splice(i,1);st.missed.push(c)}}
+  next();
 }
 $('box').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(b&&!b.disabled)answer(b.dataset.b)});
 $('next').addEventListener('click',next);
-$('skip').addEventListener('click',next);
+$('skip').addEventListener('click',skip);
 $('showpts').addEventListener('change',e=>{st.showpts=e.target.checked;save();drawHand()});
+$('a-showpts').addEventListener('change',e=>{st.showpts=e.target.checked;save();if(st.au)drawAu()});
 $('bar').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='drills')show('drills');else if(a.dataset.act==='quit'){if(!st.qarm){st.qarm=true;drawBar();return}quitQuiz()}else{st.mode='normal';next()}});
 document.addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('input,select,textarea'))return;
-  if(st.view==='auction'&&st.au&&st.au.over&&!st.au.halted&&(e.key==='n'||e.key==='N')){e.preventDefault();newAu();drawAu();return}
+  if(st.view==='auction'&&st.au&&st.au.over&&!st.au.halted&&(e.key==='n'||e.key==='N')){e.preventDefault();newAu();drawAuSet();drawAu();focusBid('a-box');return}
   if(st.view!=='practice'||st.pick===null)return;
   if(e.key==='n'||e.key==='N'||(e.key==='Enter'&&document.activeElement===$('next'))){e.preventDefault();next()}
 });
@@ -1281,26 +1760,32 @@ function drawDrills(){
     return `<label class="dr${ok?'':' off'}"><input type="checkbox" data-id="${d.id}"${st.sel.includes(d.id)&&ok?' checked':''}${ok?'':' disabled'}><span><b>${col(d.name)}</b><span>${col(d.desc)}</span>${ok?'':`<em>To use this drill, turn on ${d.need.map(k=>CONVN[k]).join(' or ')} under Conventions you play.</em>`}</span></label>`}).join('')}</div>`).join('');
 }
 function drawConv(){
-  $('conv').innerHTML=`<div class="calc"><label>Bidding system<select id="cv-sys"><option value="sayc">Standard American (SAYC)</option><option value="21">2-over-1 game forcing</option></select></label><label>Answers to 4NT<select id="cv-ask"><option value="1430">RKCB 1430</option><option value="3014">RKCB 3014</option><option value="bw">Blackwood (aces only)</option></select></label></div>`+
-    CONV.map(([k,n,dsc])=>`<label class="dr"><input type="checkbox" data-cv="${k}"${st.conv[k]?' checked':''}><span><b>${col(n)}</b><span>${col(dsc)}</span></span></label>`).join('');
+  const box=([k,n,dsc])=>`<label class="dr"><input type="checkbox" data-cv="${k}"${st.conv[k]?' checked':''}><span><b>${col(n)}</b><span>${col(dsc)}</span></span></label>`;
+  $('conv').innerHTML=`<div class="calc"><label>Bidding system<select id="cv-sys"><option value="sayc">Standard American (SAYC)</option><option value="21">2-over-1 game forcing</option></select></label><label>Answers to 4NT<select id="cv-ask"><option value="bw">Blackwood: aces only (SAYC)</option><option value="1430">RKCB 1430 (add-on)</option><option value="3014">RKCB 3014 (add-on)</option></select></label></div>`+
+    `<h3 class="sub">Part of SAYC</h3><p class="small" style="margin:0 0 4px">The SAYC booklet includes these. They start turned on.</p>${CONV.filter(c=>c[3]).map(box).join('')}`+
+    `<h3 class="sub">Add-ons</h3><p class="small" style="margin:0 0 4px">These are not part of SAYC. Turn one on only if you and your partner agree to play it.</p>${CONV.filter(c=>!c[3]).map(box).join('')}`;
   $('cv-sys').value=st.conv.sys;$('cv-ask').value=st.conv.ask;
 }
 $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;st.sel=PRESETS[+b.dataset.pre][1]();save();drawDrills()});
-$('drills').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;st.sel=st.sel.filter(x=>x!==id);if(e.target.checked)st.sel.push(id);save()});
+$('drills').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;st.sel=st.sel.filter(x=>x!==id);if(e.target.checked)st.sel.push(id);$('go-msg').hidden=true;save()});
 $('conv').addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='cv-sys')st.conv.sys=t.value;else if(t.id==='cv-ask')st.conv.ask=t.value;else if(t.dataset.cv)st.conv[t.dataset.cv]=t.checked;else return;
   save();drawDrills();if(st.ctx)render();
 });
-$('go').addEventListener('click',()=>{if(st.quiz){show('practice');return}if(!DR.some(d=>st.sel.includes(d.id)&&avail(d))){st.sel=['open'];save()}st.mode='normal';next();show('practice');window.scrollTo?.(0,0)});
+$('go').addEventListener('click',()=>{
+  if(st.quiz){show('practice');return}
+  if(!DR.some(d=>st.sel.includes(d.id)&&avail(d))){const m=$('go-msg');m.textContent='No drills are ticked. Tick at least one drill, then tap Start practicing.';m.hidden=false;return}
+  $('go-msg').hidden=true;st.mode='normal';show('practice');next();window.scrollTo?.(0,0);
+});
 
 /* ---------- progress ---------- */
 function drawProgress(){
   const t=st.tot,pc=(a,b)=>b?Math.round(100*a/b):0;
-  let h=`<div class="sum"><div><b>${t.ok}</b> of <b>${t.n}</b> correct${t.n?` (${pc(t.ok,t.n)}%)`:''}</div><div>Best streak <b>${t.best}</b></div></div>`;
+  let h=`<h3 class="sub" style="margin-top:4px">Practice hands</h3><div class="sum"><div><b>${t.ok}</b> of <b>${t.n}</b> correct${t.n?` (${pc(t.ok,t.n)}%)`:''}</div><div>Best streak <b>${t.best}</b></div></div><p class="small" style="margin:0 0 10px">These totals count the Practice tab only. Quiz scores are on the Quiz tab, and full auctions are counted below.</p>`;
   if(st.quiz)h+='<p class="hint">A quiz is in progress. To practice missed hands, finish or quit the quiz first.</p>';else h+=st.missed.length?`<p>${st.missed.length===1?'1 hand you missed is':st.missed.length+' hands you missed are'} saved. Practice them until you get each one right.</p><button class="next" data-act="missed" style="margin-top:0">Practice missed hands</button>`:'<p class="hint">Hands you get wrong are saved here, so you can try them again.</p>';
   const rows=DR.filter(d=>st.stats[d.id]&&st.stats[d.id].n);
-  h+=rows.length?'<h3 class="sub">By drill</h3>'+rows.map(d=>{const s=st.stats[d.id],w=pc(s.ok,s.n);return `<div class="pr"><span>${col(d.name)}</span><span>${s.ok} of ${s.n} · ${w}%</span><div class="meter"><i style="width:${w}%"></i></div></div>`}).join(''):'<p class="hint">No hands answered yet.</p>';
+  h+=rows.length?'<h3 class="sub">Practice hands by drill</h3>'+rows.map(d=>{const s=st.stats[d.id],w=pc(s.ok,s.n);return `<div class="pr"><span>${col(d.name)}</span><span>${s.ok} of ${s.n} · ${w}%</span><div class="meter"><i style="width:${w}%"></i></div></div>`}).join(''):'<p class="hint">No hands answered yet.</p>';
   const qs=qstats(st.qhist),au=st.ast;
   h+=`<h3 class="sub">Quizzes and full auctions</h3><p>${qs?`You have taken ${qs.k} ${qs.k===1?'quiz':'quizzes'}. Your average is ${qs.avg}%, and your best is ${qs.best}%. See the Quiz tab for each level.`:'No quizzes yet.'} ${au.deals?`You have played ${au.deals} full ${au.deals===1?'auction':'auctions'}; ${au.perfect} matched every recommended bid.`:'No full auctions yet.'}</p>`;
   h+=`<p><button class="pbtn" data-act="reset" style="margin-top:12px">${st.arm?'Tap again to erase practice and auction progress':'Reset progress'}</button></p><p class="small">Resetting keeps your quiz scores. To erase those, use the Quiz tab.</p>`;
@@ -1310,7 +1795,7 @@ $('prog').addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');if(!a)return;
   if(a.dataset.act==='missed'){st.mode='missed';next();show('practice');return}
   if(!st.arm){st.arm=true;drawProgress();return}
-  st.arm=false;st.stats={};st.tot={n:0,ok:0,st:0,best:0};st.missed=[];st.ast={deals:0,perfect:0,dec:0,ok:0};if(st.mode==='missed')st.mode='normal';save();drawProgress();drawStats();
+  st.arm=false;st.stats={};st.tot={n:0,ok:0,st:0,best:0};st.missed=[];st.ast={deals:0,perfect:0,dec:0,ok:0};if(st.mode==='missed'){st.mode='normal';st.ctx=fresh();st.pick=null;st.res=null}save();drawProgress();drawStats();
 });
 
 /* ---------- tabs ---------- */
@@ -1319,7 +1804,7 @@ function show(v){
   if(!VIEWS.includes(v))v='practice';
   st.view=v;if(v!=='progress')st.arm=false;
   st.qarm=false;st.qearm=false;
-  for(const x of VIEWS){$('v-'+x).hidden=x!==v;$('t-'+x).setAttribute('aria-selected',x===v)}
+  for(const x of VIEWS){$('v-'+x).hidden=x!==v;$('t-'+x).setAttribute('aria-selected',x===v);$('t-'+x).tabIndex=x===v?0:-1}
   if(v==='drills'){drawDrills();drawConv()}
   if(v==='progress')drawProgress();
   if(v==='quiz')drawQuiz();
@@ -1328,17 +1813,25 @@ function show(v){
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
 }
 for(const x of VIEWS)$('t-'+x).addEventListener('click',()=>show(x));
+/* Left and Right arrows (and Home and End) move between the tabs */
+document.querySelector('nav[role=tablist]').addEventListener('keydown',e=>{
+  const i=VIEWS.indexOf(st.view),n=VIEWS.length;let j=null;
+  if(e.key==='ArrowRight')j=(i+1)%n;else if(e.key==='ArrowLeft')j=(i-1+n)%n;else if(e.key==='Home')j=0;else if(e.key==='End')j=n-1;
+  if(j===null)return;e.preventDefault();show(VIEWS[j]);$('t-'+VIEWS[j]).focus();
+});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 
 /* ---------- duplicate scoring ---------- */
 $('c-lvl').innerHTML=[1,2,3,4,5,6,7].map(l=>`<option value="${l}"${l===4?' selected':''}>${l}</option>`).join('');
 $('c-str').innerHTML=[['C','♣ Clubs'],['D','♦ Diamonds'],['H','♥ Hearts'],['S','♠ Spades'],['N','No trump']].map(([v,t])=>`<option value="${v}"${v==='S'?' selected':''}>${t}</option>`).join('');
 function fillRes(){
-  const need=+$('c-lvl').value+6,opts=[];
+  const need=+$('c-lvl').value+6,opts=[],was=$('c-res').value===''?0:+$('c-res').value;
   for(let d=need;d>=1;d--)opts.push([-d,`Down ${d}`]);
   opts.push([0,'Made exactly']);
   for(let o=1;o<=13-need;o++)opts.push([o,`Made with ${o} overtrick${o>1?'s':''}`]);
-  $('c-res').innerHTML=opts.map(([v,t])=>`<option value="${v}"${v===0?' selected':''}>${t}</option>`).join('');
+  /* keep her result if it still fits the new level; otherwise use the closest one */
+  const keep=Math.max(-need,Math.min(13-need,was));
+  $('c-res').innerHTML=opts.map(([v,t])=>`<option value="${v}"${v===keep?' selected':''}>${t}</option>`).join('');
 }
 function score(l,s,dbl,vul,res){
   const minor=s==='C'||s==='D';
@@ -1384,16 +1877,18 @@ function quizCtx(){
 }
 function startQuiz(lv){
   st.quiz={lv,n:st.qlen,i:0,right:0,miss:[]};st.qarm=false;st.mode='normal';
-  st.ctx=quizCtx();st.pick=null;save();show('practice');window.scrollTo?.(0,0);
+  st.ctx=quizCtx();st.pick=null;st.res=null;save();show('practice');window.scrollTo?.(0,0);focusBid('box');
 }
-function quitQuiz(){st.quiz=null;st.qarm=false;st.ctx=fresh();st.pick=null;save();render()}
+/* quitting records nothing: no quiz score and no missed hands */
+function quitQuiz(){st.quiz=null;st.qarm=false;st.ctx=fresh();st.pick=null;st.res=null;save();render()}
 function finishQuiz(){
   const q=st.quiz;if(!q)return;
   const prior=st.qhist.filter(h=>h.lv===q.lv),pb=prior.length?Math.max(...prior.map(h=>pct(h.r,h.n))):null;
   const rec={t:Date.now(),lv:q.lv,n:q.n,r:q.right};
   st.qhist.push(rec);if(st.qhist.length>200)st.qhist.shift();
-  st.qlast={...rec,miss:q.miss,pb};
-  st.quiz=null;st.ctx=fresh();st.pick=null;save();show('quiz');window.scrollTo?.(0,0);
+  for(const m of q.miss)if(m.ctx&&!st.missed.some(c=>c.k===m.k)){st.missed.push(m.ctx);if(st.missed.length>40)st.missed.shift()}
+  st.qlast={...rec,miss:q.miss.map(({ctx,...m})=>m),pb};
+  st.quiz=null;st.ctx=fresh();st.pick=null;st.res=null;save();show('quiz');window.scrollTo?.(0,0);
 }
 function qstats(list){
   if(!list.length)return null;
@@ -1407,7 +1902,7 @@ function drawQuiz(){
     const p=pct(L.r,L.n),badge=L.pb===null?`First ${LVN[L.lv]} quiz`:p>L.pb?'New best':p===L.pb?'Ties your best':'';
     h+=`<div class="result"><p style="margin:0">Your last quiz: ${LVN[L.lv]}, ${fdate(L.t)}${badge?`<span class="badge">${badge}</span>`:''}</p><p class="big">${L.r} of ${L.n}</p><p class="who">${p}% correct.${L.pb!==null?` Your best ${LVN[L.lv]} score before this one was ${L.pb}%.`:''}</p>`+
       (L.miss&&L.miss.length
-        ?`<p style="margin:6px 0 0"><b>Hands you missed.</b> They are also saved under Progress, so you can try them again.</p><ul style="margin:4px 0 0;padding-left:20px">${L.miss.map(m=>`<li>${col(DRM[m.d]?DRM[m.d].name:'A hand')}: you bid ${col(bt(m.pick))}; the standard bid is ${col(bt(m.best))}.</li>`).join('')}</ul>`
+        ?`<p style="margin:6px 0 0"><b>Hands you missed.</b>${missNote(L.miss)}</p><ul style="margin:4px 0 0;padding-left:20px">${L.miss.map(m=>`<li>${col(DRM[m.d]?DRM[m.d].name:'A hand')}: you bid ${col(bt(m.pick))}; the standard bid is ${col(bt(m.best))}.</li>`).join('')}</ul>`
         :'<p style="margin:0">You got every hand right.</p>')+'</div>';
   }
   $('qnow').innerHTML=h;
@@ -1416,38 +1911,82 @@ function drawQuiz(){
   $('qstart').innerHTML=['easy','medium','hard','all'].map(lv=>{const s=qstats(st.qhist.filter(x=>x.lv===lv));return `<button class="qbtn" data-lv="${lv}">${LVN[lv]}<small>${QDESC[lv]}</small><small>${s?`Best ${s.best}%`:'Not taken yet'}</small></button>`}).join('');
   drawRecords();
 }
+/* say the missed hands are under Progress only while they still are */
+function missNote(list){
+  const k=list.filter(m=>m.k&&st.missed.some(c=>c.k===m.k)).length;
+  if(!k)return '';
+  return k===list.length?` ${k===1?'It is':'They are'} also saved under Progress, so you can try ${k===1?'it':'them'} again.`:` ${k} of them ${k===1?'is':'are'} still saved under Progress, so you can try ${k===1?'it':'them'} again.`;
+}
 function drawRecords(){
   const H=st.qhist;
   if(!H.length){$('qrec').innerHTML='<p class="hint">No quizzes yet. After your first quiz, this shows your best score, your average and your most recent score for each level.</p>';return}
   const row=(name,list,cls)=>{const s=qstats(list);return s?`<tr${cls?` class="${cls}"`:''}><td>${name}</td><td>${s.k}</td><td>${s.best}%</td><td>${s.avg}%</td><td>${s.last}%</td></tr>`:`<tr><td>${name}</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>`};
   let h=`<table class="rec"><thead><tr><th>Level</th><th>Quizzes</th><th>Best</th><th>Average</th><th>Most recent</th></tr></thead><tbody>${['easy','medium','hard','all'].map(lv=>row(LVN[lv],H.filter(x=>x.lv===lv))).join('')}${row('All quizzes',H,'all')}</tbody></table>`;
-  h+=`<h3 class="sub">Percent correct on each quiz, most recent ${Math.min(30,H.length)}</h3><div class="chart" id="qchart"><svg id="qsvg" role="img" aria-label="Line chart of your quiz scores in percent, oldest on the left. The table below has the same numbers."></svg><div class="tt" id="qtt"></div></div>`;
-  h+=`<details class="tip"><summary>Show every quiz as a table</summary><table class="rec"><thead><tr><th>Date</th><th>Level</th><th>Score</th><th>Percent</th></tr></thead><tbody>${H.slice().reverse().map(x=>`<tr><td>${fdate(x.t)}</td><td>${LVN[x.lv]}</td><td>${x.r} of ${x.n}</td><td>${pct(x.r,x.n)}%</td></tr>`).join('')}</tbody></table></details>`;
+  const D0=H.slice(-30),lvs=LVORD.filter(lv=>D0.some(x=>x.lv===lv));
+  h+=`<h3 class="sub">Percent correct on each quiz, by level</h3><p class="small" style="margin:0 0 6px">Your most recent ${D0.length===1?'quiz':D0.length+' quizzes'}, numbered in the order you took them. To see one quiz, point at the chart, or select it and use the Left and Right arrow keys.</p>`;
+  h+=`<div class="legend">${lvs.map(lv=>`<span><svg width="24" height="12" aria-hidden="true"><line x1="2" x2="22" y1="6" y2="6" stroke="${LVC[lv]}" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="6" r="4" fill="${LVC[lv]}" stroke="var(--paper)" stroke-width="2"/></svg>${LVN[lv]}</span>`).join('')}</div>`;
+  h+=`<div class="chart" id="qchart"><svg id="qsvg" role="img" tabindex="0" aria-label="Line chart of your quiz scores in percent, one line for each level, by quiz number. The table below has the same numbers."></svg><div class="tt" id="qtt"></div></div>`;
+  h+=`<details class="tip"><summary>Show every quiz as a table</summary><table class="rec"><thead><tr><th>Quiz</th><th>Date</th><th>Level</th><th>Score</th><th>Percent</th></tr></thead><tbody>${H.map((x,i)=>({...x,q:i+1})).reverse().map(x=>`<tr><td>${x.q}</td><td>${fdate(x.t)}</td><td>${LVN[x.lv]}</td><td>${x.r} of ${x.n}</td><td>${pct(x.r,x.n)}%</td></tr>`).join('')}</tbody></table></details>`;
   h+=`<p><button class="pbtn" data-q="erase" style="margin-top:12px">${st.qearm?'Tap again to erase quiz scores':'Erase quiz scores'}</button></p>`;
   $('qrec').innerHTML=h;drawChart();
 }
+/* one line for each level, in fixed colors (validated with the dataviz palette checker in light and dark mode) */
+const LVORD=['easy','medium','hard','all'],LVC={easy:'var(--lv1)',medium:'var(--lv2)',hard:'var(--lv3)',all:'var(--lv4)'};
 function drawChart(){
   const svg=$('qsvg');if(!svg)return;
-  const D=st.qhist.slice(-30),W=Math.max(260,svg.parentNode.clientWidth||600),H=190,l=44,r=16,t=14,b=30,iw=W-l-r,ih=H-t-b;
-  const X=i=>l+(D.length===1?iw/2:i*iw/(D.length-1)),Y=p=>t+(1-p/100)*ih,P=d=>pct(d.r,d.n);
+  const all=st.qhist,off=Math.max(0,all.length-30),D=all.slice(off).map((d,i)=>({...d,q:off+i+1,p:pct(d.r,d.n)}));
+  if(!D.length)return;
+  const W=Math.max(280,svg.parentNode.clientWidth||600),H=220,l=44,r=72,t=14,b=44,iw=W-l-r,ih=H-t-b;
+  const q0=D[0].q,q1=D[D.length-1].q;
+  const X=q=>l+(q1===q0?iw/2:(q-q0)*iw/(q1-q0)),Y=p=>t+(1-p/100)*ih;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
-  let g=[0,50,100].map(p=>`<line x1="${l}" x2="${W-r}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)" stroke-width="1"/><text x="${l-8}" y="${Y(p)+4}" text-anchor="end">${p}%</text>`).join('');
-  g+=`<text x="${X(0)}" y="${H-8}" text-anchor="${D.length===1?'middle':'start'}">${fdate(D[0].t)}</text>`;
-  if(D.length>1)g+=`<text x="${W-r}" y="${H-8}" text-anchor="end">${fdate(D[D.length-1].t)}</text>`;
+  let g=[0,50,100].map(p=>`<line x1="${l}" x2="${l+iw}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)" stroke-width="1"/><text x="${l-8}" y="${Y(p)+4}" text-anchor="end">${p}%</text>`).join('');
+  /* x axis: quiz numbers at a clean step, so labels never crowd */
+  const span=q1-q0,step=[1,2,5,10,20,50].find(k=>span/k<=Math.max(2,Math.floor(iw/56)))||50;
+  const ticks=[];for(let q=Math.ceil(q0/step)*step;q<=q1;q+=step)ticks.push(q);
+  if(!ticks.includes(q0))ticks.unshift(q0);
+  const tk=ticks.filter((q,i)=>i===0||X(q)-X(ticks[i-1])>=28);
+  g+=tk.map(q=>`<line x1="${X(q)}" x2="${X(q)}" y1="${t+ih}" y2="${t+ih+4}" stroke="var(--line)" stroke-width="1"/><text x="${X(q)}" y="${t+ih+18}" text-anchor="middle">${q}</text>`).join('');
+  g+=`<text x="${l+iw/2}" y="${H-6}" text-anchor="middle">Quiz number</text>`;
   g+=`<line id="qx" y1="${t}" y2="${t+ih}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/>`;
-  if(D.length>1)g+=`<polyline fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${D.map((d,i)=>X(i).toFixed(1)+','+Y(P(d)).toFixed(1)).join(' ')}"/>`;
-  g+=D.map((d,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(P(d)).toFixed(1)}" r="5" fill="var(--series)" stroke="var(--paper)" stroke-width="2"/>`).join('');
+  const labs=[];
+  for(const lv of LVORD){
+    const P=D.filter(d=>d.lv===lv);if(!P.length)continue;
+    if(P.length>1)g+=`<polyline fill="none" stroke="${LVC[lv]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${P.map(d=>X(d.q).toFixed(1)+','+Y(d.p).toFixed(1)).join(' ')}"/>`;
+    const e=P[P.length-1];labs.push({lv,x:X(e.q),y:Y(e.p),w:LVN[lv].length*7.4});
+  }
+  g+=D.map((d,i)=>`<circle data-i="${i}" cx="${X(d.q).toFixed(1)}" cy="${Y(d.p).toFixed(1)}" r="5" fill="${LVC[d.lv]}" stroke="var(--paper)" stroke-width="2"/>`).join('');
+  /* direct labels at the end of each line; a label that would collide is left to the legend */
+  const placed=[];
+  for(const L of labs.sort((a,b)=>b.x-a.x)){
+    const right=L.x+10+L.w<=W-2,x0=right?L.x+10:L.x-10-L.w,box={x0,x1:x0+L.w,y0:L.y-9,y1:L.y+7};
+    if(placed.some(B=>box.x0<B.x1&&B.x0<box.x1&&box.y0<B.y1&&B.y0<box.y1))continue;
+    placed.push(box);
+    g+=`<text class="lab" x="${right?L.x+10:L.x-10}" y="${L.y+4}" text-anchor="${right?'start':'end'}">${LVN[L.lv]}</text>`;
+  }
   svg.innerHTML=g;
   const tt=$('qtt'),cx=$('qx');
-  const at=e=>{
-    const R=svg.getBoundingClientRect(),k=R.width/W,x=(e.clientX-R.left)/k;
-    const i=D.length===1?0:Math.max(0,Math.min(D.length-1,Math.round((x-l)/iw*(D.length-1)))),d=D[i],px=X(i),py=Y(P(d));
+  const pick=i=>{
+    const R=svg.getBoundingClientRect(),k=R.width/W||1,d=D[i],px=X(d.q),py=Y(d.p);
+    svg.dataset.i=i;
     cx.setAttribute('x1',px);cx.setAttribute('x2',px);cx.setAttribute('visibility','visible');
-    tt.textContent=`${fdate(d.t)} · ${LVN[d.lv]} · ${d.r} of ${d.n} (${P(d)}%)`;
+    for(const c of svg.querySelectorAll('circle'))c.setAttribute('r',+c.dataset.i===i?6:5);
+    /* the value leads; the level, quiz number and date follow. Built with textContent. */
+    tt.replaceChildren();
+    const top=document.createElement('div'),key=document.createElementNS('http://www.w3.org/2000/svg','svg'),ln=document.createElementNS('http://www.w3.org/2000/svg','line'),v=document.createElement('b');
+    key.setAttribute('width','16');key.setAttribute('height','10');key.setAttribute('aria-hidden','true');
+    for(const [a,b0] of [['x1',1],['x2',15],['y1',5],['y2',5],['stroke',LVC[d.lv]],['stroke-width',3],['stroke-linecap','round']])ln.setAttribute(a,b0);
+    key.append(ln);v.textContent=`${d.p}%`;top.append(key,v,document.createTextNode(` ${d.r} of ${d.n}`));
+    const sub=document.createElement('div');sub.textContent=`${LVN[d.lv]} · Quiz ${d.q} · ${fdate(d.t)}`;
+    tt.append(top,sub);
     tt.style.left=Math.min(Math.max(px*k,90),R.width-90)+'px';tt.style.top=(py*k)+'px';tt.style.display='block';
   };
-  const hide=()=>{tt.style.display='none';cx.setAttribute('visibility','hidden')};
-  svg.onpointermove=at;svg.onpointerdown=at;svg.onpointerleave=hide;
+  const near=e=>{const R=svg.getBoundingClientRect(),x=(e.clientX-R.left)/(R.width/W||1);let bi=0;D.forEach((d,i)=>{if(Math.abs(X(d.q)-x)<Math.abs(X(D[bi].q)-x))bi=i});return bi};
+  const hide=()=>{tt.style.display='none';cx.setAttribute('visibility','hidden');for(const c of svg.querySelectorAll('circle'))c.setAttribute('r',5);delete svg.dataset.i};
+  svg.onpointermove=e=>pick(near(e));svg.onpointerdown=e=>pick(near(e));svg.onpointerleave=()=>{if(document.activeElement!==svg)hide()};
+  svg.onfocus=()=>pick(D.length-1);svg.onblur=hide;
+  svg.onkeydown=e=>{const i=svg.dataset.i===undefined?D.length-1:+svg.dataset.i;
+    if(e.key==='ArrowLeft'){e.preventDefault();pick(Math.max(0,i-1))}else if(e.key==='ArrowRight'){e.preventDefault();pick(Math.min(D.length-1,i+1))}else if(e.key==='Escape')hide()};
 }
 const qro=new ResizeObserver(()=>{if(st.view==='quiz')drawChart()});qro.observe($('qrec'));
 $('qstart').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)startQuiz(b.dataset.lv)});
@@ -1462,28 +2001,36 @@ $('v-quiz').addEventListener('click',e=>{
 /* ---------- full auctions ---------- */
 const AUN=Object.fromEntries(AUC.map(x=>[x[0],x[1]]));
 function newAu(){
-  const ts=st.atypes.length?st.atypes:AUC.map(x=>x[0]);let A=null;
+  /* with no kinds ticked, keep the current deal and say why there is no new one */
+  if(!st.atypes.length){st.aerr=true;return false}
+  st.aerr=false;
+  if(st.au&&st.au.over&&!st.au.scored)finAu(st.au);
+  const ts=st.atypes;let A=null;
   for(let k=0;k<6&&!A;k++)A=newDeal(ts[rnd(ts.length)],st.conv);
-  st.au=A;if(!A)return;
-  A.mode=st.amode;advance(A,st.conv);if(A.over)finAu(A);
+  st.au=A;
+  if(A){A.mode=st.amode;advance(A,st.conv);if(A.over)finAu(A)}
+  save();return !!A;
 }
+/* score a deal once: when it ends, or when she moves on from a deal that stopped at a mistake. Only first tries count. */
+const firstOK=x=>x.good&&!x.retry;
 function finAu(A){
   if(A.scored)return;A.scored=true;
-  const m=A.log.filter(x=>x.w==='S'&&!x.auto),s=st.ast;
-  s.deals++;s.dec+=m.length;s.ok+=m.filter(x=>x.good).length;
-  if(m.length&&m.every(x=>x.good))s.perfect++;
+  const m=A.log.filter(x=>x.w==='S'&&!x.auto),s=st.ast,ok=m.filter(firstOK).length;
+  s.deals++;s.dec+=m.length;s.ok+=ok;
+  if(m.length&&ok===m.length)s.perfect++;
   save();
 }
 const seatOf=(A,i)=>((i%2===0)===(A.op==='S'))?'S':'N';
 const handTxt=h=>S.map(s=>`${SYM[s]} ${h[s].length?h[s].map(r=>RANKS[r]).join(' '):'—'}`).join('  ');
 function seqHTML(A){return A.seq.map((b,i)=>`<span style="white-space:nowrap">${col(bt(b))} <small class="small">${seatOf(A,i)==='S'?'you':'partner'}</small></span>`).join(' – ')}
 function stepHTML(x){
-  const why=`<ul>${(x.d.why||[]).map(t=>`<li>${col(t)}</li>`).join('')}</ul>`;
-  if(x.w==='N')return `<li><p class="sw">Partner: ${col(bt(x.b))}</p><p class="small" style="margin:2px 0 0">From partner's seat:</p>${why}</li>`;
-  if(x.auto)return `<li><p class="sw">You: ${col(bt(x.b))} <small class="small">(made for you: nothing was left to decide)</small></p>${why}</li>`;
+  const why=`<ul>${(x.d.why||[]).map(t=>`<li>${col(t)}</li>`).join('')}</ul>`,tag=x.d.nat?' <span class="tag">natural bidding</span>':'';
+  if(x.w==='N')return `<li><p class="sw">Partner: ${col(bt(x.b))}${tag}</p><p class="small" style="margin:2px 0 0">From partner's seat:</p>${why}</li>`;
+  if(x.auto)return `<li><p class="sw">You: ${col(bt(x.b))}${tag} <small class="small">(made for you: nothing was left to decide)</small></p>${why}</li>`;
   const others=x.d.ok.filter(b=>b!==x.d.best);
-  const mark=x.good?(x.b===x.d.best?'<span class="good">✓ Recommended</span>':'<span class="good">✓ Also fine</span>'):`<span class="bad">✗ Recommended: ${col(bt(x.d.best))}</span>`;
-  return `<li><p class="sw">You: ${col(bt(x.b))} ${mark}</p>${!x.good&&others.length?`<p class="small" style="margin:2px 0 0">Also fine: ${others.map(b=>col(bt(b))).join(', ')}.</p>`:''}${why}</li>`;
+  const mark=x.retry?`<span class="bad">First try: ${col(bt(x.retry))}.</span> <span class="small">${col(bt(x.b))} came on a later try, so it does not count as matched.</span>`
+    :x.good?(x.b===x.d.best?'<span class="good">✓ Recommended</span>':'<span class="good">✓ Also fine</span>'):`<span class="bad">✗ Recommended: ${col(bt(x.d.best))}</span>`;
+  return `<li><p class="sw">You: ${col(bt(x.b))}${tag} ${mark}</p>${!x.good&&others.length?`<p class="small" style="margin:2px 0 0">Also fine: ${others.map(b=>col(bt(b))).join(', ')}.</p>`:''}${why}</li>`;
 }
 function dealHTML(A){
   const I=info(A.S),J=info(A.N);
@@ -1491,7 +2038,7 @@ function dealHTML(A){
   return `<div class="hands"><div><b>Your hand (South)</b>${col(handTxt(A.S))}<br><span class="small">${I.tot} high-card points</span></div><div><b>Partner's hand (North)</b>${col(handTxt(A.N))}<br><span class="small">${J.tot} high-card points</span></div></div><p>Together you have ${I.tot+J.tot} high-card points. Your longest fit is ${fit[1]} cards in ${PL[fit[0]]}.</p>`;
 }
 function endHTML(A){
-  const C=st.conv,m=A.log.filter(x=>x.w==='S'&&!x.auto),good=m.filter(x=>x.good).length;
+  const C=st.conv,m=A.log.filter(x=>x.w==='S'&&!x.auto),good=m.filter(firstOK).length,later=m.filter(x=>x.retry).length;
   if(A.halted){
     const x=A.log[A.log.length-1],others=x.d.ok.filter(b=>b!==x.d.best);
     return `<p>You bid ${col(bt(x.b))}. The recommended bid here is ${col(bt(x.d.best))}.${others.length?` Also fine: ${others.map(b=>col(bt(b))).join(', ')}.`:''}</p><ul>${(x.d.why||[]).map(t=>`<li>${col(t)}</li>`).join('')}</ul>`+
@@ -1500,21 +2047,23 @@ function endHTML(A){
   }
   const k=contract(A),B=ideal(A,C),kb=contract(B),same=B.seq.join()===A.seq.join();
   let h='';
-  if(A.cut){
-    const wrong=m.find(x=>!x.good);
-    h+=`<p>${A.type==='reb'&&!wrong?'This kind of auction ends after your rebid.':wrong?`After your ${col(bt(wrong.b))}, the auction goes outside what the app models, so it stops here.`:'The auction goes past what the app models, so it stops here.'}</p>`;
-  }else if(k)h+=`<p class="big">${col(bt(k.b))}</p><p class="who">Final contract, played by ${k.by==='South'?'you (South)':'partner (North)'}.</p>`;
-  if(m.length)h+=`<p>You matched the recommended bid on <b>${good} of ${m.length}</b> ${m.length===1?'decision':'decisions'}.${good===m.length?'<span class="badge">Perfect deal</span>':''}</p>`;
-  h+=`<h3 class="sub">Recommended auction</h3><p>${seqHTML(B)}</p>`;
-  h+=same?'<p class="good">You bid it exactly this way.</p>':(kb&&!B.cut?`<p class="small">Recommended contract: ${col(bt(kb.b))}, played by ${kb.by==='South'?'you':'partner'}.</p>`:'');
+  if(A.cut)h+=`<p>This practice ends after your rebid, so there is no final contract.</p>`;
+  else if(A.out)h+=`<p class="big">Passed out</p><p class="who">All four players passed. There is no contract, and the deal is not played.</p>`;
+  else if(k)h+=`<p class="big">${col(bt(k.b))}</p><p class="who">Final contract, played by ${k.by==='South'?'you (South)':'partner (North)'}.</p>`;
+  if(m.length)h+=`<p>You matched the recommended bid on <b>${good} of ${m.length}</b> ${m.length===1?'decision':'decisions'}.${good===m.length?'<span class="badge">Perfect deal</span>':''}${later?` ${later===1?'One bid':later+' bids'} came on a later try. Only first tries count.`:''}</p>`;
+  h+=`<h3 class="sub">Recommended auction</h3><p>${B.seq.length?seqHTML(B):'—'}</p>`;
+  h+=same?'<p class="good">You bid it exactly this way.</p>':(B.out?'<p class="small">Recommended result: everyone passes.</p>':kb&&!B.cut?`<p class="small">Recommended contract: ${col(bt(kb.b))}, played by ${kb.by==='South'?'you':'partner'}.</p>`:'');
   h+=`<h3 class="sub">Both hands</h3>${dealHTML(A)}`;
-  h+=`<h3 class="sub">Every bid in your auction, explained</h3><ol class="steps">${A.log.map(stepHTML).join('')}</ol>`;
+  h+=`<h3 class="sub">Every bid in your auction, explained</h3>`;
+  if(A.log.some(x=>x.d.nat))h+=`<p class="small">Bids marked <span class="tag">natural bidding</span> come after the auction left the sequences this app teaches. From there, both of you bid by general judgment: raise with a fit, bid notrump with a balanced hand, rebid a long suit, or pass when the contract is reasonable.</p>`;
+  h+=`<ol class="steps">${A.log.map(stepHTML).join('')}</ol>`;
   h+=`<div class="btnrow"><button class="next" data-au="new">Next deal</button></div><p class="small">Press N for the next deal.</p>`;
   return h;
 }
 function drawAu(){
   const A=st.au;
-  if(!A){$('a-bar').innerHTML='';$('a-ask').textContent='No deal is ready.';$('a-hint').textContent='The app could not deal a hand for these settings. Pick other kinds of auctions below, then tap New deal.';$('a-box').innerHTML='<button class="next" data-au="new">New deal</button>';for(const id of ['a-auc','a-fan','a-line','a-pts','a-sofar','a-end'])$(id).innerHTML='';return}
+  $('a-showpts').checked=st.showpts;
+  if(!A){$('a-bar').innerHTML='';$('a-ask').textContent='No deal is ready.';$('a-hint').textContent=st.aerr?'No kinds of auctions are ticked. Tick at least one under How full auctions work, then tap New deal.':'The app could not deal a hand for these settings. Pick other kinds of auctions below, then tap New deal.';$('a-box').innerHTML='<button class="next" data-au="new">New deal</button>';for(const id of ['a-auc','a-fan','a-line','a-pts','a-sofar','a-end'])$(id).innerHTML='';return}
   const calls=fullCalls(A),waiting=!!A.wait&&!A.over,s=st.ast;
   $('a-bar').innerHTML=`<span class="chip">${col(AUN[A.type])}</span><span>${A.mode==='strict'?'Stops at your first mistake':'Follows your bids'}</span><button class="link" data-au="new">New deal</button>`;
   $('a-stats').innerHTML=`<span>Deals <b>${s.deals}</b></span><span>Perfect <b>${s.perfect}</b></span><span>Bids right <b>${s.ok}</b> of <b>${s.dec}</b></span>`;
@@ -1523,52 +2072,69 @@ function drawAu(){
   $('a-line').innerHTML=lineHTML(A.S);
   const I=info(A.S);$('a-pts').textContent=(st.showpts||A.over)?`${I.tot} high-card points · shape ${I.shape.join('-')}${I.bal?' (balanced)':''}`:'';
   let ask;
-  if(waiting)ask=!A.seq.length?'You are the dealer. What do you open?':A.seq.length===1?`Partner opened ${bt(A.seq[0])}. What do you bid?`:`Partner bid ${bt(A.seq[A.seq.length-1])}. What do you bid now?`;
+  if(waiting)ask=auAsk(A);
   else ask=A.halted?'Not quite.':'The auction is over.';
   $('a-ask').innerHTML=col(ask);
-  $('a-hint').textContent=waiting?(A.mode==='strict'?'The app checks each bid as you make it.':'Bid what you think is right. At the end, the app explains every bid.'):'';
+  $('a-hint').textContent=st.aerr?'No kinds of auctions are ticked, so there is no new deal. Tick at least one under How full auctions work.':waiting?(A.mode==='strict'?'The app checks each bid as you make it. Only your first try at each bid counts.':'Bid what you think is right. At the end, the app explains every bid.'):'';
   $('a-box').innerHTML=waiting?boxHTML(legal(calls),false):'';
   const mine=A.log.filter(x=>x.w==='S'&&!x.auto);
   $('a-sofar').innerHTML=waiting&&mine.length?'Your bids so far: '+mine.map(x=>col(bt(x.b))+(A.mode==='strict'?' <span class="good">✓</span>':'')).join(', '):'';
   $('a-end').innerHTML=A.over?endHTML(A):'';
 }
+/* the question at the top, worded for the auction as it stands */
+function auAsk(A){
+  const n=A.seq.length,last=A.seq[n-1],k=A.seq.findIndex(b=>b!=='P');
+  if(!n)return 'You are the dealer. What do you open?';
+  if(k<0)return 'Partner passed as dealer. What do you open?';
+  if(k===n-1)return `${A.seq[0]==='P'?'You passed, and partner':'Partner'} opened ${bt(last)}. What do you bid?`;
+  return `Partner bid ${bt(last)}. What do you bid now?`;
+}
+function drawAuNote(){
+  $('a-tnote').innerHTML=(st.au&&!st.au.over&&st.au.mode!==st.amode?'<p class="small" style="margin:0 0 6px">The new setting starts with your next deal.</p>':'')+
+    (st.atypes.length?'':'<p class="bad" style="margin:0 0 6px">No kinds are ticked. Tick at least one to get a new deal.</p>');
+}
 function drawAuSet(){
   for(const r of document.querySelectorAll('input[name="amode"]'))r.checked=r.value===st.amode;
-  const note=st.au&&!st.au.over&&st.au.mode!==st.amode?'<p class="small" style="margin:0 0 6px">The new setting starts with your next deal.</p>':'';
-  $('a-types').innerHTML=note+AUC.map(([id,n,dsc])=>`<label class="dr"><input type="checkbox" data-at="${id}"${st.atypes.includes(id)?' checked':''}><span><b>${col(n)}</b><span>${col(dsc)}</span></span></label>`).join('');
+  drawAuNote();
+  $('a-types').innerHTML=AUC.map(([id,n,dsc])=>`<label class="dr"><input type="checkbox" data-at="${id}"${st.atypes.includes(id)?' checked':''}><span><b>${col(n)}</b><span>${col(dsc)}</span></span></label>`).join('');
 }
+/* a retry remembers the first wrong bid, so the end screen and the counters agree */
 function retryAu(){
   const A=st.au;if(!A||!A.halted)return;
-  const x=A.log.pop();A.seq.pop();A.wait=x.d;A.over=false;A.halted=false;drawAu();
+  const x=A.log.pop();A.seq.pop();A.wait=x.d;A.over=false;A.halted=false;
+  A.retry=A.retry||{};if(A.retry[A.log.length]==null)A.retry[A.log.length]=x.b;
+  save();drawAu();focusBid('a-box');
 }
 $('a-box').addEventListener('click',e=>{
   const b=e.target.closest('button[data-b]'),A=st.au;
   if(!b||b.disabled||!A||!A.wait||A.over)return;
+  const at=A.log.length;
   choose(A,b.dataset.b,st.conv,A.mode==='strict');
-  if(A.over)finAu(A);
-  drawAu();drawAuSet();
-  if(A.over)$('a-end').querySelector('button')?.focus({preventScroll:true});
+  if(A.retry&&A.retry[at]!=null&&A.log[at])A.log[at].retry=A.retry[at];
+  if(A.over&&!A.halted)finAu(A);
+  save();drawAu();drawAuSet();
+  if(A.over)$('a-end').querySelector('button')?.focus({preventScroll:true});else focusBid('a-box');
 });
 $('v-auction').addEventListener('click',e=>{
   const b=e.target.closest('[data-au]');if(!b)return;
   if(b.dataset.au==='retry'){retryAu();return}
-  newAu();drawAuSet();drawAu();$('v-auction').scrollIntoView?.({block:'start'});
+  newAu();drawAuSet();drawAu();$('v-auction').scrollIntoView?.({block:'start'});focusBid('a-box');
 });
-$('a-mode').addEventListener('change',e=>{if(e.target.name==='amode'){st.amode=e.target.value==='strict'?'strict':'branch';save();drawAuSet()}});
-$('a-types').addEventListener('change',e=>{const id=e.target.dataset.at;if(!id)return;st.atypes=st.atypes.filter(x=>x!==id);if(e.target.checked)st.atypes.push(id);save()});
+$('a-mode').addEventListener('change',e=>{if(e.target.name==='amode'){st.amode=e.target.value==='strict'?'strict':'branch';save();drawAuNote()}});
+$('a-types').addEventListener('change',e=>{const id=e.target.dataset.at;if(!id)return;st.atypes=st.atypes.filter(x=>x!==id);if(e.target.checked)st.atypes.push(id);if(st.atypes.length)st.aerr=false;save();drawAuNote();drawAu()});
 
 /* ---------- start ---------- */
 function start(data){
   const c=data&&data.ctx;
   if(data&&data.quiz&&LVN[data.quiz.lv])st.quiz=data.quiz;
-  else if(!c&&st.qsaved){const{q,p,...rest}=st.qsaved;st.quiz={miss:[],...rest};st.ctx=q;st.pick=p??null}
+  else if(!c&&st.qsaved){const{q,p,r,...rest}=st.qsaved;st.quiz={miss:[],...rest};st.ctx=q;st.pick=p??null;st.res=st.pick!==null&&r&&Array.isArray(r.ok)?r:null}
   if(data&&data.au&&data.au.S&&data.au.N)st.au=data.au;
-  if(c&&DRM[c.d]&&c.h&&c.calls){st.ctx=c;st.pick=data.pick??null;st.mode=data.mode==='missed'?'missed':'normal'}
+  if(c&&DRM[c.d]&&c.h&&c.calls){st.ctx=c;st.pick=data.pick??null;st.res=data.res??null;st.mode=data.mode==='missed'?'missed':'normal'}
   else if(!st.ctx)st.ctx=fresh();
   render();
   const hv=location.hash.slice(1);show(hv==='bids'?'practice':hv);
 }
-window.claude?.hot?.snapshot?.(()=>({ctx:st.ctx,pick:st.pick,mode:st.mode,quiz:st.quiz,au:st.au}));
+window.claude?.hot?.snapshot?.(()=>({ctx:st.ctx,pick:st.pick,res:st.res,mode:st.mode,quiz:st.quiz,au:st.au}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
