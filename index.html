@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bridge practice</title>
-<meta name="claude:search" content="A bridge bidding practice table with 31 drills: opening bids, responses to 1NT, majors, minors, 2♣ and weak twos, Stayman, Jacoby and Texas transfers, Jacoby 2NT, splinters, Bergen, Drury, Gerber, Blackwood and RKCB, overcalls, takeout doubles, Michaels, Unusual 2NT and negative doubles. Pick drills and conventions, bid from a full bidding box, and get explanations. Tracks progress, saves missed hands, and includes a duplicate score calculator. Green card-table look with real playing cards.">
+<meta name="claude:search" content="A bridge bidding practice table with 31 drills on openings, responses, conventions and competitive bids, using a full bidding box with explanations. Quizzes at easy, medium and hard levels track best, average and recent scores in a table and chart. Full auctions ask for several bids per deal, either stopping at the first mistake or following your bids, then explain every call. Green card-table look with real playing cards and a duplicate score calculator.">
 <meta name="theme-color" content="#0f5c3d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 --card:#fdfdfb;--cink:#16181b;--red:#c8102e;
 --paper:light-dark(#ffffff,#122219);--ink:light-dark(#16181b,#e9efe9);--mute:light-dark(#5a625d,#a8b5ad);
 --gold:#f2c14e;--line:light-dark(#dfe4e0,#24392d);--ok:light-dark(#11734b,#5fd39a);--bad:light-dark(#b3261e,#ff8a80);
---btn:light-dark(#f6f8f6,#1a2d22);--btnh:light-dark(#e9f3ed,#21402f);--rs:light-dark(#c8102e,#ff7b7b)}
+--series:light-dark(#11734b,#36a873);--btn:light-dark(#f6f8f6,#1a2d22);--btnh:light-dark(#e9f3ed,#21402f);--rs:light-dark(#c8102e,#ff7b7b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -101,6 +101,39 @@ select{font:16px "Source Sans 3",sans-serif;min-height:44px;border-radius:10px;b
 .meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ok)}
 h3.sub{font:700 17px/1.3 "Source Sans 3",sans-serif;margin:20px 0 4px}
+/* quiz */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0 4px}
+.qbtn{font:700 17px "Source Sans 3",sans-serif;min-height:68px;border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.qbtn small{font-weight:400;font-size:13px;color:var(--mute)}
+.qbtn:hover{border-color:var(--felt);background:var(--btnh)}
+table.rec{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+table.rec th,table.rec td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+table.rec th:first-child,table.rec td:first-child{text-align:left}
+table.rec th{font-weight:700;color:var(--mute);font-size:13px}
+table.rec tr.all td{font-weight:700}
+.result{border:2px solid var(--gold);border-radius:12px;padding:12px 16px;margin:6px 0 14px}
+.result .big{margin:2px 0 6px}
+.badge{display:inline-block;background:var(--gold);color:#1d1a10;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.chart{position:relative;margin-top:4px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.chart text{font:13px "Source Sans 3",sans-serif;fill:var(--mute)}
+.tt{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));display:none;z-index:2}
+.qopts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0}
+/* full auctions */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;cursor:pointer;background:var(--btn)}
+.seg input{width:18px;height:18px;accent-color:var(--felt)}
+.steps{list-style:none;padding:0;margin:8px 0 0}
+.steps>li{border-top:1px solid var(--line);padding:10px 0}
+.steps .sw{font-weight:700;margin:0}
+.steps ul{margin:4px 0 0;padding-left:20px}
+.good{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.hands{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 14px;margin:10px 0}
+.hands>div{background:var(--btn);border-radius:10px;padding:10px 12px}
+.hands b{display:block;margin-bottom:2px}
+.sofar{margin:12px 0 0;font-size:15px;color:var(--mute)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.btnrow .next{margin-top:10px}
 footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .25s ease}}
@@ -112,6 +145,8 @@ footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
   <nav role="tablist" aria-label="Sections">
     <button id="t-practice" role="tab" aria-selected="true">Practice</button>
     <button id="t-drills" role="tab" aria-selected="false">Drills</button>
+    <button id="t-quiz" role="tab" aria-selected="false">Quiz</button>
+    <button id="t-auction" role="tab" aria-selected="false">Auctions</button>
     <button id="t-progress" role="tab" aria-selected="false">Progress</button>
     <button id="t-score" role="tab" aria-selected="false">Scoring</button>
   </nav>
@@ -162,6 +197,48 @@ footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
     <h2>Conventions you play</h2>
     <p class="hint">Set these to match your partnership. They change which answers count as right. Drills for conventions you turn off are skipped.</p>
     <div id="conv"></div>
+  </div>
+</section>
+
+<section id="v-quiz" hidden>
+  <div class="panel" style="margin-top:22px">
+    <h2>Quiz</h2>
+    <div id="qnow"></div>
+    <p class="hint">Each quiz deals hands from many drills at one level. You see the answer after each hand, and your score is saved at the end.</p>
+    <div class="qopts"><span>Questions:</span><div class="seg" id="qlen"><label><input type="radio" name="qlen" value="10" checked> 10</label><label><input type="radio" name="qlen" value="20"> 20</label></div></div>
+    <div class="qgrid" id="qstart"></div>
+  </div>
+  <div class="panel">
+    <h2>Your quiz scores</h2>
+    <div id="qrec"></div>
+  </div>
+</section>
+
+<section id="v-auction" hidden>
+  <div class="bar" id="a-bar"></div>
+  <div class="table">
+    <div class="stats" id="a-stats"></div>
+    <div class="auction" id="a-auc" aria-label="The auction so far"></div>
+    <div class="fan" id="a-fan" aria-label="Your hand"></div>
+    <div class="line" id="a-line"></div>
+    <div class="pts" id="a-pts"></div>
+  </div>
+  <div class="panel">
+    <h2 id="a-ask"></h2>
+    <p class="hint" id="a-hint"></p>
+    <div id="a-box"></div>
+    <div id="a-sofar" class="sofar"></div>
+    <div id="a-end"></div>
+  </div>
+  <div class="panel">
+    <h2>How full auctions work</h2>
+    <p class="hint">You make every bid for your side, and partner answers with the bid the app recommends for partner's hand. The opponents pass throughout.</p>
+    <div class="seg" id="a-mode">
+      <label><input type="radio" name="amode" value="branch"> Keep going: the auction follows my bids</label>
+      <label><input type="radio" name="amode" value="strict"> Stop at my first mistake</label>
+    </div>
+    <p class="hint" style="margin-top:12px">Kinds of auctions to deal:</p>
+    <div id="a-types"></div>
   </div>
 </section>
 
@@ -725,6 +802,300 @@ function ask(c,C){
   return `Your left-hand opponent opened 1${SYM[c.x]}, partner doubled for takeout, and your right-hand opponent passed. What do you bid?`;
 }
 
+/* ================= full auctions (several decisions per deal) ================= */
+function AUTO(b,why){return {best:b,ok:[b],why,auto:true}}
+function inv(p,yes,no,pre){
+  return p>=16?R(yes,p===16?[no]:[],[...pre,`You have ${p} HCP${p===16?': accepting is normal, and declining is also fine':', a maximum'}. Bid ${bt(yes)}.`])
+             :R(no,[],[...pre,`You have ${p} HCP, a minimum. Decline: ${no==='P'?'pass':bt(no)}.`]);
+}
+/* 1NT opener's first answer, for every response the app models */
+function ntO1(I,r,C){
+  const p=I.tot;
+  if(['2C','2D','2H','4C','4D','4H'].includes(r))return ntReb(I,r,C);
+  if(r==='2N')return inv(p,'3N','P',['Partner bid 2NT: no major fit, and an invitation to 3NT with 8–9 HCP.']);
+  if(r==='4N')return inv(p,'6N','P',['Partner bid 4NT: an invitation to 6NT with 16–17 HCP (quantitative, not Blackwood).']);
+  if(r==='3N'||r==='6N')return AUTO('P',[`Partner chose the contract, ${bt(r)}. Pass.`]);
+  return null;
+}
+/* responder's second bid after 1NT */
+function ntR2(I,r,a,C){
+  const {len,tot:p}=I;
+  if(r==='2C'){
+    if(!['2D','2H','2S'].includes(a))return null;
+    if(C.garbage&&p<=7&&len.H>=4&&len.S>=4&&len.D>=4)return AUTO('P',[`You used Garbage Stayman, so you pass ${bt(a)}.`]);
+    if(p<=7)return R('P',[],[`With only ${p} HCP, pass and hope for the best. Stayman needs about 8 HCP.`]);
+    const fit=a==='2H'&&len.H>=4?'H':a==='2S'&&len.S>=4?'S':null;
+    if(fit){const b=(p<=9?'3':'4')+fit;return R(b,[],[`Partner showed four ${PL[fit]}, and you have ${len[fit]}: you have a fit of eight or more cards.`,p<=9?`With ${p} HCP (8–9), invite game: 3${SYM[fit]}.`:`With ${p} HCP (10 or more), bid game: 4${SYM[fit]}.`])}
+    const m5=['S','H'].find(s=>len[s]>=5);
+    if(a==='2D'&&m5){const b=(p<=9?'2':'3')+m5;return R(b,[],[`Partner has no four-card major. Now show your five-card ${NAME[m5]} suit: ${p<=9?`2${SYM[m5]} invites game`:`3${SYM[m5]} forces to game`}.`,`Partner raises with three ${PL[m5]}.`])}
+    const b=p<=9?'2N':'3N';
+    return R(b,[],[a==='2D'?'Partner has no four-card major, so you have no major fit.':`Partner showed ${a==='2H'?'hearts':'spades'}, but you don't have four of them.`,p<=9?`With ${p} HCP (8–9), invite with 2NT.`:`With ${p} HCP, bid game: 3NT.`,a==='2H'&&len.S>=4?'Partner may also have four spades. If so, partner will bid them next.':null]);
+  }
+  if(r==='2D'||r==='2H'){
+    const m=r==='2D'?'H':'S',L=len[m];
+    if(a==='3'+m)return p<=4?R('P',[],[`Partner super-accepted, but with only ${p} HCP, pass.`]):R('4'+m,[],[`Partner super-accepted: four ${PL[m]} and a maximum. With ${p} HCP, bid game: 4${SYM[m]}.`]);
+    if(a!=='2'+m)return null;
+    if(len.H>=5&&len.S>=5){
+      if(p<=7)return R('P',[],['With a weak hand, pass and play in your major.']);
+      if(m==='H')return R(p<=9?'2S':'3S',[],[p<=9?'Now bid 2♠ to show five spades too. This invites game, and partner chooses the major.':'Partner has accepted the transfer to hearts. Bid 3♠ to show five spades too, forcing to game.']);
+      return R('3H',[],['Now bid 3♥ to show five hearts too. This forces to game, and partner chooses the major.']);
+    }
+    if(p<=7)return R('P',[],[`With ${p} HCP, pass and play 2${SYM[m]}.`]);
+    if(p<=9)return L>=6?R('3'+m,[],[`With six ${PL[m]} and ${p} HCP, invite game: 3${SYM[m]}.`]):R('2N',[],[`With five ${PL[m]} and ${p} HCP, invite with 2NT. Partner passes, bids 3NT, or chooses ${PL[m]}.`]);
+    return L>=6?R('4'+m,[],[`With six ${PL[m]} and ${p} HCP, bid game: 4${SYM[m]}.`]):R('3N',[],[`With five ${PL[m]} and ${p} HCP, bid 3NT. Partner chooses between 3NT and 4${SYM[m]}.`]);
+  }
+  if(r==='4D'||r==='4H')return AUTO('P',['You made a Texas transfer, and partner completed it. Pass.']);
+  if(r==='2N'||r==='4N')return AUTO('P',['Partner made the final decision. Pass.']);
+  if(r==='4C'){
+    const mine=aces(I),opts={'4D':[0,4],'4H':[1],'4S':[2],'4N':[3]}[a];if(!opts)return null;
+    const pa=opts.find(v=>v+mine<=4)??opts[0],tot=mine+pa;
+    if(tot>=3)return R('6N',tot===4?['7N']:[],[`You have ${mine} ace${mine===1?'':'s'} and partner has ${pa}: ${tot} together. Bid 6NT.`]);
+    return a==='4N'?R('P',[],[`You have ${mine} and partner has ${pa}: two aces are missing. Pass 4NT.`]):R('4N',[],[`You have ${mine} and partner has ${pa}: two aces are missing. Sign off in 4NT.`]);
+  }
+  return null;
+}
+/* 1NT opener's second decision */
+function ntO2(I,r,a,b,C){
+  const {len,tot:p}=I;
+  if(b==='P')return null;
+  if(r==='4C')return AUTO('P',['Partner placed the contract. Pass.']);
+  if(r==='2C'){
+    if(b==='2N'||b==='3N'){
+      if(a==='2H'&&len.S>=4){
+        const pre=['Partner used Stayman, so partner has a four-card major. It is not hearts, so it is spades, and you have four spades too.'];
+        return b==='3N'?R('4S',[],[...pre,'Partner has game values: bid 4♠.']):(p>=16?R('4S',p===16?['3S']:[],[...pre,`With ${p} HCP, accept the invitation: 4♠.`]):R('3S',[],[...pre,`With a minimum (${p} HCP), bid 3♠. Partner can pass or go on.`]));
+      }
+      return b==='2N'?inv(p,'3N','P',['Partner bid 2NT: no fit, and an invitation to 3NT.']):AUTO('P',['Partner chose game in 3NT. Pass.']);
+    }
+    if(b==='4H'||b==='4S')return AUTO('P',['Partner chose game. Pass.']);
+    if(b==='3H'||b==='3S'){
+      const m=b[1];
+      if(a==='2D')return len[m]>=3?R('4'+m,[],[`Partner showed five ${PL[m]} and game values. With three or more ${PL[m]}, bid 4${SYM[m]}.`]):R('3N',[],[`Partner showed five ${PL[m]} and game values. With only two ${PL[m]}, bid 3NT.`]);
+      return inv(p,'4'+m,'P',[`Partner raised your ${PL[m]} to the three level: an invitation to game.`]);
+    }
+    if(b==='2H'||b==='2S'){
+      const m=b[1];
+      return len[m]>=3?inv(p,'4'+m,'P',[`Partner showed five ${PL[m]} and an invitation (8–9). You have three or more ${PL[m]}.`]):inv(p,'3N','P',[`Partner showed five ${PL[m]} and an invitation. You have only two ${PL[m]}, so think of notrump.`]);
+    }
+    return null;
+  }
+  if(r==='2D'||r==='2H'){
+    const m=r==='2D'?'H':'S';
+    if(b==='2N'){
+      if(len[m]>=3)return p>=16?R('4'+m,p===16?['3'+m]:[],[`Partner showed five ${PL[m]} and an invitation. You have three ${PL[m]} and ${p} HCP: bid 4${SYM[m]}.`]):R('3'+m,[],[`Partner showed five ${PL[m]} and an invitation. With three ${PL[m]} but a minimum, bid 3${SYM[m]}.`]);
+      return inv(p,'3N','P',[`Partner showed five ${PL[m]} and an invitation. You have only two ${PL[m]}, so think of notrump.`]);
+    }
+    if(b==='3'+m)return inv(p,'4'+m,'P',[`Partner showed six ${PL[m]} and an invitation.`]);
+    if(b==='3N')return len[m]>=3?R('4'+m,[],[`Partner showed five ${PL[m]} and game values. With three ${PL[m]}, choose 4${SYM[m]}.`]):R('P',[],[`Partner showed five ${PL[m]} and game values. With only two ${PL[m]}, pass 3NT.`]);
+    if(b==='4'+m)return AUTO('P',['Partner chose game. Pass.']);
+    if(m==='H'&&b==='2S'){const k=len.H>len.S?'H':'S';return p>=16?R('4'+k,[],[`Partner has five cards in both majors and an invitation. With ${p} HCP, bid game in your better fit: 4${SYM[k]}.`]):k==='S'?R('P',[],['Partner has five cards in both majors and an invitation. With a minimum and at least as many spades, pass.']):R('3H',[],['Partner has five cards in both majors and an invitation. With a minimum and more hearts, bid 3♥.'])}
+    if(b==='3S'&&m==='H'){const k=len.S>len.H?'S':'H';return R('4'+k,len.H===len.S?['4H','4S']:[],[`Partner has five cards in both majors and game values. Bid game in your better fit: 4${SYM[k]}.`])}
+    if(m==='S'&&b==='3H'){const k=len.H>len.S?'H':'S';return R('4'+k,len.H===len.S?['4H','4S']:[],[`Partner has five cards in both majors and game values. Bid game in your better fit: 4${SYM[k]}.`])}
+    return null;
+  }
+  return null;
+}
+/* major-suit raises: opener's rebid, responder's next bid, slam */
+const isSpl=(r,M)=>(M==='H'&&r==='3S')||r==='4C'||r==='4D'||(M==='S'&&r==='4H');
+function isRaise(r,M,C){return r==='2'+M||r==='3'+M||r==='4'+M||(r==='2N'&&C.jacoby)||(C.bergen&&(r==='3C'||r==='3D'))||(C.splinter&&isSpl(r,M))}
+function majO1(I,M,r,C){
+  const p=I.tot,s=SYM[M];
+  if(r==='2'+M){
+    if(p>=19)return R('4'+M,[],[`Partner's simple raise shows 6–9 points. With ${p} HCP you have enough for game: 4${s}.`]);
+    if(p>=16)return R('3'+M,[],[`Partner's simple raise shows 6–9 points. With ${p} HCP, invite game: 3${s}.`]);
+    return R('P',[],[`Partner's simple raise shows 6–9 points, and you have a minimum (${p} HCP). Game is unlikely: pass.`]);
+  }
+  if(r==='3'+M&&C.bergen)return AUTO('P',['With Bergen raises, 3 of the major is preemptive (0–6). Pass.']);
+  if(r==='3'+M)return p>=14?R('4'+M,p===14?['P']:[],[`Partner's limit raise shows 10–12 points with support. With ${p} HCP, accept: 4${s}.`]):R('P',[],[`Partner's limit raise invites game. With a minimum (${p} HCP), pass.`]);
+  if(C.bergen&&(r==='3C'||r==='3D')){
+    const lim=r==='3D',need=lim?14:17;
+    return p>=need?R('4'+M,[],[`Partner's ${bt(r)} is a Bergen raise (${lim?'10–12':'7–9'} with four trumps). With ${p} HCP, bid game: 4${s}.`]):R('3'+M,[],[`Partner's ${bt(r)} is a Bergen raise (${lim?'10–12':'7–9'} with four trumps). With ${p} HCP, sign off in 3${s}.`]);
+  }
+  if(r==='4'+M)return AUTO('P',[`Partner's jump to 4${s} is a preempt. Pass.`]);
+  if(r==='2N'&&C.jacoby)return j2Reb(I,M);
+  if(C.splinter&&isSpl(r,M)){
+    const x=r[1],waste=I.h[x].some(k=>k>=1&&k<=3);
+    const why=[`Partner's ${bt(r)} is a splinter: four or more ${PL[M]}, game values, and a singleton or void in ${PL[x]}.`,waste?`Your ${cards(I,x)} in ${PL[x]} is partly wasted opposite the shortness: only the ace still counts fully.`:`You have no wasted king, queen or jack in ${PL[x]}, which is good for slam.`];
+    if(p>=16&&!waste)return R('4N',p===16?['4'+M]:[],[...why,`With ${p} HCP and no waste, look for slam: 4NT asks for key cards.`]);
+    return R('4'+M,p>=17?['4N']:[],[...why,`Sign off in 4${s}.`]);
+  }
+  return null;
+}
+function majR2(I,M,r,o,C){
+  const p=I.tot,s=SYM[M];
+  if(o==='P')return null;
+  if(r==='2'+M&&o==='3'+M){const sp=supPts(I,M);return sp>=8?R('4'+M,sp===8?['P']:[],[`Partner invited game. You have ${sp} support points, the top of your 6–9 range: bid 4${s}.`]):R('P',[],[`Partner invited game. You have ${sp} support points, the bottom of your range: pass.`])}
+  if(r==='2N'&&C.jacoby){
+    const est=o==='4'+M?13:o==='3N'?16:o==='3'+M?18:14,tot=p+est;
+    const what=o==='4'+M?'a minimum (12–14) with no short suit':o==='3N'?'15–17 with no short suit':o==='3'+M?'18 or more with no short suit':o[0]==='3'?`a singleton or void in ${PL[o[1]]}`:`a good five-card ${NAME[o[1]]} suit`;
+    const off=o==='4'+M?'P':'4'+M,b2=tot>=31?'4N':off;
+    return R(b2,Math.abs(tot-31)<=1?['4N',off]:[],[`Partner's ${bt(o)} shows ${what}. That suggests about ${est} points opposite your ${p}: about ${tot} together.`,'A slam needs about 33 points. With 31 or more and a fit, ask for key cards with 4NT. Otherwise stop in game.',`${b2==='P'?'Pass':'Bid '+bt(b2)}.`]);
+  }
+  if(o==='4'+M||o==='3'+M)return AUTO('P',['Partner placed the contract. Pass.']);
+  return null;
+}
+function slamDecide(I,M,ans,C){
+  const bw=C.ask==='bw',mine=aces(I)+(bw?0:(has(I,M,1)?1:0)),max=bw?4:5,s=SYM[M];
+  const tab={bw:{'5C':[0,4],'5D':[1],'5H':[2],'5S':[3]},'1430':{'5C':[1,4],'5D':[0,3],'5H':[2],'5S':[2]},'3014':{'5C':[0,3],'5D':[1,4],'5H':[2],'5S':[2]}}[C.ask][ans];
+  if(!tab)return null;
+  const fit=tab.filter(v=>v+mine<=max),pa=fit.length>1&&mine===0?fit[fit.length-1]:(fit[0]??tab[0]),tot=Math.min(max,mine+pa),miss=max-tot;
+  const what=bw?'aces':'key cards',head=`You have ${mine} ${what} and partner showed ${pa}: ${tot} of ${max} together.`;
+  if(miss>=2){const stop=ans==='5'+M?'P':bidIdx('5'+M)>bidIdx(ans)?'5'+M:'6'+M;return R(stop,[],[head,`Two are missing, so stop${stop==='P'?' and pass':stop[0]==='5'?' in 5'+s:'. You are already too high to stop below slam, so bid 6'+s}.`])}
+  if(miss===1)return R('6'+M,[],[head,`Only one is missing: bid the small slam, 6${s}.`]);
+  return R('6'+M,['7'+M],[head,`You hold every ${bw?'ace':'key card'}. Bid 6${s}. With enough extra tricks, 7${s} is possible too.`]);
+}
+/* opener's rebid after a one-level response, 1NT, or a raise */
+function openerRebid(I,o,r,C){
+  const {len,tot:p}=I,x=o[1];
+  if(isMaj(x)&&isRaise(r,x,C))return majO1(I,x,r,C);
+  const six=len[x]>=6;
+  const pick=a=>a.sort((u,v)=>len[v]-len[u]||ST.indexOf(v)-ST.indexOf(u))[0];
+  if(r==='1N'){
+    if(I.bal&&p<=14)return R('P',[],[`Partner's 1NT shows 6–10. With a balanced minimum (${p} HCP), 1NT is a fine contract: pass.`]);
+    if(I.bal&&p>=18)return R('2N',[],[`With a balanced ${p} HCP, invite game: 2NT.`]);
+    if(six)return R((p>=16?'3':'2')+x,[],[`With six ${PL[x]}, rebid them: ${p>=16?`3${SYM[x]} shows 16–18`:`2${SYM[x]} shows a minimum`}.`]);
+    const lo=S.filter(s=>s!==x&&len[s]>=4&&ST.indexOf(s)<ST.indexOf(x)),hi=S.filter(s=>s!==x&&len[s]>=4&&ST.indexOf(s)>ST.indexOf(x));
+    if(lo.length){const z=pick(lo);return R('2'+z,[],[`Show your second suit: 2${SYM[z]}. A lower-ranking new suit at the two level is not forcing.`])}
+    if(hi.length&&p>=16){const z=pick(hi);return R('2'+z,[],[`With ${p} HCP, show your second suit with a reverse: 2${SYM[z]} (16 or more).`])}
+    return R('2'+x,[],[`With no good second suit to show and a minimum, rebid your ${PL[x]}: 2${SYM[x]}.`]);
+  }
+  if(r[0]!=='1'||r==='1N')return null;
+  const y=r[1];
+  if(isMaj(y)&&len[y]>=4){const b=(p<=15?'2':p<=18?'3':'4')+y;return R(b,[],[`Partner bid ${PL[y]}, and you have four: you have a fit. Raise.`,p<=15?`With ${p} HCP (12–15), raise to 2${SYM[y]}.`:p<=18?`With ${p} HCP (16–18), jump to 3${SYM[y]}.`:`With ${p} HCP (19 or more), bid game: 4${SYM[y]}.`])}
+  const up=['H','S'].filter(z=>z!==x&&len[z]>=4&&ST.indexOf(z)>ST.indexOf(y));
+  if(up.length)return R('1'+up[0],[],[`Show your four-card ${NAME[up[0]]} suit at the one level: 1${SYM[up[0]]}. It is cheap, and it may find a major fit.`]);
+  if(I.bal&&p<=14)return R('1N',[],[`With a balanced minimum (${p} HCP) and nothing new to show, rebid 1NT (12–14).`]);
+  if(I.bal&&p>=18)return R('2N',[],[`With a balanced ${p} HCP, jump to 2NT (18–19).`]);
+  if(six)return R((p<=15?'2':'3')+x,[],[`With six ${PL[x]}, rebid them: ${p<=15?`2${SYM[x]}, a minimum`:`3${SYM[x]}, 16–18`}.`]);
+  const lo=S.filter(s=>s!==x&&s!==y&&len[s]>=4&&ST.indexOf(s)<ST.indexOf(x));
+  if(lo.length){const z=pick(lo);return R('2'+z,[],[`Show your second suit: 2${SYM[z]}. A lower-ranking suit at the two level does not promise extra strength.`])}
+  const hi=S.filter(s=>s!==x&&s!==y&&len[s]>=4&&ST.indexOf(s)>ST.indexOf(x));
+  if(hi.length&&p>=16){const z=pick(hi);return R('2'+z,[],[`With ${p} HCP, show your second suit with a reverse: 2${SYM[z]} (16 or more, forcing).`])}
+  if(y==='D'&&len.D>=4)return R('2D',[],['Raise partner\'s diamonds: 2♦.']);
+  return R('2'+x,isMaj(y)&&len[y]===3&&p<=15?['2'+y]:[],[`With nothing new to show, rebid your ${PL[x]}: 2${SYM[x]}.`,isMaj(y)&&len[y]===3?`Raising ${PL[y]} with three cards (2${SYM[y]}) is also possible.`:null]);
+}
+/* who bids what, for any modeled auction. seq = our side's calls, opener first. */
+function decide(I,seq,C){
+  const n=seq.length;
+  if(n===0)return openSolve(I);
+  const o=seq[0],last=seq[n-1],prev=seq[n-2];
+  if(n===1){
+    if(o==='1N')return ntResp(I,C);
+    if(o==='1H'||o==='1S')return majResp(I,o[1],C,false);
+    if(o==='1C'||o==='1D')return minResp(I,o[1],C);
+    if(o==='2C')return r2c(I);
+    if(o==='2H'||o==='2S')return rWeak(I,o[1]);
+    return null;
+  }
+  if(o==='1N'){
+    if(n===2)return ntO1(I,seq[1],C);
+    if(n===3)return ntR2(I,seq[1],seq[2],C);
+    if(n===4)return ntO2(I,seq[1],seq[2],seq[3],C);
+    if(n===5)return AUTO('P',['Partner made the final decision. Pass.']);
+    return null;
+  }
+  if(o==='1H'||o==='1S'){
+    const M=o[1];
+    if(last==='4N')return kcResp(I,M,C);
+    if(prev==='4N'&&/^5[CDHS]$/.test(last))return slamDecide(I,M,last,C);
+    if(n>=3&&seq[n-3]==='4N')return AUTO('P',['Partner placed the contract. Pass.']);
+    if(n===2)return openerRebid(I,o,seq[1],C);
+    if(n===3&&isRaise(seq[1],M,C))return majR2(I,M,seq[1],seq[2],C);
+    if(n===4&&isRaise(seq[1],M,C))return AUTO('P',['Partner placed the contract. Pass.']);
+    return null;
+  }
+  if((o==='1C'||o==='1D')&&n===2)return openerRebid(I,o,seq[1],C);
+  return null;
+}
+
+/* ---------- running an auction ---------- */
+const AUC=[
+  ['pnt','Partner opens 1NT','Stayman, transfers and invitations, then your next bid.'],
+  ['ynt','You open 1NT','Answer partner, then accept or decline invitations.'],
+  ['pmaj','Partner opens 1♥ or 1♠','Raise, then decide on game or slam, with key-card asks.'],
+  ['ymaj','You open 1♥ or 1♠','Open, then answer partner\'s raise and look for slam.'],
+  ['reb','You open and rebid','Choose your opening, then your rebid after partner\'s response.'],
+];
+function dealRest(used){
+  const d=[];for(let i=0;i<52;i++){const s=S[i/13|0],r=i%13;if(!used[s].includes(r))d.push(i)}
+  const h={S:[],H:[],D:[],C:[]};
+  for(let i=0;i<13;i++){const j=i+rnd(d.length-i),t=d[i];d[i]=d[j];d[j]=t;h[S[d[i]/13|0]].push(d[i]%13)}
+  for(const s of S)h[s].sort((a,b)=>a-b);
+  return h;
+}
+function pair(pa,pb){
+  for(let t=0;t<80;t++){
+    const A=find(pa,20000);if(!A)continue;
+    for(let i=0;i<3000;i++){const h=dealRest(A.h),B=info(h);if(pb(B))return [A.h,h]}
+  }
+  return null;
+}
+function newDeal(type,C){
+  const nt=ntCls(C),ntc=[[3,nt.stay],[1,nt.stay54],[3,nt.tr],[C.texas?1:0,nt.texas],[C.garbage?1:0,nt.garb],[2,nt.nt],[1,nt.ntw]];
+  let op,hs;
+  if(type==='pnt'||type==='ynt'){hs=pair(ntBase,pickW(ntc));op=type==='pnt'?'N':'S'}
+  else if(type==='pmaj'||type==='ymaj'){
+    const M=coin('H','S'),k=mjCls(C,M);
+    hs=pair(I=>openSolve(I).best==='1'+M,pickW([[2,k.r1],[2,k.lim],[1,k.g4],[C.jacoby?4:0,k.jac],[C.splinter?2:0,k.spl],[C.bergen?2:0,k.berg]]));
+    op=type==='pmaj'?'N':'S';
+  }else{
+    let x=null;
+    hs=pair(I=>{const r=openSolve(I);if(r.cat!=='one'||(I.bal&&I.tot>=15&&I.tot<=17)||(!I.bal&&I.tot>=19))return false;x=r.best;return true},
+      B=>{const r=decide(B,[x],C);return !!r&&((r.best[0]==='1'&&r.best!=='1N'&&r.best!==x)||r.best==='1N'||(isMaj(x[1])&&r.best==='2'+x[1]))});
+    op='S';
+  }
+  if(!hs)return null;
+  const A={type,op,O:hs[0],R:hs[1],seq:[],log:[],over:false};
+  A.S=op==='S'?A.O:A.R;A.N=op==='S'?A.R:A.O;
+  return A;
+}
+const turnS=A=>(A.op==='S')===(A.seq.length%2===0);
+function advance(A,C){
+  while(!A.over){
+    const n=A.seq.length;
+    if(n>0&&A.seq[n-1]==='P'){A.over=true;break}
+    const s=turnS(A);let d=decide(info(s?A.S:A.N),A.seq,C);
+    const lb=A.seq.filter(b=>b!=='P').pop(),up=b=>b==='P'||!lb||bidIdx(b)>bidIdx(lb);
+    if(!d||!up(d.best)){A.over=true;A.cut=true;break}      /* outside what the app models */
+    d={...d,ok:d.ok.filter(up)};
+    if(s&&!d.auto){A.wait=d;return A}
+    A.seq.push(d.best);A.log.push({w:s?'S':'N',b:d.best,d,auto:!!d.auto});
+  }
+  A.wait=null;return A;
+}
+function choose(A,b,C,strict){
+  const d=A.wait,good=d.ok.includes(b);
+  A.log.push({w:'S',b,d,good});A.seq.push(b);A.wait=null;
+  if(strict&&!good){A.over=true;A.halted=true;return A}
+  return advance(A,C);
+}
+function ideal(A,C){
+  const B={...A,seq:[],log:[],over:false,cut:false,wait:null};
+  advance(B,C);let g=0;
+  while(B.wait&&g++<20){const b=B.wait.best;B.log.push({w:'S',b,d:B.wait,good:true});B.seq.push(b);B.wait=null;advance(B,C)}
+  return B;
+}
+function contract(A){
+  const seq=A.seq,i=seq.map((b,k)=>b!=='P'?k:-1).filter(k=>k>=0).pop();
+  if(i===undefined)return null;
+  const b=seq[i],first=seq.findIndex(c=>c!=='P'&&c[1]===b[1]);  /* declarer: first of the pair to name the strain */
+  const by=((first%2===0)===(A.op==='S'))?'South':'North';
+  return {b,by};
+}
+function fullCalls(A){
+  const c=[];A.seq.forEach(b=>{c.push(b,'P')});
+  return c;
+}
+
+/* ---------- quiz levels ---------- */
+const LEVELS={
+  easy:['open','open-suit','open-bal','nt-raise','nt-ansstay','min-resp','maj-raise','resp-2c','resp-weak'],
+  medium:['open-pre','open-big','nt-mix','nt-stay','nt-jt','nt-comptr','nt-gerber','maj-mix','maj-new','min-raise','overcall','advance'],
+  hard:['nt-texas','nt-garb','jacoby','splinter','bergen','drury','j2-rebid','kc','twosuit','negx'],
+};
+LEVELS.all=[...LEVELS.easy,...LEVELS.medium,...LEVELS.hard];
+const LVN={easy:'Easy',medium:'Medium',hard:'Hard',all:'Everything'};
+
 /* ---------- reminders shown under each hand ---------- */
 function tips(f,C){
   const T={
@@ -765,7 +1136,8 @@ const $=id=>document.getElementById(id);
 const col=t=>String(t).replace(/[♥♦]/g,'<span class="rs">$&</span>');
 const KEY='bridge-practice-v2';
 const DEFSEL=['open','nt-mix','maj-mix','min-resp','resp-2c','resp-weak'];
-let st={ctx:null,pick:null,view:'practice',conv:{...DEF},sel:[...DEFSEL],stats:{},tot:{n:0,ok:0,st:0,best:0},missed:[],showpts:false,mode:'normal',arm:false};
+let st={ctx:null,pick:null,view:'practice',conv:{...DEF},sel:[...DEFSEL],stats:{},tot:{n:0,ok:0,st:0,best:0},missed:[],showpts:false,mode:'normal',arm:false,
+  quiz:null,qsaved:null,qhist:[],qlast:null,qlen:10,qarm:false,qearm:false,au:null,amode:'branch',atypes:AUC.map(x=>x[0]),ast:{deals:0,perfect:0,dec:0,ok:0}};
 try{
   const s=JSON.parse(localStorage.getItem(KEY)||'null');
   if(s){
@@ -775,12 +1147,20 @@ try{
     if(s.tot)st.tot={n:0,ok:0,st:0,best:0,...s.tot};
     if(Array.isArray(s.missed))st.missed=s.missed.filter(c=>c&&DRM[c.d]&&c.h&&c.calls);
     st.showpts=!!s.showpts;
+    if(Array.isArray(s.qhist))st.qhist=s.qhist.filter(h=>h&&LVN[h.lv]&&h.n>0);
+    if(s.qlast&&LVN[s.qlast.lv])st.qlast=s.qlast;
+    if(s.quiz&&LVN[s.quiz.lv]&&s.quiz.q&&DRM[s.quiz.q.d]&&s.quiz.q.h&&s.quiz.q.calls)st.qsaved=s.quiz;
+    if(s.qlen===20)st.qlen=20;
+    if(s.amode==='strict')st.amode='strict';
+    if(Array.isArray(s.atypes))st.atypes=s.atypes.filter(t=>AUC.some(x=>x[0]===t));
+    if(s.ast)st.ast={...st.ast,...s.ast};
   }else{
     const v1=JSON.parse(localStorage.getItem('bridge-practice-v1')||'null');
     if(v1&&v1.stats){st.tot={n:0,ok:0,st:0,best:0,...v1.stats};st.stats.open={n:v1.stats.n||0,ok:v1.stats.ok||0};st.showpts=!!v1.showpts}
   }
 }catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({conv:st.conv,sel:st.sel,stats:st.stats,tot:st.tot,missed:st.missed,showpts:st.showpts}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({conv:st.conv,sel:st.sel,stats:st.stats,tot:st.tot,missed:st.missed,showpts:st.showpts,
+  qhist:st.qhist,qlast:st.qlast,qlen:st.qlen,quiz:st.quiz?{...st.quiz,q:st.ctx,p:st.pick}:null,amode:st.amode,atypes:st.atypes,ast:st.ast}))}catch(e){}}
 
 const avail=d=>!d.need||d.need.some(k=>st.conv[k]);
 function active(){const a=DR.filter(d=>st.sel.includes(d.id)&&avail(d));return a.length?a:[DRM.open]}
@@ -790,37 +1170,49 @@ const solved=()=>solveCtx(st.ctx,st.conv);
 /* ---------- practice table ---------- */
 function drawBar(){
   const a=active();
+  if(st.quiz){const q=st.quiz;$('bar').innerHTML=`<span class="chip">Quiz · ${LVN[q.lv]}</span><span>Question ${Math.min(st.pick===null?q.i+1:q.i,q.n)} of ${q.n} · ${q.right} right</span><button class="link" data-act="quit">${st.qarm?'Tap again to quit':'Quit quiz'}</button>`;return}
   $('bar').innerHTML=st.mode==='missed'
     ?`<span class="chip">Missed hands: ${st.missed.length} left</span><button class="link" data-act="leave">Back to my drills</button>`
     :`<span class="chip">${col(DRM[st.ctx.d].name)}</span><span>${a.length===1?'1 drill picked':a.length+' drills picked'}</span><button class="link" data-act="drills">Change drills</button>`;
 }
 function drawStats(){const t=st.tot;$('s-ok').textContent=t.ok;$('s-n').textContent=t.n;$('s-st').textContent=t.st;$('s-best').textContent=t.best}
 function callHTML(x){return x==='P'?'Pass':x==='X'?'Dbl':x==='XX'?'Rdbl':col(x[0]+SYM[x[1]])}
-function drawAuction(){
-  const c=st.ctx.calls,dl=dealer(c),cells=[];
+function aucHTML(c,dl,q){
+  const cells=[];
   for(let i=0;i<dl;i++)cells.push('');
   for(const x of c)cells.push(callHTML(x));
-  cells.push('<span class="q">?</span>');
+  if(q)cells.push('<span class="q">?</span>');
   while(cells.length%4)cells.push('');
   const hd=[['West',''],['North','partner'],['East',''],['South','you']];
-  $('auction').innerHTML=hd.map(([n,s],i)=>{const sub=[s,i===dl?'dealer':''].filter(Boolean).join(' · ');return `<div class="hd${i===3?' me':''}">${n}${sub?`<small>${sub}</small>`:''}</div>`}).join('')+cells.map(x=>`<div>${x}</div>`).join('');
+  return hd.map(([n,s],i)=>{const sub=[s,i===dl?'dealer':''].filter(Boolean).join(' · ');return `<div class="hd${i===3?' me':''}">${n}${sub?`<small>${sub}</small>`:''}</div>`}).join('')+cells.map(x=>`<div>${x}</div>`).join('');
 }
-function drawHand(){
-  const h=st.ctx.h,I=info(h),order=['S','H','C','D'],cs=[];
+function drawAuction(){$('auction').innerHTML=aucHTML(st.ctx.calls,dealer(st.ctx.calls),true)}
+function fanHTML(h){
+  const order=['S','H','C','D'],cs=[];
   for(const s of order)for(const r of h[s])cs.push([s,r]);
   const n=cs.length;
-  $('fan').innerHTML=cs.map(([s,r],i)=>`<div class="card ${red(s)?'r':''}" style="transform:rotate(${((i-(n-1)/2)*2.2).toFixed(1)}deg) translateY(${(Math.abs(i-(n-1)/2)*1.6).toFixed(1)}px)"><div class="c">${RANKS[r]}<span>${SYM[s]}</span></div><div class="m">${SYM[s]}</div></div>`).join('');
-  $('fan').setAttribute('aria-label','Your hand: '+S.map(s=>`${PL[s]} ${h[s].length?h[s].map(r=>RANKS[r]).join(' '):'none'}`).join('; '));
-  $('line').innerHTML=S.map(s=>`<span>${col(SYM[s])} ${h[s].length?h[s].map(r=>RANKS[r]).join(' '):'—'}</span>`).join('');
-  $('pts').textContent=(st.showpts||st.pick!==null)?`${I.tot} high-card points · shape ${I.shape.join('-')}${I.bal?' (balanced)':''}`:'';
+  return cs.map(([s,r],i)=>`<div class="card ${red(s)?'r':''}" style="transform:rotate(${((i-(n-1)/2)*2.2).toFixed(1)}deg) translateY(${(Math.abs(i-(n-1)/2)*1.6).toFixed(1)}px)"><div class="c">${RANKS[r]}<span>${SYM[s]}</span></div><div class="m">${SYM[s]}</div></div>`).join('');
 }
-function drawBox(){
-  const L=legal(st.ctx.calls),done=st.pick!==null;let g='';
+const handLabel=h=>'Your hand: '+S.map(s=>`${PL[s]} ${h[s].length?h[s].map(r=>RANKS[r]).join(' '):'none'}`).join('; ');
+const lineHTML=h=>S.map(s=>`<span>${col(SYM[s])} ${h[s].length?h[s].map(r=>RANKS[r]).join(' '):'—'}</span>`).join('');
+function boxHTML(L,done){
+  let g='';
   for(let l=1;l<=7;l++){
     if(l*5-1<L.min)continue;
     for(const s of ST){const b=l+s,off=done||bidIdx(b)<L.min;g+=`<button data-b="${b}" class="${red(s)?'r':''}"${off?' disabled':''} aria-label="${l} ${s==='N'?'no trump':PL[s]}">${l}${SYM[s]}</button>`}
   }
-  $('box').innerHTML=`<div class="grid">${g}</div><div class="calls"><button data-b="P" class="pass"${done?' disabled':''}>Pass</button><button data-b="X" class="dbl"${done||!L.X?' disabled':''}>Double</button><button data-b="XX" class="rdbl"${done||!L.XX?' disabled':''}>Redouble</button></div>`;
+  return `<div class="grid">${g}</div><div class="calls"><button data-b="P" class="pass"${done?' disabled':''}>Pass</button><button data-b="X" class="dbl"${done||!L.X?' disabled':''}>Double</button><button data-b="XX" class="rdbl"${done||!L.XX?' disabled':''}>Redouble</button></div>`;
+}
+function drawHand(){
+  const h=st.ctx.h,I=info(h);
+  $('fan').innerHTML=fanHTML(h);
+  $('fan').setAttribute('aria-label',handLabel(h));
+  $('line').innerHTML=lineHTML(h);
+  $('pts').textContent=(st.showpts||st.pick!==null)?`${I.tot} high-card points · shape ${I.shape.join('-')}${I.bal?' (balanced)':''}`:'';
+}
+function drawBox(){
+  const L=legal(st.ctx.calls),done=st.pick!==null;
+  $('box').innerHTML=boxHTML(L,done);
   if(done){const r=solved();const q=b=>$('box').querySelector(`[data-b="${b}"]`);q(st.pick)?.classList.add('pick');q(r.best)?.classList.add('best')}
 }
 function drawFb(){
@@ -839,6 +1231,8 @@ function render(){
   drawBox();drawFb();
   $('tip').innerHTML=tips(DRM[st.ctx.d].fam,st.conv).map(t=>`<li>${col(t)}</li>`).join('');
   $('showpts').checked=st.showpts;
+  $('skip').hidden=!!st.quiz;
+  $('next').textContent=st.quiz?(st.quiz.i>=st.quiz.n?'See my results':'Next question'):'Next hand';
 }
 function answer(b){
   if(st.pick!==null)return;
@@ -846,6 +1240,7 @@ function answer(b){
   const s=st.stats[d]||(st.stats[d]={n:0,ok:0}),t=st.tot;
   s.n++;t.n++;
   if(good){s.ok++;t.ok++;t.st++;t.best=Math.max(t.best,t.st)}else t.st=0;
+  if(st.quiz){const q=st.quiz;q.i++;if(good)q.right++;else q.miss.push({d,pick:b,best:r.best})}
   const i=st.missed.findIndex(c=>c.k===st.ctx.k);
   if(st.ctx.re){if(i>=0){const [c]=st.missed.splice(i,1);if(!good)st.missed.push(c)}}
   else if(!good&&i<0){const c={...st.ctx};delete c.re;st.missed.push(c);if(st.missed.length>40)st.missed.shift()}
@@ -853,6 +1248,7 @@ function answer(b){
   $('next').focus({preventScroll:true});
 }
 function next(){
+  if(st.quiz){if(st.quiz.i>=st.quiz.n){finishQuiz();return}st.ctx=quizCtx();st.pick=null;save();render();return}
   if(st.mode==='missed'&&st.missed.length){st.ctx=JSON.parse(JSON.stringify(st.missed[0]));st.ctx.re=1}
   else{st.mode='normal';st.ctx=fresh()}
   st.pick=null;render();
@@ -861,8 +1257,10 @@ $('box').addEventListener('click',e=>{const b=e.target.closest('button[data-b]')
 $('next').addEventListener('click',next);
 $('skip').addEventListener('click',next);
 $('showpts').addEventListener('change',e=>{st.showpts=e.target.checked;save();drawHand()});
-$('bar').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='drills')show('drills');else{st.mode='normal';next()}});
+$('bar').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='drills')show('drills');else if(a.dataset.act==='quit'){if(!st.qarm){st.qarm=true;drawBar();return}quitQuiz()}else{st.mode='normal';next()}});
 document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,select,textarea'))return;
+  if(st.view==='auction'&&st.au&&st.au.over&&!st.au.halted&&(e.key==='n'||e.key==='N')){e.preventDefault();newAu();drawAu();return}
   if(st.view!=='practice'||st.pick===null)return;
   if(e.key==='n'||e.key==='N'||(e.key==='Enter'&&document.activeElement===$('next'))){e.preventDefault();next()}
 });
@@ -877,7 +1275,7 @@ const PRESETS=[
   ['Clear all',()=>[]],
 ];
 function drawDrills(){
-  $('presets').innerHTML=PRESETS.map(([n],i)=>`<button class="pbtn" data-pre="${i}">${n}</button>`).join('');
+  $('presets').innerHTML=(st.quiz?'<p class="hint" style="flex-basis:100%">A quiz is in progress. The Practice tab shows the quiz until you finish or quit it.</p>':'')+PRESETS.map(([n],i)=>`<button class="pbtn" data-pre="${i}">${n}</button>`).join('');
   const groups=[...new Set(DR.map(d=>d.g))];
   $('drills').innerHTML=groups.map(g=>`<div class="grp"><h3>${col(G[g])}</h3>${DR.filter(d=>d.g===g).map(d=>{const ok=avail(d);
     return `<label class="dr${ok?'':' off'}"><input type="checkbox" data-id="${d.id}"${st.sel.includes(d.id)&&ok?' checked':''}${ok?'':' disabled'}><span><b>${col(d.name)}</b><span>${col(d.desc)}</span>${ok?'':`<em>To use this drill, turn on ${d.need.map(k=>CONVN[k]).join(' or ')} under Conventions you play.</em>`}</span></label>`}).join('')}</div>`).join('');
@@ -894,33 +1292,38 @@ $('conv').addEventListener('change',e=>{
   if(t.id==='cv-sys')st.conv.sys=t.value;else if(t.id==='cv-ask')st.conv.ask=t.value;else if(t.dataset.cv)st.conv[t.dataset.cv]=t.checked;else return;
   save();drawDrills();if(st.ctx)render();
 });
-$('go').addEventListener('click',()=>{if(!DR.some(d=>st.sel.includes(d.id)&&avail(d))){st.sel=['open'];save()}st.mode='normal';next();show('practice');window.scrollTo?.(0,0)});
+$('go').addEventListener('click',()=>{if(st.quiz){show('practice');return}if(!DR.some(d=>st.sel.includes(d.id)&&avail(d))){st.sel=['open'];save()}st.mode='normal';next();show('practice');window.scrollTo?.(0,0)});
 
 /* ---------- progress ---------- */
 function drawProgress(){
   const t=st.tot,pc=(a,b)=>b?Math.round(100*a/b):0;
   let h=`<div class="sum"><div><b>${t.ok}</b> of <b>${t.n}</b> correct${t.n?` (${pc(t.ok,t.n)}%)`:''}</div><div>Best streak <b>${t.best}</b></div></div>`;
-  h+=st.missed.length?`<p>${st.missed.length===1?'1 hand you missed is':st.missed.length+' hands you missed are'} saved. Practice them until you get each one right.</p><button class="next" data-act="missed" style="margin-top:0">Practice missed hands</button>`:'<p class="hint">Hands you get wrong are saved here, so you can try them again.</p>';
+  if(st.quiz)h+='<p class="hint">A quiz is in progress. To practice missed hands, finish or quit the quiz first.</p>';else h+=st.missed.length?`<p>${st.missed.length===1?'1 hand you missed is':st.missed.length+' hands you missed are'} saved. Practice them until you get each one right.</p><button class="next" data-act="missed" style="margin-top:0">Practice missed hands</button>`:'<p class="hint">Hands you get wrong are saved here, so you can try them again.</p>';
   const rows=DR.filter(d=>st.stats[d.id]&&st.stats[d.id].n);
   h+=rows.length?'<h3 class="sub">By drill</h3>'+rows.map(d=>{const s=st.stats[d.id],w=pc(s.ok,s.n);return `<div class="pr"><span>${col(d.name)}</span><span>${s.ok} of ${s.n} · ${w}%</span><div class="meter"><i style="width:${w}%"></i></div></div>`}).join(''):'<p class="hint">No hands answered yet.</p>';
-  h+=`<p><button class="pbtn" data-act="reset" style="margin-top:12px">${st.arm?'Tap again to erase all progress':'Reset progress'}</button></p>`;
+  const qs=qstats(st.qhist),au=st.ast;
+  h+=`<h3 class="sub">Quizzes and full auctions</h3><p>${qs?`You have taken ${qs.k} ${qs.k===1?'quiz':'quizzes'}. Your average is ${qs.avg}%, and your best is ${qs.best}%. See the Quiz tab for each level.`:'No quizzes yet.'} ${au.deals?`You have played ${au.deals} full ${au.deals===1?'auction':'auctions'}; ${au.perfect} matched every recommended bid.`:'No full auctions yet.'}</p>`;
+  h+=`<p><button class="pbtn" data-act="reset" style="margin-top:12px">${st.arm?'Tap again to erase practice and auction progress':'Reset progress'}</button></p><p class="small">Resetting keeps your quiz scores. To erase those, use the Quiz tab.</p>`;
   $('prog').innerHTML=h;
 }
 $('prog').addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');if(!a)return;
   if(a.dataset.act==='missed'){st.mode='missed';next();show('practice');return}
   if(!st.arm){st.arm=true;drawProgress();return}
-  st.arm=false;st.stats={};st.tot={n:0,ok:0,st:0,best:0};st.missed=[];if(st.mode==='missed')st.mode='normal';save();drawProgress();drawStats();
+  st.arm=false;st.stats={};st.tot={n:0,ok:0,st:0,best:0};st.missed=[];st.ast={deals:0,perfect:0,dec:0,ok:0};if(st.mode==='missed')st.mode='normal';save();drawProgress();drawStats();
 });
 
 /* ---------- tabs ---------- */
-const VIEWS=['practice','drills','progress','score'];
+const VIEWS=['practice','drills','quiz','auction','progress','score'];
 function show(v){
   if(!VIEWS.includes(v))v='practice';
   st.view=v;if(v!=='progress')st.arm=false;
+  st.qarm=false;st.qearm=false;
   for(const x of VIEWS){$('v-'+x).hidden=x!==v;$('t-'+x).setAttribute('aria-selected',x===v)}
   if(v==='drills'){drawDrills();drawConv()}
   if(v==='progress')drawProgress();
+  if(v==='quiz')drawQuiz();
+  if(v==='auction'){if(!st.au)newAu();drawAuSet();drawAu()}
   if(v==='practice'&&st.ctx)render();
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
 }
@@ -964,15 +1367,208 @@ $('c-lvl').addEventListener('change',()=>{fillRes();calc()});
 for(const id of ['c-str','c-dbl','c-vul','c-res'])$(id).addEventListener('change',calc);
 fillRes();calc();
 
+
+/* ---------- quiz ---------- */
+const QDESC={easy:'Openings and simple responses',medium:'Stayman, transfers, new suits and overcalls',hard:'Conventions: Jacoby 2NT, splinters, key cards and more',all:'Every level mixed together'};
+const pct=(r,n)=>n?Math.round(100*r/n):0;
+const fdate=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+function qids(lv){
+  const ok=id=>DRM[id]&&avail(DRM[id]);
+  let a=LEVELS[lv].filter(ok);if(!a.length)a=LEVELS.all.filter(ok);
+  return a.length?a:['open'];
+}
+function quizCtx(){
+  const a=qids(st.quiz.lv),prev=st.ctx&&st.ctx.d;
+  let id=a[rnd(a.length)];if(a.length>1&&id===prev)id=a[rnd(a.length)];
+  const c=DRM[id].gen(st.conv);c.d=id;c.k=Date.now().toString(36)+rnd(1e9).toString(36);return c;
+}
+function startQuiz(lv){
+  st.quiz={lv,n:st.qlen,i:0,right:0,miss:[]};st.qarm=false;st.mode='normal';
+  st.ctx=quizCtx();st.pick=null;save();show('practice');window.scrollTo?.(0,0);
+}
+function quitQuiz(){st.quiz=null;st.qarm=false;st.ctx=fresh();st.pick=null;save();render()}
+function finishQuiz(){
+  const q=st.quiz;if(!q)return;
+  const prior=st.qhist.filter(h=>h.lv===q.lv),pb=prior.length?Math.max(...prior.map(h=>pct(h.r,h.n))):null;
+  const rec={t:Date.now(),lv:q.lv,n:q.n,r:q.right};
+  st.qhist.push(rec);if(st.qhist.length>200)st.qhist.shift();
+  st.qlast={...rec,miss:q.miss,pb};
+  st.quiz=null;st.ctx=fresh();st.pick=null;save();show('quiz');window.scrollTo?.(0,0);
+}
+function qstats(list){
+  if(!list.length)return null;
+  const p=list.map(h=>pct(h.r,h.n));
+  return {k:list.length,best:Math.max(...p),avg:Math.round(p.reduce((a,b)=>a+b,0)/p.length),last:p[p.length-1]};
+}
+function drawQuiz(){
+  const q=st.quiz,L=st.qlast;let h='';
+  if(q)h+=`<div class="result"><p style="margin:0"><b>Quiz in progress:</b> ${LVN[q.lv]}, ${q.i} of ${q.n} answered, ${q.right} right.</p><div class="btnrow"><button class="next" data-q="resume">Continue the quiz</button><button class="pbtn" data-q="quit" style="margin-top:10px">${st.qarm?'Tap again to quit':'Quit the quiz'}</button></div></div>`;
+  else if(L){
+    const p=pct(L.r,L.n),badge=L.pb===null?`First ${LVN[L.lv]} quiz`:p>L.pb?'New best':p===L.pb?'Ties your best':'';
+    h+=`<div class="result"><p style="margin:0">Your last quiz: ${LVN[L.lv]}, ${fdate(L.t)}${badge?`<span class="badge">${badge}</span>`:''}</p><p class="big">${L.r} of ${L.n}</p><p class="who">${p}% correct.${L.pb!==null?` Your best ${LVN[L.lv]} score before this one was ${L.pb}%.`:''}</p>`+
+      (L.miss&&L.miss.length
+        ?`<p style="margin:6px 0 0"><b>Hands you missed.</b> They are also saved under Progress, so you can try them again.</p><ul style="margin:4px 0 0;padding-left:20px">${L.miss.map(m=>`<li>${col(DRM[m.d]?DRM[m.d].name:'A hand')}: you bid ${col(bt(m.pick))}; the standard bid is ${col(bt(m.best))}.</li>`).join('')}</ul>`
+        :'<p style="margin:0">You got every hand right.</p>')+'</div>';
+  }
+  $('qnow').innerHTML=h;
+  $('qstart').hidden=!!q;document.querySelector('#v-quiz .qopts').hidden=!!q;
+  for(const r of document.querySelectorAll('input[name="qlen"]'))r.checked=+r.value===st.qlen;
+  $('qstart').innerHTML=['easy','medium','hard','all'].map(lv=>{const s=qstats(st.qhist.filter(x=>x.lv===lv));return `<button class="qbtn" data-lv="${lv}">${LVN[lv]}<small>${QDESC[lv]}</small><small>${s?`Best ${s.best}%`:'Not taken yet'}</small></button>`}).join('');
+  drawRecords();
+}
+function drawRecords(){
+  const H=st.qhist;
+  if(!H.length){$('qrec').innerHTML='<p class="hint">No quizzes yet. After your first quiz, this shows your best score, your average and your most recent score for each level.</p>';return}
+  const row=(name,list,cls)=>{const s=qstats(list);return s?`<tr${cls?` class="${cls}"`:''}><td>${name}</td><td>${s.k}</td><td>${s.best}%</td><td>${s.avg}%</td><td>${s.last}%</td></tr>`:`<tr><td>${name}</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>`};
+  let h=`<table class="rec"><thead><tr><th>Level</th><th>Quizzes</th><th>Best</th><th>Average</th><th>Most recent</th></tr></thead><tbody>${['easy','medium','hard','all'].map(lv=>row(LVN[lv],H.filter(x=>x.lv===lv))).join('')}${row('All quizzes',H,'all')}</tbody></table>`;
+  h+=`<h3 class="sub">Percent correct on each quiz, most recent ${Math.min(30,H.length)}</h3><div class="chart" id="qchart"><svg id="qsvg" role="img" aria-label="Line chart of your quiz scores in percent, oldest on the left. The table below has the same numbers."></svg><div class="tt" id="qtt"></div></div>`;
+  h+=`<details class="tip"><summary>Show every quiz as a table</summary><table class="rec"><thead><tr><th>Date</th><th>Level</th><th>Score</th><th>Percent</th></tr></thead><tbody>${H.slice().reverse().map(x=>`<tr><td>${fdate(x.t)}</td><td>${LVN[x.lv]}</td><td>${x.r} of ${x.n}</td><td>${pct(x.r,x.n)}%</td></tr>`).join('')}</tbody></table></details>`;
+  h+=`<p><button class="pbtn" data-q="erase" style="margin-top:12px">${st.qearm?'Tap again to erase quiz scores':'Erase quiz scores'}</button></p>`;
+  $('qrec').innerHTML=h;drawChart();
+}
+function drawChart(){
+  const svg=$('qsvg');if(!svg)return;
+  const D=st.qhist.slice(-30),W=Math.max(260,svg.parentNode.clientWidth||600),H=190,l=44,r=16,t=14,b=30,iw=W-l-r,ih=H-t-b;
+  const X=i=>l+(D.length===1?iw/2:i*iw/(D.length-1)),Y=p=>t+(1-p/100)*ih,P=d=>pct(d.r,d.n);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  let g=[0,50,100].map(p=>`<line x1="${l}" x2="${W-r}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)" stroke-width="1"/><text x="${l-8}" y="${Y(p)+4}" text-anchor="end">${p}%</text>`).join('');
+  g+=`<text x="${X(0)}" y="${H-8}" text-anchor="${D.length===1?'middle':'start'}">${fdate(D[0].t)}</text>`;
+  if(D.length>1)g+=`<text x="${W-r}" y="${H-8}" text-anchor="end">${fdate(D[D.length-1].t)}</text>`;
+  g+=`<line id="qx" y1="${t}" y2="${t+ih}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/>`;
+  if(D.length>1)g+=`<polyline fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${D.map((d,i)=>X(i).toFixed(1)+','+Y(P(d)).toFixed(1)).join(' ')}"/>`;
+  g+=D.map((d,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(P(d)).toFixed(1)}" r="5" fill="var(--series)" stroke="var(--paper)" stroke-width="2"/>`).join('');
+  svg.innerHTML=g;
+  const tt=$('qtt'),cx=$('qx');
+  const at=e=>{
+    const R=svg.getBoundingClientRect(),k=R.width/W,x=(e.clientX-R.left)/k;
+    const i=D.length===1?0:Math.max(0,Math.min(D.length-1,Math.round((x-l)/iw*(D.length-1)))),d=D[i],px=X(i),py=Y(P(d));
+    cx.setAttribute('x1',px);cx.setAttribute('x2',px);cx.setAttribute('visibility','visible');
+    tt.textContent=`${fdate(d.t)} · ${LVN[d.lv]} · ${d.r} of ${d.n} (${P(d)}%)`;
+    tt.style.left=Math.min(Math.max(px*k,90),R.width-90)+'px';tt.style.top=(py*k)+'px';tt.style.display='block';
+  };
+  const hide=()=>{tt.style.display='none';cx.setAttribute('visibility','hidden')};
+  svg.onpointermove=at;svg.onpointerdown=at;svg.onpointerleave=hide;
+}
+const qro=new ResizeObserver(()=>{if(st.view==='quiz')drawChart()});qro.observe($('qrec'));
+$('qstart').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)startQuiz(b.dataset.lv)});
+$('qlen').addEventListener('change',e=>{if(e.target.name==='qlen'){st.qlen=+e.target.value===20?20:10;save()}});
+$('v-quiz').addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]');if(!b)return;const a=b.dataset.q;
+  if(a==='resume'){show('practice');return}
+  if(a==='quit'){if(!st.qarm){st.qarm=true;drawQuiz();return}quitQuiz();drawQuiz();return}
+  if(a==='erase'){if(!st.qearm){st.qearm=true;drawQuiz();return}st.qearm=false;st.qhist=[];st.qlast=null;save();drawQuiz()}
+});
+
+/* ---------- full auctions ---------- */
+const AUN=Object.fromEntries(AUC.map(x=>[x[0],x[1]]));
+function newAu(){
+  const ts=st.atypes.length?st.atypes:AUC.map(x=>x[0]);let A=null;
+  for(let k=0;k<6&&!A;k++)A=newDeal(ts[rnd(ts.length)],st.conv);
+  st.au=A;if(!A)return;
+  A.mode=st.amode;advance(A,st.conv);if(A.over)finAu(A);
+}
+function finAu(A){
+  if(A.scored)return;A.scored=true;
+  const m=A.log.filter(x=>x.w==='S'&&!x.auto),s=st.ast;
+  s.deals++;s.dec+=m.length;s.ok+=m.filter(x=>x.good).length;
+  if(m.length&&m.every(x=>x.good))s.perfect++;
+  save();
+}
+const seatOf=(A,i)=>((i%2===0)===(A.op==='S'))?'S':'N';
+const handTxt=h=>S.map(s=>`${SYM[s]} ${h[s].length?h[s].map(r=>RANKS[r]).join(' '):'—'}`).join('  ');
+function seqHTML(A){return A.seq.map((b,i)=>`<span style="white-space:nowrap">${col(bt(b))} <small class="small">${seatOf(A,i)==='S'?'you':'partner'}</small></span>`).join(' – ')}
+function stepHTML(x){
+  const why=`<ul>${(x.d.why||[]).map(t=>`<li>${col(t)}</li>`).join('')}</ul>`;
+  if(x.w==='N')return `<li><p class="sw">Partner: ${col(bt(x.b))}</p><p class="small" style="margin:2px 0 0">From partner's seat:</p>${why}</li>`;
+  if(x.auto)return `<li><p class="sw">You: ${col(bt(x.b))} <small class="small">(made for you: nothing was left to decide)</small></p>${why}</li>`;
+  const others=x.d.ok.filter(b=>b!==x.d.best);
+  const mark=x.good?(x.b===x.d.best?'<span class="good">✓ Recommended</span>':'<span class="good">✓ Also fine</span>'):`<span class="bad">✗ Recommended: ${col(bt(x.d.best))}</span>`;
+  return `<li><p class="sw">You: ${col(bt(x.b))} ${mark}</p>${!x.good&&others.length?`<p class="small" style="margin:2px 0 0">Also fine: ${others.map(b=>col(bt(b))).join(', ')}.</p>`:''}${why}</li>`;
+}
+function dealHTML(A){
+  const I=info(A.S),J=info(A.N);
+  let fit=null;for(const s of S){const n=A.S[s].length+A.N[s].length;if(!fit||n>fit[1])fit=[s,n]}
+  return `<div class="hands"><div><b>Your hand (South)</b>${col(handTxt(A.S))}<br><span class="small">${I.tot} high-card points</span></div><div><b>Partner's hand (North)</b>${col(handTxt(A.N))}<br><span class="small">${J.tot} high-card points</span></div></div><p>Together you have ${I.tot+J.tot} high-card points. Your longest fit is ${fit[1]} cards in ${PL[fit[0]]}.</p>`;
+}
+function endHTML(A){
+  const C=st.conv,m=A.log.filter(x=>x.w==='S'&&!x.auto),good=m.filter(x=>x.good).length;
+  if(A.halted){
+    const x=A.log[A.log.length-1],others=x.d.ok.filter(b=>b!==x.d.best);
+    return `<p>You bid ${col(bt(x.b))}. The recommended bid here is ${col(bt(x.d.best))}.${others.length?` Also fine: ${others.map(b=>col(bt(b))).join(', ')}.`:''}</p><ul>${(x.d.why||[]).map(t=>`<li>${col(t)}</li>`).join('')}</ul>`+
+      `<div class="btnrow"><button class="next" data-au="retry">Try that bid again</button><button class="pbtn" data-au="new" style="margin-top:10px">Next deal</button></div>`+
+      `<details class="tip"><summary>Show partner's hand and the recommended auction</summary>${dealHTML(A)}<p>${seqHTML(ideal(A,C))}</p></details>`;
+  }
+  const k=contract(A),B=ideal(A,C),kb=contract(B),same=B.seq.join()===A.seq.join();
+  let h='';
+  if(A.cut){
+    const wrong=m.find(x=>!x.good);
+    h+=`<p>${A.type==='reb'&&!wrong?'This kind of auction ends after your rebid.':wrong?`After your ${col(bt(wrong.b))}, the auction goes outside what the app models, so it stops here.`:'The auction goes past what the app models, so it stops here.'}</p>`;
+  }else if(k)h+=`<p class="big">${col(bt(k.b))}</p><p class="who">Final contract, played by ${k.by==='South'?'you (South)':'partner (North)'}.</p>`;
+  if(m.length)h+=`<p>You matched the recommended bid on <b>${good} of ${m.length}</b> ${m.length===1?'decision':'decisions'}.${good===m.length?'<span class="badge">Perfect deal</span>':''}</p>`;
+  h+=`<h3 class="sub">Recommended auction</h3><p>${seqHTML(B)}</p>`;
+  h+=same?'<p class="good">You bid it exactly this way.</p>':(kb&&!B.cut?`<p class="small">Recommended contract: ${col(bt(kb.b))}, played by ${kb.by==='South'?'you':'partner'}.</p>`:'');
+  h+=`<h3 class="sub">Both hands</h3>${dealHTML(A)}`;
+  h+=`<h3 class="sub">Every bid in your auction, explained</h3><ol class="steps">${A.log.map(stepHTML).join('')}</ol>`;
+  h+=`<div class="btnrow"><button class="next" data-au="new">Next deal</button></div><p class="small">Press N for the next deal.</p>`;
+  return h;
+}
+function drawAu(){
+  const A=st.au;
+  if(!A){$('a-bar').innerHTML='';$('a-ask').textContent='No deal is ready.';$('a-hint').textContent='The app could not deal a hand for these settings. Pick other kinds of auctions below, then tap New deal.';$('a-box').innerHTML='<button class="next" data-au="new">New deal</button>';for(const id of ['a-auc','a-fan','a-line','a-pts','a-sofar','a-end'])$(id).innerHTML='';return}
+  const calls=fullCalls(A),waiting=!!A.wait&&!A.over,s=st.ast;
+  $('a-bar').innerHTML=`<span class="chip">${col(AUN[A.type])}</span><span>${A.mode==='strict'?'Stops at your first mistake':'Follows your bids'}</span><button class="link" data-au="new">New deal</button>`;
+  $('a-stats').innerHTML=`<span>Deals <b>${s.deals}</b></span><span>Perfect <b>${s.perfect}</b></span><span>Bids right <b>${s.ok}</b> of <b>${s.dec}</b></span>`;
+  $('a-auc').innerHTML=aucHTML(calls,A.op==='S'?3:1,waiting);
+  $('a-fan').innerHTML=fanHTML(A.S);$('a-fan').setAttribute('aria-label',handLabel(A.S));
+  $('a-line').innerHTML=lineHTML(A.S);
+  const I=info(A.S);$('a-pts').textContent=(st.showpts||A.over)?`${I.tot} high-card points · shape ${I.shape.join('-')}${I.bal?' (balanced)':''}`:'';
+  let ask;
+  if(waiting)ask=!A.seq.length?'You are the dealer. What do you open?':A.seq.length===1?`Partner opened ${bt(A.seq[0])}. What do you bid?`:`Partner bid ${bt(A.seq[A.seq.length-1])}. What do you bid now?`;
+  else ask=A.halted?'Not quite.':'The auction is over.';
+  $('a-ask').innerHTML=col(ask);
+  $('a-hint').textContent=waiting?(A.mode==='strict'?'The app checks each bid as you make it.':'Bid what you think is right. At the end, the app explains every bid.'):'';
+  $('a-box').innerHTML=waiting?boxHTML(legal(calls),false):'';
+  const mine=A.log.filter(x=>x.w==='S'&&!x.auto);
+  $('a-sofar').innerHTML=waiting&&mine.length?'Your bids so far: '+mine.map(x=>col(bt(x.b))+(A.mode==='strict'?' <span class="good">✓</span>':'')).join(', '):'';
+  $('a-end').innerHTML=A.over?endHTML(A):'';
+}
+function drawAuSet(){
+  for(const r of document.querySelectorAll('input[name="amode"]'))r.checked=r.value===st.amode;
+  const note=st.au&&!st.au.over&&st.au.mode!==st.amode?'<p class="small" style="margin:0 0 6px">The new setting starts with your next deal.</p>':'';
+  $('a-types').innerHTML=note+AUC.map(([id,n,dsc])=>`<label class="dr"><input type="checkbox" data-at="${id}"${st.atypes.includes(id)?' checked':''}><span><b>${col(n)}</b><span>${col(dsc)}</span></span></label>`).join('');
+}
+function retryAu(){
+  const A=st.au;if(!A||!A.halted)return;
+  const x=A.log.pop();A.seq.pop();A.wait=x.d;A.over=false;A.halted=false;drawAu();
+}
+$('a-box').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-b]'),A=st.au;
+  if(!b||b.disabled||!A||!A.wait||A.over)return;
+  choose(A,b.dataset.b,st.conv,A.mode==='strict');
+  if(A.over)finAu(A);
+  drawAu();drawAuSet();
+  if(A.over)$('a-end').querySelector('button')?.focus({preventScroll:true});
+});
+$('v-auction').addEventListener('click',e=>{
+  const b=e.target.closest('[data-au]');if(!b)return;
+  if(b.dataset.au==='retry'){retryAu();return}
+  newAu();drawAuSet();drawAu();$('v-auction').scrollIntoView?.({block:'start'});
+});
+$('a-mode').addEventListener('change',e=>{if(e.target.name==='amode'){st.amode=e.target.value==='strict'?'strict':'branch';save();drawAuSet()}});
+$('a-types').addEventListener('change',e=>{const id=e.target.dataset.at;if(!id)return;st.atypes=st.atypes.filter(x=>x!==id);if(e.target.checked)st.atypes.push(id);save()});
+
 /* ---------- start ---------- */
 function start(data){
   const c=data&&data.ctx;
+  if(data&&data.quiz&&LVN[data.quiz.lv])st.quiz=data.quiz;
+  else if(!c&&st.qsaved){const{q,p,...rest}=st.qsaved;st.quiz={miss:[],...rest};st.ctx=q;st.pick=p??null}
+  if(data&&data.au&&data.au.S&&data.au.N)st.au=data.au;
   if(c&&DRM[c.d]&&c.h&&c.calls){st.ctx=c;st.pick=data.pick??null;st.mode=data.mode==='missed'?'missed':'normal'}
-  else st.ctx=fresh();
+  else if(!st.ctx)st.ctx=fresh();
   render();
   const hv=location.hash.slice(1);show(hv==='bids'?'practice':hv);
 }
-window.claude?.hot?.snapshot?.(()=>({ctx:st.ctx,pick:st.pick,mode:st.mode}));
+window.claude?.hot?.snapshot?.(()=>({ctx:st.ctx,pick:st.pick,mode:st.mode,quiz:st.quiz,au:st.au}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
