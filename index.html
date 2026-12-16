@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bridge practice</title>
-<meta name="claude:search" content="A bridge bidding practice table with 31 drills on openings, responses, conventions and competitive bids, using a full bidding box with explanations. Quizzes at easy, medium and hard levels track best, average and recent scores in a table and chart. Full auctions ask for several bids per deal, either stopping at the first mistake or following your bids, then explain every call. Green card-table look with real playing cards and a duplicate score calculator.">
+<meta name="claude:search" content="A bridge bidding practice table with 31 drills on openings, responses, conventions and competitive bids, using a full bidding box with explanations. Quizzes at easy, medium and hard levels track best, average and recent scores in a table and chart. Full auctions ask for several bids per deal, either stopping at the first mistake or following your bids, then explain every call. Green card-table look with real playing cards and a duplicate score calculator. Play a hand (beta): ten declarer-play deals against computer defenders, with a card-by-card review.">
 <meta name="theme-color" content="#0f5c3d">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bridge">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -144,6 +150,54 @@ table.rec tr.all td{font-weight:700}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .btnrow .next{margin-top:10px}
 footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
+/* play a hand (beta) */
+.ptitle{font:700 24px/1.2 "Playfair Display",Georgia,serif;color:#fff;margin:18px 0 2px;text-align:center}
+.pnote{color:#d6e6dc;font-size:15px;text-align:center;margin:0 0 4px}
+.pcon{color:#e8f1eb;font-size:16px;text-align:center;margin:8px 0 0}
+.plead{color:#e8f1eb;font-size:15px;text-align:center;margin:8px auto 0;max-width:560px;min-height:1px}
+.ptable{max-width:560px;margin:12px auto 0;display:grid;gap:8px}
+.ptable:focus{outline:none}
+.phand{background:rgba(0,0,0,.18);border:2px solid transparent;border-radius:12px;padding:6px 10px 8px}
+.phand.turn{border-color:var(--gold)}
+.phd{display:flex;justify-content:space-between;gap:8px;color:#d6e6dc;font-size:15px;min-height:26px}
+.phd b{color:#fff}.phd span{color:var(--gold);font-weight:700}
+.prow{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-height:56px}
+.psym{width:24px;font-size:22px;text-align:center;color:#fff}
+.psym.rs{color:#ff9e9e}
+.pvoid{color:#b5cdbf;font-size:15px}
+.pwait{color:#d6e6dc;margin:8px 0;font-size:15px}
+.pc{min-width:44px;height:52px;padding:0 6px;border-radius:8px;border:1px solid #cfd3cf;background:var(--card);color:var(--cink);font:700 20px "Source Sans 3",sans-serif;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.pc.r{color:var(--red)}
+.pc:disabled{cursor:default}
+.phand.turn .pc:disabled{opacity:.4;box-shadow:none}
+.phand.turn .pc:not(:disabled){outline:2px solid var(--gold);outline-offset:1px}
+.phand.turn .pc:not(:disabled):hover{transform:translateY(-3px)}
+.pc:focus-visible{outline:3px solid #fff!important;outline-offset:2px}
+.pmid{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;gap:6px;align-items:center}
+.pside{display:flex;flex-direction:column;align-items:center;gap:4px;color:#d6e6dc;font-size:14px;text-align:center;border:2px solid transparent;border-radius:12px;padding:6px 2px}
+.pside b{color:#fff;font-size:15px}
+.pside.turn{border-color:rgba(242,193,78,.6)}
+.back{width:42px;height:58px;border-radius:6px;border:2px solid #fff;background:repeating-linear-gradient(45deg,#1f5fa8 0 4px,#2b6cb8 4px 8px);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px;text-shadow:0 1px 2px #000}
+.ptrick{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:". n ." "w c e" ". s .";gap:2px 6px;justify-items:center;align-items:center;background:rgba(0,0,0,.12);border-radius:12px;padding:6px 4px;min-height:200px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:1px}
+.slot small{color:#b5cdbf;font-size:12px;line-height:1.2}
+.slot.s1{grid-area:n}.slot.s0{grid-area:w}.slot.s2{grid-area:e}.slot.s3{grid-area:s}
+.pcen{grid-area:c;color:#e8f1eb;font-size:13px;text-align:center;max-width:90px;line-height:1.25}
+.tc{width:44px;height:58px;border-radius:7px;background:var(--card);color:var(--cink);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 18px/1.05 "Source Sans 3",sans-serif;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.tc span{font-size:18px}
+.tc.r{color:var(--red)}
+.tc.win{outline:3px solid var(--gold);outline-offset:1px}
+.tc.empty{background:transparent;box-shadow:none;border:1px dashed rgba(255,255,255,.3)}
+.ptk{color:#e8f1eb;text-align:center;font-size:16px;margin:8px 0 0}
+.ptk b{color:#fff;font-size:18px}
+.pstat{color:#fff;text-align:center;font-weight:600;min-height:26px;margin:6px auto 0;max-width:560px}
+.plist{list-style:none;padding:0;margin:8px 0 0}
+.pdeal{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 12px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--btn);color:var(--ink);font:16px "Source Sans 3",sans-serif;cursor:pointer}
+.pdeal>span>span{display:block;color:var(--mute);font-size:14px}
+.pdeal[aria-current=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pdeal:hover{background:var(--btnh)}
+.prev{margin:8px 0 0;padding-left:20px}.prev li{margin:6px 0}
+#p-plantext,#p-hint p{margin:8px 0 0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .25s ease}}
 </style>
@@ -156,6 +210,7 @@ footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
     <button id="t-drills" role="tab" aria-selected="false" aria-controls="v-drills" tabindex="-1">Drills</button>
     <button id="t-quiz" role="tab" aria-selected="false" aria-controls="v-quiz" tabindex="-1">Quiz</button>
     <button id="t-auction" role="tab" aria-selected="false" aria-controls="v-auction" tabindex="-1">Auctions</button>
+    <button id="t-play" role="tab" aria-selected="false" aria-controls="v-play" tabindex="-1">Play a hand (beta)</button>
     <button id="t-progress" role="tab" aria-selected="false" aria-controls="v-progress" tabindex="-1">Progress</button>
     <button id="t-score" role="tab" aria-selected="false" aria-controls="v-score" tabindex="-1">Scoring</button>
   </nav>
@@ -251,6 +306,46 @@ footer{text-align:center;color:#cfe0d5;font-size:14px;padding:8px 16px 28px}
     <p class="hint" style="margin-top:12px">Kinds of auctions to deal:</p>
     <div id="a-tnote"></div>
     <div id="a-types"></div>
+  </div>
+</section>
+
+<section id="v-play" role="tabpanel" aria-labelledby="t-play" hidden>
+  <h2 class="ptitle">Play a hand (beta)</h2>
+  <p class="pnote">Card play is new in this app and may have mistakes.</p>
+  <div class="bar" id="p-bar"></div>
+  <p class="pcon" id="p-con"></p>
+  <div class="auction" id="p-auc" aria-label="The auction"></div>
+  <p class="plead" id="p-lead"></p>
+  <div class="ptable" id="p-table" tabindex="-1">
+    <div class="phand" id="p-n" role="group" aria-label="Dummy, North"></div>
+    <div class="pmid">
+      <div class="pside" id="p-w"></div>
+      <div class="ptrick" id="p-trick" role="group" aria-label="Cards on the table"></div>
+      <div class="pside" id="p-e"></div>
+    </div>
+    <div class="phand" id="p-s" role="group" aria-label="Your hand, South"></div>
+  </div>
+  <p class="ptk" id="p-tk"></p>
+  <p class="pstat" id="p-stat" aria-live="polite"></p>
+  <div class="panel">
+    <h2>Play the hand</h2>
+    <p class="hint">You are South. You play your own cards and dummy's cards (North). The computer defends as West and East. It sees only its own cards and dummy, like a real defender.</p>
+    <div class="btnrow">
+      <button class="pbtn" id="p-hintb">Hint</button>
+      <button class="pbtn" id="p-undo">Undo</button>
+      <button class="pbtn" id="p-again">Start over</button>
+      <button class="pbtn" id="p-all" hidden aria-expanded="false" aria-controls="p-hands">Show all hands</button>
+    </div>
+    <div id="p-hint" aria-live="polite"></div>
+    <details class="tip" id="p-plan"><summary>Plan the play</summary><p id="p-plantext"></p></details>
+    <div id="p-review"></div>
+    <div class="hands" id="p-hands" hidden></div>
+    <button class="next" id="p-next">Next hand</button>
+  </div>
+  <div class="panel">
+    <h2>Deals</h2>
+    <p class="hint" id="p-sum"></p>
+    <ol class="plist" id="p-list"></ol>
   </div>
 </section>
 
@@ -1586,6 +1681,600 @@ const CONV=[
 ];
 const CONVN=Object.fromEntries(CONV.map(([k,n])=>[k,n]));
 /*ENGINE END*/
+/*PLAY CORE START*/
+/* ---------- card play: rules ---------- */
+/* Seats 0 West, 1 North, 2 East, 3 South (as in dealer()). Suits 0-3 follow S (spades, hearts, diamonds, clubs).
+   A card is suit*16+rank, with rank 12 for the ace down to 0 for the two. */
+const SEATN=['West','North','East','South'];
+const PRK=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+const PRN=['two','three','four','five','six','seven','eight','nine','ten','jack','queen','king','ace'];
+const cSuit=c=>c>>4,cRank=c=>c&15;
+const cTxt=c=>SYM[S[c>>4]]+PRK[c&15];                 /* ♠Q */
+const cName=c=>`${PRN[c&15]} of ${PL[S[c>>4]]}`;       /* queen of spades */
+const cCode=t=>{const s=S.indexOf(t[0]),r=PRK.indexOf(t.slice(1)==='T'?'10':t.slice(1));return s<0||r<0?-1:(s<<4)|r};   /* 'SQ' -> code */
+/* 'AKQ4.K93.A72.Q54' (spades.hearts.diamonds.clubs, T for ten) -> four masks */
+function pHand(str){
+  return str.split('.').map(p=>{let m=0;for(const ch of p){if(ch==='-')continue;const r=PRK.indexOf(ch==='T'?'10':ch);if(r<0)throw new Error('bad card '+ch);m|=1<<r}return m});
+}
+const pHCP=h=>h.reduce((t,m)=>{for(let r=9;r<13;r++)if((m>>r)&1)t+=r-8;return t},0);
+const pCnt=m=>{let n=0;while(m){m&=m-1;n++}return n};
+/* the state of a hand after `plays` (card codes in order); West leads to the first trick */
+function replay(D,plays){
+  const h=D.h.map(x=>x.slice()),tricks=[];
+  let leader=0,trick=[],ns=0,ew=0;
+  const err=m=>{throw new Error(m)};
+  for(const c of plays){
+    const p=(leader+trick.length)&3,s=c>>4,b=1<<(c&15);
+    if(!(h[p][s]&b))err(`${SEATN[p]} does not hold that card`);
+    if(trick.length){const ls=trick[0]>>4;if(s!==ls&&h[p][ls])err(`${SEATN[p]} must follow suit`)}
+    h[p][s]^=b;trick.push(c);
+    if(trick.length===4){
+      let w=0;for(let i=1;i<4;i++){const a=trick[i],x=trick[w];if((a>>4)===(x>>4)?(a&15)>(x&15):(a>>4)===D.trump)w=i}
+      const ws=(leader+w)&3;tricks.push({leader,cards:trick,win:ws});if(ws&1)ns++;else ew++;leader=ws;trick=[];
+    }
+  }
+  return {h,tricks,trick,leader,toMove:(leader+trick.length)&3,ns,ew,done:tricks.length===13};
+}
+/* legal cards for the player to move */
+function legalOf(st){
+  const p=st.toMove,out=[];
+  const ls=st.trick.length?st.trick[0]>>4:-1,suits=ls>=0&&st.h[p][ls]?[ls]:[0,1,2,3];
+  for(const s of suits)for(let r=12;r>=0;r--)if((st.h[p][s]>>r)&1)out.push((s<<4)|r);
+  return out;
+}
+/* who wins the trick so far */
+function trickWinner(st,D){
+  const t=st.trick;if(!t.length)return -1;let w=0;
+  for(let i=1;i<t.length;i++){const a=t[i],x=t[w];if((a>>4)===(x>>4)?(a&15)>(x&15):(a>>4)===D.trump)w=i}
+  return (st.leader+w)&3;
+}
+/*PLAY CORE END*/
+/*DDS START*/
+function ddsLib(){
+'use strict';
+/* Double-dummy solver and computer defenders for "Play a hand".
+   This function is self-contained: the page turns its source into a Web Worker.
+   Seats: 0 West, 1 North, 2 East, 3 South, in playing order (the numbering of dealer()). North-South is the odd side.
+   Suits: 0 spades, 1 hearts, 2 diamonds, 3 clubs. Trump 4 means notrump.
+   A hand is four 13-bit masks, one for each suit: bit 12 is the ace and bit 0 is the two.
+   A card code is suit*16+bit. */
+const PC=new Uint8Array(8192);for(let i=1;i<8192;i++)PC[i]=PC[i>>1]+(i&1);
+const hb=m=>31-Math.clz32(m);                   /* highest bit, or -1 for an empty mask */
+const H=new Int32Array(16),tab=new Int32Array(4); /* H[seat*4+suit]; tab = cards on the table in this trick */
+let T=4,lead=0,left=0,led=-1,wS=-1,wSu=-1,wR=-1,k0=0;
+let nodes=0,limit=1e15,abort=false;
+const MV=new Int32Array(64*16),SC=new Int32Array(64*16),GT=new Int32Array(64*16);let ply=0;
+/* Transposition table with partition search. An entry bounds the North-South tricks for every position with the same
+   leader and the same suit lengths in each hand in which the cards that mattered belong to the same hands. The cards that
+   mattered are the top cards of each suit, down to the lowest card that won a trick by rank in the search below. */
+const BB=17,BN=1<<BB,BM=BN-1;
+const BK=new Int32Array(BN*3),BH=new Int32Array(BN),BG=new Int32Array(BN);let bUsed=0;
+const EN=1<<19,EP=new Int32Array(EN*4),ELO=new Int8Array(EN),EHI=new Int8Array(EN),ENX=new Int32Array(EN),EM=new Int32Array(EN),EV=new Int32Array(EN);let eUsed=0,gen=1,SIG=0;
+const CODE=new Int32Array(4),CNT=new Int32Array(4),ALL=new Int32Array(4),OUT=new Int32Array(4),QT=new Int32Array(4);
+const NONE=13,SV=new Int32Array(16*14);let bd=0;const SVG=new Int32Array(16);
+function codes(){
+  for(let s=0;s<4;s++){
+    const b=H[4+s],c=H[8+s],d=H[12+s];let all=H[s]|b|c|d,code=0,n=0;ALL[s]=all;
+    while(all){const bit=1<<hb(all);all^=bit;code=(code<<2)|((b&bit)?1:(c&bit)?2:(d&bit)?3:0);n++}
+    CODE[s]=code;CNT[s]=n;
+  }
+  /* owners of the top two cards of each suit: a quick first test before matching an entry */
+  let g=0;for(let s=0;s<4;s++){const n=CNT[s];g|=(n>=2?(CODE[s]>>>(2*(n-2)))&15:n===1?(CODE[s]&3)<<2:0)<<(4*s)}
+  SIG=g;
+}
+/* the bucket for this leader and these suit lengths (creates it when asked) */
+function bucket(make){
+  let w1=0,w2=0;for(let j=0;j<8;j++){w1|=PC[H[j]]<<(4*j);w2|=PC[H[8+j]]<<(4*j)}
+  const w3=lead|(T<<2);
+  let h=Math.imul(w1^0x9e3779b9,0x85ebca6b);h^=h>>>13;h=Math.imul(h^w2,0xc2b2ae35);h^=h>>>16;h=Math.imul(h^w3,0x27d4eb2d);h^=h>>>15;
+  let i=h&BM;
+  while(BG[i]===gen){if(BK[i*3]===w1&&BK[i*3+1]===w2&&BK[i*3+2]===w3)return i;i=(i+1)&BM}
+  if(!make)return -1;
+  BG[i]=gen;BK[i*3]=w1;BK[i*3+1]=w2;BK[i*3+2]=w3;BH[i]=-1;bUsed++;
+  return i;
+}
+function match(e){
+  for(let s=0;s<4;s++){const w=EP[e*4+s],d=w>>>26;if((CODE[s]>>>(2*(CNT[s]-d)))!==(w&0x3ffffff))return false}
+  return true;
+}
+function fromEntry(e){
+  for(let s=0;s<4;s++){const d=EP[e*4+s]>>>26;if(!d){OUT[s]=NONE;continue}let m=ALL[s];for(let j=1;j<d;j++)m^=1<<hb(m);OUT[s]=hb(m)}
+}
+function clearTT(){gen++;bUsed=0;eUsed=0;if(gen>2e9){gen=1;BG.fill(0)}}
+function store(target,r){
+  if(bUsed>BN*0.6||eUsed>=EN)clearTT();
+  const sv=bd*12;for(let s=0;s<4;s++){CODE[s]=SV[sv+s];CNT[s]=SV[sv+4+s];ALL[s]=SV[sv+8+s]}SIG=SVG[bd];
+  const b=bucket(true);
+  let w0=0,w1=0,w2=0,w3=0,em=0;
+  for(let s=0;s<4;s++){const t=OUT[s],d=t>12?0:PC[ALL[s]>>t],w=(d<<26)|(CODE[s]>>>(2*(CNT[s]-d)));if(s===0)w0=w;else if(s===1)w1=w;else if(s===2)w2=w;else w3=w;
+    em|=(d>=2?15:d===1?12:0)<<(4*s)}
+  const lo=r?target:0,hi=r?left:target-1;
+  for(let e=BH[b],n=0;e>=0&&n<40;e=ENX[e],n++){
+    const o=e*4;
+    if(EP[o]===w0&&EP[o+1]===w1&&EP[o+2]===w2&&EP[o+3]===w3){if(lo>ELO[e])ELO[e]=lo;if(hi<EHI[e])EHI[e]=hi;return}
+  }
+  const e=eUsed++,o=e*4;EP[o]=w0;EP[o+1]=w1;EP[o+2]=w2;EP[o+3]=w3;ELO[e]=lo;EHI[e]=hi;ENX[e]=BH[b];BH[b]=e;EM[e]=em;EV[e]=SIG&em;
+}
+/* sure tricks for the side on lead: the top cards the leader can cash without losing the lead, or, after a low card
+   to partner's winner, the top cards partner can cash. QT gets the lowest counted card in each suit. */
+const QA=new Int32Array(4);
+function own(h,tl,tr,lh,rh,out){
+  let q=0;
+  for(let s=0;s<4;s++){
+    out[s]=NONE;
+    const mine=H[h*4+s];if(!mine)continue;
+    let k=PC[mine>>(hb(H[lh*4+s]|H[rh*4+s]|H[((h+2)&3)*4+s])+1)];
+    if(k&&T<4&&s!==T){if(tl){const n=PC[H[lh*4+s]];if(n<k)k=n}if(tr){const n=PC[H[rh*4+s]];if(n<k)k=n}}
+    if(k){let m=mine;for(let j=1;j<k;j++)m^=1<<hb(m);out[s]=hb(m);q+=k}
+  }
+  return q;
+}
+function quick(ld){
+  const lh=(ld+1)&3,rh=(ld+3)&3,pd=(ld+2)&3;
+  const tL=T<4&&H[lh*4+T]!==0,tR=T<4&&H[rh*4+T]!==0;
+  let q=own(ld,tL,tR,lh,rh,QT);
+  if(q<left){
+    const q2=own(pd,tR,tL,rh,lh,QA);
+    if(q2>q)for(let s=0;s<4;s++)if(QA[s]!==NONE&&H[ld*4+s]){q=q2;QT.set(QA);break}
+  }
+  return q>left?left:q;
+}
+function lastTrick(){
+  let ws=lead,su=-1,wr=-1,multi=false;
+  for(let i=0;i<4;i++){
+    const p=(lead+i)&3;let s=0;while(!H[p*4+s])s++;
+    const r=hb(H[p*4+s]);
+    if(i===0){su=s;wr=r}else if(s===su){multi=true;if(r>wr){wr=r;ws=p}}else if(s===T&&su!==T){su=s;wr=r;ws=p;multi=false}
+  }
+  OUT[0]=OUT[1]=OUT[2]=OUT[3]=NONE;if(multi)OUT[su]=wr;
+  return ws&1;
+}
+/* can North-South take at least `target` of the tricks still to play? Called at a trick boundary.
+   OUT gets, for each suit, the lowest card whose rank the answer depends on. */
+function bnd(target){
+  if(target<=0||target>left){OUT[0]=OUT[1]=OUT[2]=OUT[3]=NONE;return target<=0}
+  if(left===1)return lastTrick()>=target;
+  codes();
+  const b=bucket(false);
+  if(b>=0)for(let e=BH[b],n=0;e>=0&&n<40;e=ENX[e],n++){
+    if((SIG&EM[e])!==EV[e]||!match(e))continue;
+    if(ELO[e]>=target){fromEntry(e);return true}
+    if(EHI[e]<target){fromEntry(e);return false}
+  }
+  const q=quick(lead);
+  if(lead&1){if(q>=target){OUT.set(QT);return true}}
+  else if(left-q<target){OUT.set(QT);return false}
+  /* the top trump always takes a trick */
+  if(T<4&&target===left&&ALL[T]){const top=hb(ALL[T]);let o=0;while(!((H[o*4+T]>>top)&1))o++;
+    if(!(o&1)){OUT[0]=OUT[1]=OUT[2]=OUT[3]=NONE;OUT[T]=top;return false}}
+  if(T<4&&target===1&&ALL[T]){const top=hb(ALL[T]);let o=0;while(!((H[o*4+T]>>top)&1))o++;
+    if(o&1){OUT[0]=OUT[1]=OUT[2]=OUT[3]=NONE;OUT[T]=top;return true}}
+  const o=bd*12;for(let s=0;s<4;s++){SV[o+s]=CODE[s];SV[o+4+s]=CNT[s];SV[o+8+s]=ALL[s]}SVG[bd]=SIG;
+  bd++;const r=trk(0,target);bd--;
+  if(abort)return false;
+  store(target,r);
+  return r;
+}
+/* one play inside a trick: k cards are already on the table */
+function trk(k,target){
+  const p=(lead+k)&3,ns=p&1,base=ply*16,n=moves(p,k,base);
+  let a0=NONE,a1=NONE,a2=NONE,a3=NONE;
+  for(let i=0;i<n;i++){
+    if(++nodes>limit){abort=true;return false}
+    const m=MV[base+i],s=m>>4,r=m&15,bit=1<<r;
+    H[p*4+s]^=bit;tab[s]|=bit;
+    const oL=led,oS=wS,oSu=wSu,oR=wR;
+    if(k===0){led=s;wS=p;wSu=s;wR=r}else if(s===wSu){if(r>wR){wS=p;wR=r}}else if(s===T){wS=p;wSu=s;wR=r}
+    ply++;
+    let res;
+    if(k===3){
+      const w=wS,su=wSu,wr=wR,multi=PC[tab[su]]>=2,oLd=lead,t0=tab[0],t1=tab[1],t2=tab[2],t3=tab[3];
+      tab[0]=tab[1]=tab[2]=tab[3]=0;lead=w;left--;
+      res=bnd(target-(w&1));
+      left++;lead=oLd;tab[0]=t0;tab[1]=t1;tab[2]=t2;tab[3]=t3;
+      if(multi&&OUT[su]>wr)OUT[su]=wr;
+    }else res=trk(k+1,target);
+    ply--;
+    led=oL;wS=oS;wSu=oSu;wR=oR;tab[s]^=bit;H[p*4+s]|=bit;
+    if(abort)return false;
+    if(res===(ns===1))return res;
+    if(OUT[0]<a0)a0=OUT[0];if(OUT[1]<a1)a1=OUT[1];if(OUT[2]<a2)a2=OUT[2];if(OUT[3]<a3)a3=OUT[3];
+  }
+  /* every move failed, so the answer rests on all of them. A group of equal cards that reaches into the cards that
+     mattered must lie wholly inside them, or another position could split the group and offer an untried card. */
+  for(let i=0;i<n;i++){
+    const m=MV[base+i],s=m>>4,lo=m&15,hi=GT[base+i],t=s===0?a0:s===1?a1:s===2?a2:a3;
+    if(hi>=t&&lo<t){if(s===0)a0=lo;else if(s===1)a1=lo;else if(s===2)a2=lo;else a3=lo}
+  }
+  OUT[0]=a0;OUT[1]=a1;OUT[2]=a2;OUT[3]=a3;
+  return ns===0;
+}
+/* legal moves, one card for each group of equivalent cards, best guesses first */
+function moves(p,k,base){
+  let n=0;
+  if(k>0&&H[p*4+led])n=grp(p,led,k,base,n);
+  else for(let s=0;s<4;s++)if(H[p*4+s])n=grp(p,s,k,base,n);
+  for(let i=base+1;i<base+n;i++){const m=MV[i],sc=SC[i],g=GT[i];let j=i-1;while(j>=base&&SC[j]<sc){MV[j+1]=MV[j];SC[j+1]=SC[j];GT[j+1]=GT[j];j--}MV[j+1]=m;SC[j+1]=sc;GT[j+1]=g}
+  return n;
+}
+/* cards are equivalent when no card still in play (in a hand or on the table) lies between them.
+   MV gets the lowest card of each group and GT its highest. */
+function grp(p,s,k,base,n){
+  const mine=H[p*4+s];let all=H[s]|H[4+s]|H[8+s]|H[12+s]|tab[s],inG=false,rep=-1,top=-1;
+  while(all){
+    const r=hb(all),bit=1<<r;all^=bit;
+    if(mine&bit){if(!inG)top=r;rep=r;inG=true}
+    else if(inG){MV[base+n]=(s<<4)|rep;GT[base+n]=top;SC[base+n]=score(p,s,rep,k);n++;inG=false}
+  }
+  if(inG){MV[base+n]=(s<<4)|rep;GT[base+n]=top;SC[base+n]=score(p,s,rep,k);n++}
+  return n;
+}
+function score(p,s,r,k){
+  const pd=(p+2)&3,lh=(p+1)&3,rh=(p+3)&3;
+  if(k===0){
+    const lm=H[lh*4+s],rm=H[rh*4+s],top=hb(lm|rm),pm=H[pd*4+s];
+    const ruff=T<4&&s!==T&&((!lm&&H[lh*4+T])||(!rm&&H[rh*4+T]));
+    if(r>top)return ruff?5:100+r;
+    if(hb(pm)>top&&!ruff)return 60-r;
+    if(T<4&&s!==T&&!pm&&H[pd*4+T]&&!ruff&&(lm|rm))return 70-r;
+    return (s===T?25:20)-r;
+  }
+  const pw=wS===pd;
+  const lm=H[lh*4+led],lRuff=T<4&&led!==T&&!lm&&H[lh*4+T]!==0,lMax=hb(lm);
+  if(s===led){
+    const beat=wSu===s&&r>wR;
+    if(k===3)return pw?-r:beat?100-r:-r;
+    if(k===2){
+      if(pw&&(wSu===led?wR>lMax&&!lRuff:true))return -r;
+      if(beat&&r>lMax&&!lRuff)return 100-r;
+      return beat?50-r:-r;
+    }
+    if(beat&&r>lMax&&!lRuff&&r>hb(H[pd*4+led]))return 30-r;
+    return -r;
+  }
+  if(s===T){
+    if(pw&&k===3)return -100-r;
+    if(wSu!==T||r>wR)return (k===3||!lRuff)?80-r:40-r;
+    return -90-r;
+  }
+  return -20-r-PC[H[p*4+s]]*0;
+}
+/* ---------- public helpers ---------- */
+function setPos(P){
+  for(let i=0;i<16;i++)H[i]=P.h[i>>2][i&3];
+  T=P.trump;lead=P.leader;tab.fill(0);led=-1;wS=-1;wSu=-1;wR=-1;k0=0;
+  const tr=P.trick||[];
+  for(const c of tr){const p=(lead+k0)&3,s=c>>4,r=c&15;tab[s]|=1<<r;if(k0===0){led=s;wS=p;wSu=s;wR=r}else if(s===wSu){if(r>wR){wS=p;wR=r}}else if(s===T){wS=p;wSu=s;wR=r}k0++}
+  let n=0;for(let s=0;s<4;s++)n+=PC[H[((lead+k0)&3)*4+s]];
+  left=n;ply=0;
+}
+function snap(){return [H.slice(),tab.slice(),lead,left,led,wS,wSu,wR,k0]}
+function back(z){H.set(z[0]);tab.set(z[1]);lead=z[2];left=z[3];led=z[4];wS=z[5];wSu=z[6];wR=z[7];k0=z[8]}
+/* the player to move plays card c; returns 1 if this completes a trick won by North-South */
+function apply(c){
+  const p=(lead+k0)&3,s=c>>4,r=c&15,bit=1<<r;
+  H[p*4+s]^=bit;tab[s]|=bit;
+  if(k0===0){led=s;wS=p;wSu=s;wR=r}else if(s===wSu){if(r>wR){wS=p;wR=r}}else if(s===T){wS=p;wSu=s;wR=r}
+  k0++;
+  if(k0<4)return 0;
+  const w=wS;lead=w;left--;k0=0;tab.fill(0);led=-1;wS=-1;wSu=-1;wR=-1;
+  return w&1;
+}
+/* exact number of tricks North-South take from here (the trick in progress included), or -1 if stopped by the node limit */
+function exact(guess){
+  let lo=0,hi=left,g=guess;
+  while(lo<hi){
+    const t=g<=lo?lo+1:g>hi?hi:g;ply=0;bd=0;
+    const r=k0===0?bnd(t):trk(k0,t);
+    if(abort)return -1;
+    if(r){lo=t;g=t+1}else{hi=t-1;g=t-1}
+  }
+  return lo;
+}
+const toMove=()=>(lead+k0)&3;
+/* legal cards of the player to move, grouped. objective: group only across cards that are played or in the same hand */
+function legalGroups(P){
+  setPos(P);
+  const p=toMove(),out=[];
+  const suits=k0>0&&H[p*4+led]?[led]:[0,1,2,3];
+  for(const s of suits){
+    const mine=H[p*4+s];if(!mine)continue;
+    let all=H[s]|H[4+s]|H[8+s]|H[12+s]|tab[s],g=null;
+    while(all){const r=hb(all),bit=1<<r;all^=bit;
+      if(mine&bit){if(!g){g=[];out.push(g)}g.push((s<<4)|r)}else g=null}
+  }
+  return out;
+}
+/* double-dummy value of each legal card: North-South tricks from the trick in progress on */
+function analyze(P,opt){
+  opt=opt||{};
+  const groups=legalGroups(P),base=snap(),res=[];
+  limit=opt.limit||1e15;nodes=0;abort=false;
+  let guess=opt.guess!=null?opt.guess:-1;
+  for(const g of groups){
+    back(base);
+    const add=apply(g[g.length-1]);
+    if(guess<0)guess=Math.ceil(left/2);
+    const v=exact(guess);
+    if(abort){back(base);limit=1e15;return null}
+    res.push({c:g[0],eq:g,v:v+add});guess=v;
+  }
+  back(base);limit=1e15;abort=false;
+  return res;
+}
+/* values of chosen cards for the player to move. Stops at `limit` nodes and returns null. */
+function evalCards(P,cards,lim){
+  setPos(P);
+  const base=snap(),res=[];
+  limit=nodes+lim;abort=false;let guess=-1;
+  for(const c of cards){
+    back(base);
+    const add=apply(c);
+    if(guess<0)guess=Math.ceil(left/2);
+    const v=exact(guess);
+    if(abort){back(base);limit=1e15;abort=false;return null}
+    res.push(v+add);guess=v;
+  }
+  back(base);limit=1e15;
+  return res;
+}
+
+/* for each chosen card of the player to move: can North-South still take at least targets[i] tricks
+   (from the trick in progress on)? Stops at `lim` nodes and returns null. */
+function evalTargets(P,cards,targets,lim){
+  setPos(P);
+  const base=snap(),res=[];
+  limit=nodes+lim;abort=false;
+  for(let i=0;i<cards.length;i++){
+    back(base);
+    const t=targets[i]-apply(cards[i]);ply=0;bd=0;
+    const r=t<=0?true:t>left?false:(k0===0?bnd(t):trk(k0,t));
+    if(abort){back(base);limit=1e15;abort=false;return null}
+    res.push(r);
+  }
+  back(base);limit=1e15;
+  return res;
+}
+
+/* ---------- computer defenders ---------- */
+function rng(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+const HCPV=r=>r>=9?r-8:0;   /* ace 4, king 3, queen 2, jack 1 */
+function hcpOf(h){let t=0;for(let s=0;s<4;s++){let m=h[s];while(m){const r=hb(m);m^=1<<r;t+=HCPV(r)}}return t}
+function fits(h,c){
+  if(!c)return true;
+  if(c.hcp){const t=hcpOf(h);if(t<c.hcp[0]||t>c.hcp[1])return false}
+  if(c.len)for(let s=0;s<4;s++){const L=c.len[s];if(L){const n=PC[h[s]];if(n<L[0]||n>L[1])return false}}
+  if(c.has)for(const x of c.has)if(!((h[x>>4]>>(x&15))&1))return false;
+  return true;
+}
+/* deal the cards this defender cannot see to partner and declarer, consistent with everything the defender knows */
+function sample(V,R,relax){
+  const pc=V.pcnt,sc=V.scnt,U=[];
+  const P=[0,0,0,0],Sx=[0,0,0,0];
+  let np=0,ns=0;
+  for(let s=0;s<4;s++){let m=V.unseen[s];while(m){const r=hb(m);m^=1<<r;const c=(s<<4)|r;
+    if(V.pvoid[s]&&V.svoid[s])return null;
+    if(V.pvoid[s]){Sx[s]|=1<<r;ns++}else if(V.svoid[s]){P[s]|=1<<r;np++}else U.push(c)}}
+  if(np>pc||ns>sc)return null;
+  for(let i=U.length-1;i>0;i--){const j=Math.floor(R()*(i+1)),t=U[i];U[i]=U[j];U[j]=t}
+  for(const c of U){if(np<pc){P[c>>4]|=1<<(c&15);np++}else{Sx[c>>4]|=1<<(c&15);ns++}}
+  if(relax<2){
+    const po=[0,1,2,3].map(s=>P[s]|V.pplayed[s]),so=[0,1,2,3].map(s=>Sx[s]|V.splayed[s]);
+    const strip=c=>c&&relax===1?{len:c.len,has:c.has}:c;
+    if(!fits(po,strip(V.pcons))||!fits(so,strip(V.scons)))return false;
+  }
+  return [P,Sx];
+}
+const HCPS=r=>r>=9;
+/* simple defensive rules, used to break ties and when no layout was solved in time */
+function rulePick(V,groups){
+  const me=V.seat,pd=(me+2)&3,tr=V.trick,k=tr.length,T_=V.trump;
+  const all=groups.map(g=>({g,s:g[0]>>4,top:g[0]&15,low:g[g.length-1]&15}));
+  if(k===0){
+    /* lead: partner's suit first, then the suit we led before, then top of an honor sequence, then low from the longest side suit */
+    const own=s=>PC[V.own[s]];
+    const want=[V.pled,V.mled].filter(s=>s>=0&&s!==T_);
+    for(const s of want){const x=all.filter(a=>a.s===s);if(x.length)return x[0].top>=9&&x[0].g.length>1?x[0].g[0]:x[x.length-1].g[x[x.length-1].g.length-1]}
+    const seq=all.filter(a=>a.g.length>1&&a.top>=9&&a.s!==T_);if(seq.length)return seq[0].g[0];
+    const side=all.filter(a=>a.s!==T_);const pool=side.length?side:all;
+    pool.sort((a,b)=>own(b.s)-own(a.s)||a.low-b.low);
+    const s0=pool[0].s,inS=all.filter(a=>a.s===s0);return inS[inS.length-1].g[inS[inS.length-1].g.length-1];
+  }
+  const ls=tr[0]>>4,follow=all.some(a=>a.s===ls);
+  let ws=V.leader,wsu=ls,wr=tr[0]&15;
+  for(let i=1;i<k;i++){const c=tr[i],s=c>>4,r=c&15,p=(V.leader+i)&3;if(s===wsu){if(r>wr){wr=r;ws=p}}else if(s===T_){wsu=s;wr=r;ws=p}}
+  const pw=ws===pd,lowest=x=>x.reduce((a,b)=>b.low<a.low?b:a);
+  const beats=x=>x.s===wsu?x.top>wr:(x.s===T_&&wsu!==T_);
+  if(follow){
+    const f=all.filter(a=>a.s===ls);
+    if(k===1){const led=tr[0]&15;if(HCPS(led)&&wsu===ls){const w=f.filter(a=>a.top>wr);if(w.length)return lowest(w).g[lowest(w).g.length-1]}return lowest(f).g[lowest(f).g.length-1]}
+    if(pw&&k===3)return lowest(f).g[lowest(f).g.length-1];
+    const w=f.filter(beats);
+    if(k===2){
+      /* third hand high, unless partner already wins the trick against dummy */
+      const dm=V.dummy[ls];const nextIsDummy=((me+1)&3)===1;
+      if(pw&&(!nextIsDummy||(wsu===ls&&hb(dm)<wr)))return lowest(f).g[lowest(f).g.length-1];
+      if(w.length){const hi=w.reduce((a,b)=>b.top>a.top?b:a);return hi.g[hi.g.length-1]}
+      return lowest(f).g[lowest(f).g.length-1];
+    }
+    if(w.length){const x=lowest(w);return x.g[x.g.length-1]}
+    return lowest(f).g[lowest(f).g.length-1];
+  }
+  const tr_=all.filter(a=>a.s===T_),win=tr_.filter(beats);
+  if(!pw&&win.length){const x=lowest(win);return x.g[x.g.length-1]}
+  const disc=all.filter(a=>a.s!==T_);const pool=disc.length?disc:all;
+  pool.sort((a,b)=>PC[V.own[b.s]]-PC[V.own[a.s]]||a.low-b.low);
+  const x=pool[0];return x.g[x.g.length-1];
+}
+/* which card of an equal group a defender shows: the top of an honor sequence when leading, otherwise the lowest */
+function face(g,leading){return leading&&g.length>1&&(g[0]&15)>=9?g[0]:g[g.length-1]}
+/* Monte Carlo defense: deal the unseen cards many times, solve each layout double dummy, keep the card that does best.
+   Work is measured in solver nodes, so the same position always gives the same card. */
+function defendJob(V){
+  const me=V.seat,pd=(me+2)&3,R=rng(V.seed);
+  const view={h:[0,0,0,0].map(()=>[0,0,0,0]),trump:V.trump,leader:V.leader,trick:V.trick};
+  /* groups from what this defender knows: own cards with only played or own cards between them */
+  const groups=[];{
+    const k=V.trick.length,ls=k?V.trick[0]>>4:-1,suits=k&&V.own[ls]?[ls]:[0,1,2,3];
+    for(const s of suits){const mine=V.own[s];if(!mine)continue;
+      let all=(~V.gone[s])&0x1fff,g=null;
+      while(all){const r=hb(all),bit=1<<r;all^=bit;if(mine&bit){if(!g){g=[];groups.push(g)}g.push((s<<4)|r)}else g=null}}
+  }
+  const leading=V.trick.length===0;
+  const ruleCard=rulePick(V,groups);
+  const ruleG=groups.findIndex(g=>g.includes(ruleCard));
+  const st={n:0,tries:0,relax:0,def:groups.map(()=>0),tk:groups.map(()=>0),used:0,skipped:0};
+  const B=V.budget||400000,CAP=V.cap||250000,MAXL=V.maxLayouts||64;
+  clearTT();nodes=0;
+  let done=groups.length<=1;
+  function step(ms){
+    const t0=Date.now();
+    while(!done){
+      if(st.n>=MAXL||nodes>=B){done=true;break}
+      let lay=null;
+      for(let t=0;t<4000&&!lay;t++){st.tries++;lay=sample(V,R,st.relax)}
+      if(!lay){if(st.relax<2){st.relax++;continue}done=true;break}
+      const [P,Sx]=lay;
+      for(let s=0;s<4;s++){view.h[me][s]=V.own[s];view.h[1][s]=V.dummy[s];view.h[pd][s]=P[s];view.h[3][s]=Sx[s]}
+      const before=nodes,cards=groups.map(g=>g[g.length-1]),tg=V.need-V.ns;
+      /* first: does each card beat the contract? then: does it hold declarer to the contract, or beat it by two? */
+      const mk=evalTargets(view,cards,cards.map(()=>tg),CAP);
+      const mk2=mk&&evalTargets(view,cards,mk.map(m=>m?tg+1:tg-1),CAP-(nodes-before));
+      if(!mk2){st.skipped++;st.used+=nodes-before;continue}
+      st.n++;
+      mk.forEach((m,i)=>{if(!m)st.def[i]++;st.tk[i]+=m?(mk2[i]?0:1):(mk2[i]?2:3)});
+      if(ms!=null&&Date.now()-t0>=ms)break;
+      if(V.wall&&Date.now()-V.t0>V.wall){done=true;break}
+    }
+    return done;
+  }
+  function result(){
+    let best=ruleG<0?0:ruleG;
+    if(groups.length>1&&st.n>0){
+      const pref=i=>i===ruleG?1:0;
+      best=0;for(let i=1;i<groups.length;i++){
+        const a=[st.def[i],st.tk[i],pref(i)],b=[st.def[best],st.tk[best],pref(best)];
+        if(a[0]>b[0]||(a[0]===b[0]&&(a[1]>b[1]||(a[1]===b[1]&&a[2]>b[2]))))best=i}
+    }
+    const card=groups.length===1?face(groups[0],leading):best===ruleG?ruleCard:face(groups[best],leading);
+    return {card,layouts:st.n,nodes,fallback:groups.length>1&&st.n===0,relax:st.relax,
+      stats:groups.map((g,i)=>({g,def:st.def[i],tk:st.tk[i]}))};
+  }
+  return {step,result};
+}
+function defend(V){const j=defendJob(V);while(!j.step(null));return j.result()}
+return {analyze,evalCards,evalTargets,legalGroups,defend,defendJob,rulePick,clearTT,hcpOf,
+  stats:()=>({nodes}),
+  /* for tests */
+  _exactAt(P){setPos(P);limit=1e15;abort=false;return exact(Math.ceil(left/2))}};
+}
+
+/*DDS END*/
+/*PLAY DATA START*/
+/* ---------- card play: the deals ---------- */
+/* South declares, North is dummy and West makes the opening lead. Hands are spades.hearts.diamonds.clubs, T for ten.
+   calls: the auction from the dealer (South), checked against the bidding engine above.
+   cons: what the auction and the lead tell the defenders about each hidden hand: a high-card point range,
+   suit lengths, and cards the lead promises. The real hands meet every limit.
+   The double-dummy results quoted in the notes come from the solver below. */
+const PLAYCFG={budget:8000000,cap:2000000,maxLayouts:48,wall:3000,leadMs:900,defMs:700};
+const PLAYD=[
+{id:'draw',name:'Draw trumps first',con:'4S',vul:'None',calls:['1S','P','2S','P','4S','P','P','P'],
+ N:'764.952.AKQ6.942',E:'832.QJT3.JT.T763',S:'AKQJ5.A64.73.A85',W:'T9.K87.98542.KQJ',
+ lead:'CK',leadWhy:'West leads the top card of touching honors: the king from ♣K Q J.',
+ cons:{S:{hcp:[17,21],len:{S:[5,13]}},W:{hcp:[0,12],len:{C:[3,13]},has:['CQ']},E:{hcp:[0,12]}},
+ plan:'Count your losers: two hearts and two clubs. That is one too many. Dummy\'s ♦A K Q give you a discard on the third round of diamonds, but a defender with only two diamonds can ruff that card. So draw trumps first, and then play the diamonds.',
+ right:'Win the ♣A and draw trumps with the ♠A, ♠K and ♠Q. Then lead a diamond to dummy and play the ♦A, ♦K and ♦Q. Throw a club from your hand on the ♦Q. You lose two hearts and one club, and you make 10 tricks.',
+ wrong:'The tempting mistake is to play the diamonds before you draw trumps. East has only two diamonds, so East ruffs the ♦Q and your discard is gone. With best defense you take nine tricks.'},
+{id:'count',name:'Count your tricks first',con:'3N',vul:'NS',calls:['1N','P','3N','P','P','P'],
+ N:'864.AQ5.75.AQJT6',E:'QT.K762.T432.542',S:'A72.843.AKJ6.K73',W:'KJ953.JT9.Q98.98',
+ lead:'S5',leadWhy:'Against notrump, West leads the fourth-highest card of the longest suit: the ♠5 from ♠K J 9 5 3.',
+ cons:{S:{hcp:[15,17],len:{S:[2,5],H:[2,5],D:[2,5],C:[2,5]}},W:{hcp:[0,12],len:{S:[4,13]}},E:{hcp:[0,12]}},
+ plan:'Before you play to the first trick, count your sure tricks. You have one spade, one heart, two diamonds and five clubs. That is nine tricks, which is all you need for 3NT.',
+ right:'Win the ♠A and take your nine tricks. Play the ♣K first, and then lead a club to dummy to run the clubs. Then cash the ♥A and the ♦A K. You make at least nine tricks whatever the defenders hold.',
+ wrong:'The tempting mistake is the heart finesse for an overtrick. The ♥K is with East, so East wins and returns a spade, and the defenders take enough spade tricks to beat you. With best defense you take eight tricks. When you can count enough tricks, take them.'},
+{id:'ruff',name:'Ruff losers in dummy',con:'4H',vul:'EW',calls:['1H','P','2H','P','4H','P','P','P'],
+ N:'K843.982.Q7654.4',E:'JT6.543.AKJ.9832',S:'A52.AKQJT.83.A76',W:'Q97.76.T92.KQJT5',
+ lead:'CK',leadWhy:'West leads the top card of touching honors: the king from ♣K Q J 10.',
+ cons:{S:{hcp:[17,21],len:{H:[5,13]}},W:{hcp:[0,12],len:{C:[3,13]},has:['CQ']},E:{hcp:[0,12]}},
+ plan:'You have two small clubs that lose tricks unless dummy ruffs them. Dummy has one club and three trumps. Use dummy\'s trumps to ruff your clubs before you draw trumps.',
+ right:'Win the ♣A and ruff a club in dummy. Come back to your hand with the ♠A and ruff your last club in dummy with the ♥8 or ♥9. Then draw trumps. You lose one spade and two diamonds, and you make 10 tricks.',
+ wrong:'The tempting mistake is to draw trumps first. Three rounds of trumps use up all of dummy\'s trumps, so both of your small clubs become losers. With best defense you take eight tricks.'},
+{id:'discard',name:'Take a discard before you lose the lead',con:'4S',vul:'Both',calls:['1S','P','2N','P','4S','P','P','P'],
+ N:'9864.AKQ.A42.753',E:'A.T6532.T76.A862',S:'KQJT5.J4.853.KQJ',W:'732.987.KQJ9.T94',
+ lead:'DK',leadWhy:'West leads the top card of touching honors: the king from ♦K Q J 9.',
+ cons:{S:{hcp:[12,15],len:{S:[5,13],H:[2,13],D:[2,13],C:[2,13]}},W:{hcp:[0,12],len:{D:[3,13]},has:['DQ']},E:{hcp:[0,12]}},
+ plan:'Count your losers: the ♠A, two diamonds once dummy\'s ♦A is gone, and the ♣A. That is four. Dummy has three top hearts and you have only two hearts, so the third heart gives you a discard. Take it before you lead trumps, because the defenders win the ♠A and cash their diamonds.',
+ right:'Win the ♦A. Play the ♥A, ♥K and ♥Q, and throw a diamond from your hand on the ♥Q. Then lead trumps. You lose the ♠A, one diamond and the ♣A, and you make 10 tricks.',
+ wrong:'The tempting mistake is to lead trumps at once. East wins the ♠A, and the defenders take two diamond tricks and the ♣A before you can use the hearts. With best defense you take nine tricks.'},
+{id:'finesse',name:'Lead toward your honors',con:'4S',vul:'None',calls:['1S','P','2S','P','4S','P','P','P'],
+ N:'8642.J63.J65.A54',E:'K7.A742.Q732.T86',S:'AQJT9.KQ5.AK4.72',W:'53.T98.T98.KQJ93',
+ lead:'CK',leadWhy:'West leads the top card of touching honors: the king from ♣K Q J 9 3.',
+ cons:{S:{hcp:[17,21],len:{S:[5,13]}},W:{hcp:[0,12],len:{C:[3,13]},has:['CQ']},E:{hcp:[0,12]}},
+ plan:'You have one loser in each of hearts, diamonds and clubs, so you cannot also lose a trump to the ♠K. A finesse wins if East has the ♠K. To finesse, lead from dummy toward your ♠A Q J. Dummy\'s ♣A is its only sure entry, so use it for the trump lead.',
+ right:'Win the ♣A in dummy and lead a trump at once. When East plays low, play the ♠9 (or the 10 or J). It wins, and then the ♠A drops East\'s ♠K. You lose one heart, one diamond and one club, and you make 10 tricks.',
+ wrong:'The tempting mistake is to play the ♠A and then the ♠Q from your hand. East\'s ♠K wins the second round. With best defense you take nine tricks.'},
+{id:'holdup',name:'Hold up your ace',con:'3N',vul:'NS',calls:['1N','P','3N','P','P','P'],
+ N:'65.A82.Q876.KQ64',E:'J82.7654.A32.732',S:'A74.KQ3.KJT9.A85',W:'KQT93.JT9.54.JT9',
+ lead:'SK',leadWhy:'Against notrump, West leads the top card of a broken sequence: the king from ♠K Q 10 9 3.',
+ cons:{S:{hcp:[15,17],len:{S:[2,5],H:[2,5],D:[2,5],C:[2,5]}},W:{hcp:[0,12],len:{S:[4,13]},has:['SQ']},E:{hcp:[0,12]}},
+ plan:'You have seven sure tricks: the ♠A, three hearts and three clubs. The diamonds give you the rest, but first you must lose the lead to the ♦A. Hold up the ♠A so the defender with the ♦A has no spade left to lead. A guide is the rule of 7: subtract the cards you and dummy hold in the suit (five) from 7, and hold up that many times (two).',
+ right:'Let West win the first two spade tricks, and win the third round with the ♠A. Then lead diamonds. East wins the ♦A but has no spade left, so West\'s long spades never take tricks. You make at least nine tricks.',
+ wrong:'The tempting mistake is to win the ♠A at once and lead a diamond. East wins the ♦A and returns a spade, and West takes enough spade tricks to beat you. With best defense you take eight tricks.'},
+{id:'duck',name:'Duck to keep in touch with dummy',con:'3N',vul:'EW',calls:['1N','P','3N','P','P','P'],
+ N:'762.JT.AK7643.Q5',E:'853.942.T9.KJT82',S:'AK4.A863.52.A763',W:'QJT9.KQ75.QJ8.94',
+ lead:'SQ',leadWhy:'West leads the top card of touching honors: the queen from ♠Q J 10 9.',
+ cons:{S:{hcp:[15,17],len:{S:[2,5],H:[2,5],D:[2,5],C:[2,5]}},W:{hcp:[0,12],len:{S:[3,13]},has:['SJ']},E:{hcp:[0,12]}},
+ plan:'You need five diamond tricks, and dummy has no sure entry outside diamonds. If the diamonds split 3-2, you lose one diamond trick anyway. Lose it first: play a low diamond from both hands. Then your second diamond reaches dummy\'s ♦A K, and dummy\'s small diamonds are good.',
+ right:'Win the first spade. Lead a diamond and play low from dummy too. Later, lead your other diamond to dummy and take five diamond tricks. You make nine tricks.',
+ wrong:'The tempting mistake is to play the ♦A and ♦K first. When you then give up a diamond, you have no diamond left to reach dummy, and dummy\'s good diamonds are stranded. With best defense you take seven tricks.'},
+{id:'entry',name:'Save an entry to dummy',con:'3N',vul:'Both',calls:['1N','P','3N','P','P','P'],
+ N:'A73.652.KQJT9.84',E:'J9.Q83.A65.J9732',S:'K54.AK74.82.AQ65',W:'QT862.JT9.743.KT',
+ lead:'S6',leadWhy:'Against notrump, West leads the fourth-highest card of the longest suit: the ♠6 from ♠Q 10 8 6 2.',
+ cons:{S:{hcp:[15,17],len:{S:[2,5],H:[2,5],D:[2,5],C:[2,5]}},W:{hcp:[0,12],len:{S:[4,13]}},E:{hcp:[0,12]}},
+ plan:'Dummy\'s diamonds give you four tricks once the ♦A is gone, but you need a way back to dummy after that. Dummy\'s only entry outside diamonds is the ♠A. Win the first trick in your hand with the ♠K, and keep the ♠A for later.',
+ right:'Play low from dummy and win the ♠K in your hand. Then lead diamonds until the ♦A is gone. When you get back in, lead a spade to the ♠A and take dummy\'s good diamonds. You make at least nine tricks.',
+ wrong:'The tempting mistake is to win the first trick with dummy\'s ♠A. Then East holds up the ♦A until dummy has no way back, and the diamonds are stranded. With best defense you take seven tricks.'},
+{id:'avoid',name:'Keep the dangerous defender off lead',con:'3N',vul:'None',calls:['1N','P','3N','P','P','P'],
+ N:'76.KQ5.A9743.KT4',E:'QJ9.T862.QJT8.92',S:'A42.A73.K5.AJ653',W:'KT853.J94.62.Q87',
+ lead:'S5',leadWhy:'Against notrump, West leads the fourth-highest card of the longest suit: the ♠5 from ♠K 10 8 5 3.',
+ cons:{S:{hcp:[15,17],len:{S:[2,5],H:[2,5],D:[2,5],C:[2,5]}},W:{hcp:[0,12],len:{S:[4,13]}},E:{hcp:[0,12]}},
+ plan:'West has a long spade suit. Hold up the ♠A until the third round so that East has no spade to return. Then you need extra club tricks. Play the clubs so that, if you lose a club trick, you lose it to East and not to West.',
+ right:'Let the defenders win the first two spade tricks, and win the third with the ♠A. Then lead a low club from your hand toward dummy\'s ♣K 10. When West plays low, play the ♣10. If East wins, East has no spade to lead. Here the ♣10 wins, and you make 11 tricks.',
+ wrong:'The tempting mistake is to play the ♣K and then lead a club toward your ♣A J and play the ♣J. That finesse loses to West\'s ♣Q, and West takes the rest of the spades. With that line and best defense you take eight tricks.'},
+{id:'establish',name:'Set up dummy\'s long suit',con:'4S',vul:'NS',calls:['1S','P','3S','P','4S','P','P','P'],
+ N:'K84.96.AK853.764',E:'T92.T72.JT6.KQJT',S:'AQ753.QJ3.94.A83',W:'J6.AK854.Q72.952',
+ lead:'HA',leadWhy:'West leads the ace from ace-king: the ♥A from ♥A K 8 5 4.',
+ cons:{S:{hcp:[12,16],len:{S:[5,13]}},W:{hcp:[0,12],len:{H:[2,13]},has:['HK']},E:{hcp:[0,12]}},
+ plan:'You have four losers: two hearts and two clubs. Dummy\'s long diamonds can give you discards if the diamonds split 3-3. Play the ♦A and ♦K and ruff a diamond before you draw trumps. Keep dummy\'s ♠K as the entry back to the good diamonds.',
+ right:'Play the ♦A and ♦K and ruff the third diamond in your hand. Then draw trumps with the ♠A, the ♠Q and a spade to dummy\'s ♠K. You are now in dummy, so play the two good diamonds and throw your club losers. You make 11 tricks.',
+ wrong:'The tempting mistake is to draw trumps first with the ♠A, ♠Q and ♠K. When you then set up the diamonds, dummy has no entry left, so the good diamonds are stranded. With best defense you take nine tricks.'}
+];
+const deckOf=d=>({h:[d.W,d.N,d.E,d.S].map(pHand),trump:'SHDCN'.indexOf(d.con[1])});
+const needOf=d=>+d.con[0]+6;
+const hashStr=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+/* What one defender knows, for the computer defense: its own cards, dummy, every card played, who has shown out,
+   and the limits from the auction and the lead. It never includes partner's or declarer's cards. */
+function defView(d,plays,seat,opt){
+  opt=opt||{};
+  const D=deckOf(d),st=replay(D,plays),pd=(seat+2)&3;
+  const played=[0,1,2,3].map(()=>[0,0,0,0]),vd=[0,1,2,3].map(()=>[0,0,0,0]),gone=[0,0,0,0],seq=[];
+  for(const t of st.tricks){t.cards.forEach((c,i)=>seq.push([(t.leader+i)&3,c,t.cards[0]>>4]));for(const c of t.cards)gone[c>>4]|=1<<(c&15)}
+  st.trick.forEach((c,i)=>seq.push([(st.leader+i)&3,c,st.trick[0]>>4]));
+  for(const [p,c,ls] of seq){played[p][c>>4]|=1<<(c&15);if((c>>4)!==ls)vd[p][ls]=1}
+  const own=st.h[seat].slice(),dummy=st.h[1].slice();
+  const unseen=[0,1,2,3].map(s=>0x1fff&~own[s]&~dummy[s]&~(played[0][s]|played[1][s]|played[2][s]|played[3][s]));
+  const left=p=>13-seq.filter(x=>x[0]===p).length;
+  const firstLed=p=>{for(const t of st.tricks)if(t.leader===p)return t.cards[0]>>4;return st.leader===p&&st.trick.length?st.trick[0]>>4:-1};
+  const lim=c=>c?{hcp:c.hcp,len:c.len?[0,1,2,3].map(s=>c.len[S[s]]||0):null,has:c.has?c.has.map(cCode):null}:null;
+  return {seat,trump:D.trump,leader:st.leader,trick:st.trick.slice(),own,dummy,gone,unseen,
+    pcnt:left(pd),scnt:left(3),pvoid:vd[pd],svoid:vd[3],pplayed:played[pd],splayed:played[3],
+    pcons:lim(d.cons[SEATN[pd][0]]),scons:lim(d.cons.S),pled:firstLed(pd),mled:firstLed(seat),
+    ns:st.ns,need:needOf(d),seed:hashStr(d.id+':'+plays.join(',')),
+    budget:opt.budget??PLAYCFG.budget,cap:opt.cap??PLAYCFG.cap,maxLayouts:opt.maxLayouts??PLAYCFG.maxLayouts,
+    wall:opt.wall??PLAYCFG.wall,t0:Date.now()};
+}
+/*PLAY DATA END*/
 
 /* ================= page ================= */
 const $=id=>document.getElementById(id);
@@ -1799,7 +2488,7 @@ $('prog').addEventListener('click',e=>{
 });
 
 /* ---------- tabs ---------- */
-const VIEWS=['practice','drills','quiz','auction','progress','score'];
+const VIEWS=['practice','drills','quiz','auction','play','progress','score'];
 function show(v){
   if(!VIEWS.includes(v))v='practice';
   st.view=v;if(v!=='progress')st.arm=false;
@@ -1810,6 +2499,7 @@ function show(v){
   if(v==='quiz')drawQuiz();
   if(v==='auction'){if(!st.au)newAu();drawAuSet();drawAu()}
   if(v==='practice'&&st.ctx)render();
+  if(v==='play'){drawPlay();pStep()}
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
 }
 for(const x of VIEWS)$('t-'+x).addEventListener('click',()=>show(x));
@@ -2122,6 +2812,286 @@ $('v-auction').addEventListener('click',e=>{
 });
 $('a-mode').addEventListener('change',e=>{if(e.target.name==='amode'){st.amode=e.target.value==='strict'?'strict':'branch';save();drawAuNote()}});
 $('a-types').addEventListener('change',e=>{const id=e.target.dataset.at;if(!id)return;st.atypes=st.atypes.filter(x=>x!==id);if(e.target.checked)st.atypes.push(id);if(st.atypes.length)st.aerr=false;save();drawAuNote();drawAu()});
+
+/* ---------- play a hand (beta) ---------- */
+/* Card-play progress has its own key, so the bidding progress in KEY is never touched. */
+const KEYP='bridge-practice-play-v1';
+const PY={id:null,plays:[],rec:{},showAll:false,hint:'',status:'',gen:0,timer:0,wait:null,ana:new Map(),anaP:new Map(),def:new Map(),review:null};
+const dealOf=id=>PLAYD.find(d=>d.id===id);
+const pDeal=()=>dealOf(PY.id);
+const pKey=(d,plays)=>d.id+'|'+plays.join(',');
+try{
+  const s=JSON.parse(localStorage.getItem(KEYP)||'null');
+  if(s&&s.v===1){
+    if(s.rec&&typeof s.rec==='object')PY.rec=s.rec;
+    const d=s.cur&&dealOf(s.cur.id);
+    if(d&&Array.isArray(s.cur.plays)&&(!s.cur.plays.length||s.cur.plays[0]===cCode(d.lead))){
+      try{replay(deckOf(d),s.cur.plays);PY.id=d.id;PY.plays=s.cur.plays.slice()}catch(e){}
+    }
+  }
+}catch(e){}
+function savePlay(){try{localStorage.setItem(KEYP,JSON.stringify({v:1,rec:PY.rec,cur:PY.id?{id:PY.id,plays:PY.plays}:null}))}catch(e){}}
+
+/* The solver runs in a Web Worker made from its own source. If the browser refuses the worker,
+   the same code runs on the page in short slices so the page stays responsive. */
+const SOLV={w:null,url:'',failed:false,jobs:new Map(),seq:0,queue:[],running:false,local:null};
+function solverWorker(){
+  if(SOLV.w||SOLV.failed)return SOLV.w;
+  try{
+    const src='"use strict";\n'+ddsLib.toString()+'\nconst L=ddsLib();\nonmessage=e=>{const m=e.data;let r=null,err=null;try{r=m.t==="def"?L.defend(m.a):L.analyze(m.a)}catch(x){err=String(x&&x.message||x)}postMessage({id:m.id,r,err})};';
+    SOLV.url=SOLV.url||URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+    const w=new Worker(SOLV.url);
+    w.onmessage=e=>{const j=SOLV.jobs.get(e.data.id);if(!j)return;SOLV.jobs.delete(e.data.id);if(e.data.err)j.no(new Error(e.data.err));else j.ok(e.data.r)};
+    w.onerror=e=>{e.preventDefault&&e.preventDefault();solverFail()};
+    SOLV.w=w;
+  }catch(e){SOLV.failed=true;SOLV.w=null}
+  return SOLV.w;
+}
+function solverFail(){
+  SOLV.failed=true;try{SOLV.w&&SOLV.w.terminate()}catch(e){}SOLV.w=null;
+  const js=[...SOLV.jobs.values()];SOLV.jobs.clear();for(const j of js)localRun(j);
+}
+/* drop all pending work, for example after Undo; a busy worker is replaced so new requests do not wait */
+function solverReset(){
+  const js=[...SOLV.jobs.values(),...SOLV.queue];SOLV.jobs.clear();SOLV.queue.length=0;
+  if(SOLV.w&&js.length){SOLV.w.terminate();SOLV.w=null}
+  for(const j of js)j.no(new Error('reset'));
+}
+function solve(t,a){
+  return new Promise((ok,no)=>{
+    const j={id:++SOLV.seq,t,a,ok,no},w=solverWorker();
+    if(w){SOLV.jobs.set(j.id,j);w.postMessage({id:j.id,t,a})}else localRun(j);
+  });
+}
+function localRun(j){SOLV.queue.push(j);if(!SOLV.running)localNext()}
+function localNext(){
+  const j=SOLV.queue.shift();
+  if(!j){SOLV.running=false;return}
+  SOLV.running=true;
+  const L=SOLV.local||(SOLV.local=ddsLib());
+  const end=f=>{try{f()}catch(e){j.no(e)}setTimeout(localNext,0)};
+  if(j.t==='def'){
+    const job=L.defendJob(j.a);
+    const tick=()=>{let done=false;try{done=job.step(25)}catch(e){end(()=>{throw e});return}
+      if(done)end(()=>j.ok(job.result()));else setTimeout(tick,0)};
+    setTimeout(tick,0);
+  }else setTimeout(()=>end(()=>j.ok(L.analyze(j.a))),0);
+}
+
+/* double-dummy values of every legal card at a position: [{c,eq,v,tot}], tot = North-South tricks for the whole hand */
+function anaAt(d,plays){
+  const k=pKey(d,plays);
+  if(PY.ana.has(k))return Promise.resolve(PY.ana.get(k));
+  if(PY.anaP.has(k))return PY.anaP.get(k);
+  const D=deckOf(d),st=replay(D,plays);
+  const p=solve('ana',{h:st.h,trump:D.trump,leader:st.leader,trick:st.trick}).then(r=>{
+    PY.anaP.delete(k);const a=r.map(x=>({...x,tot:x.v+st.ns}));PY.ana.set(k,a);return a},
+    e=>{PY.anaP.delete(k);throw e});
+  PY.anaP.set(k,p);
+  return p;
+}
+const pVul=d=>d.vul==='NS'||d.vul==='Both';
+const VULT={None:'Nobody is vulnerable',NS:'Your side is vulnerable',EW:'The opponents are vulnerable',Both:'Both sides are vulnerable'};
+const conHTML=d=>col(d.con[0]+SYM[d.con[1]]);
+const pSeatAt=(D,plays,i)=>replay(D,plays.slice(0,i)).toMove;
+
+/* ---------- the flow of play ---------- */
+function pReset(){PY.gen++;clearTimeout(PY.timer);solverReset();PY.wait=null;PY.hint='';PY.showAll=false;PY.review=null}
+function startDeal(id,scroll){
+  PY.id=id;PY.plays=[];pReset();PY.status='';savePlay();drawPlay();pStep();
+  if(scroll)$('v-play').scrollIntoView?.({block:'start'});
+}
+/* moves the hand on: the opening lead, a defender's card, or the review at the end. Safe to call again. */
+function pStep(){
+  const d=pDeal();if(!d)return;
+  const D=deckOf(d),gen=PY.gen,k=pKey(d,PY.plays);
+  if(PY.wait===k)return;
+  if(!PY.plays.length){
+    PY.wait=k;PY.status='West is choosing the opening lead.';drawStatus();
+    PY.timer=setTimeout(()=>{if(gen!==PY.gen)return;pPlay(cCode(d.lead))},PLAYCFG.leadMs);
+    return;
+  }
+  const st=replay(D,PY.plays);
+  if(st.done){if(!PY.review)pFinish(d,st);return}
+  if(st.toMove&1){anaAt(d,PY.plays).catch(()=>{});return}
+  /* a defender's turn */
+  PY.wait=k;
+  const t0=Date.now(),who=SEATN[st.toMove];
+  const go=c=>{if(gen!==PY.gen)return;PY.def.set(k,c);
+    PY.timer=setTimeout(()=>{if(gen===PY.gen)pPlay(c)},Math.max(0,PLAYCFG.defMs-(Date.now()-t0)))};
+  const lg=legalOf(st);
+  if(PY.def.has(k)){go(PY.def.get(k));return}
+  if(lg.length===1){go(lg[0]);return}
+  PY.timer=setTimeout(()=>{if(gen===PY.gen&&PY.plays.length&&!PY.def.has(k)){PY.status=`${who} is thinking.`;drawStatus()}},PLAYCFG.defMs+300);
+  const V=defView(d,PY.plays,st.toMove);
+  solve('def',V).then(r=>go(r.card),()=>{
+    if(gen!==PY.gen)return;
+    /* the simple defensive rules, if the solver failed */
+    const L=SOLV.local||(SOLV.local=ddsLib());go(L.defend({...V,budget:0}).card);
+  });
+}
+function pPlay(c){
+  const d=pDeal(),D=deckOf(d),before=replay(D,PY.plays),who=before.toMove;
+  PY.plays.push(c);PY.hint='';PY.wait=null;
+  const st=replay(D,PY.plays);
+  const nm=who===1?'Dummy':who===3?'You':SEATN[who];
+  let msg=`${nm} ${who===3?'play':'plays'} the ${cName(c)}.`;
+  if(PY.plays.length===1)msg=`West leads the ${cName(c)}. Dummy is now face up.`;
+  if(!st.trick.length){const w=st.tricks[st.tricks.length-1].win;msg+=` ${w===3?'You win':w===1?'Dummy wins':SEATN[w]+' wins'} the trick.`}
+  if(!st.done&&(st.toMove&1))msg+=st.toMove===1?' Your turn: play from dummy.':' Your turn: play from your hand.';
+  if(st.done){const r=st.ns-needOf(d);msg+=` The hand is over. Your side took ${st.ns} tricks, so you ${r>=0?'made the contract':`went down ${-r}`}.`}
+  PY.status=msg;
+  savePlay();drawPlay();pStep();
+}
+function pFinish(d,st){
+  const r=PY.rec[d.id]||{},made=st.ns>=needOf(d);
+  PY.rec[d.id]={done:true,made:!!(r.made||made),best:Math.max(r.best||0,st.ns),last:st.ns};
+  savePlay();drawList();
+  const gen=PY.gen,D=deckOf(d),mine=[];
+  for(let i=1;i<PY.plays.length;i++)if(pSeatAt(D,PY.plays,i)&1)mine.push(i);
+  PY.review={pending:true};drawReview();
+  Promise.all(mine.map(i=>anaAt(d,PY.plays.slice(0,i)))).then(list=>{
+    if(gen!==PY.gen)return;
+    const rows=[];
+    list.forEach((a,j)=>{
+      const i=mine[j],c=PY.plays[i],best=Math.max(...a.map(x=>x.tot)),got=a.find(x=>x.eq.includes(c));
+      if(got&&got.tot<best){const pre=replay(D,PY.plays.slice(0,i));
+        rows.push({trick:pre.tricks.length+1,seat:pre.toMove,c,before:best,after:got.tot,keep:a.filter(x=>x.tot===best).flatMap(x=>x.eq)})}
+    });
+    const first=list.length?Math.max(...list[0].map(x=>x.tot)):null;
+    PY.review={rows,first,ns:st.ns};drawReview();
+  },()=>{if(gen===PY.gen){PY.review={error:true};drawReview()}});
+}
+function pUndo(){
+  const d=pDeal();if(!d)return;
+  const D=deckOf(d);let i=PY.plays.length-1;
+  while(i>=1&&!(pSeatAt(D,PY.plays,i)&1))i--;
+  if(i<1)return;
+  PY.plays=PY.plays.slice(0,i);pReset();
+  PY.status=`You took back your last card. Your turn: play from ${pSeatAt(D,PY.plays,i)===1?'dummy':'your hand'}.`;
+  savePlay();drawPlay();pStep();focusTurn(true);
+}
+function pHint(){
+  const d=pDeal();if(!d)return;
+  const st=replay(deckOf(d),PY.plays);
+  if(!PY.plays.length||st.done||!(st.toMove&1))return;
+  const gen=PY.gen,at=PY.plays.length,from=st.toMove===1?'dummy':'your hand';
+  PY.hint='Working out the best cards.';drawHint();
+  anaAt(d,PY.plays).then(a=>{
+    if(gen!==PY.gen||PY.plays.length!==at)return;
+    const best=Math.max(...a.map(x=>x.tot)),cs=a.filter(x=>x.tot===best).flatMap(x=>x.eq);
+    PY.hint=`Best ${cs.length>1?'cards':'card'} from ${from}: ${col(cs.map(cTxt).join(', '))}. With best play from here by both sides, your side takes ${best} tricks. (The hint looks at all four hands.)`;
+    drawHint();
+  },()=>{});
+}
+
+/* ---------- drawing ---------- */
+const pCardTxt=c=>col(cTxt(c));
+function rowsHTML(h,seat,live,legal){
+  return [0,1,2,3].map(s=>{
+    const cs=[];for(let r=12;r>=0;r--)if((h[s]>>r)&1)cs.push((s<<4)|r);
+    const sym=`<span class="psym${red(S[s])?' rs':''}" aria-hidden="true">${SYM[S[s]]}</span>`;
+    if(!cs.length)return `<div class="prow">${sym}<span class="pvoid">none</span></div>`;
+    return `<div class="prow">${sym}${cs.map(c=>{const ok=live&&legal.includes(c);
+      return `<button class="pc${red(S[s])?' r':''}" data-c="${c}"${ok?'':' disabled'} aria-label="Play the ${cName(c)}${seat===1?' from dummy':''}">${PRK[c&15]}</button>`}).join('')}</div>`;
+  }).join('');
+}
+function slotHTML(c,seat,win){
+  const lab=`<small>${SEATN[seat]}</small>`;
+  if(c==null)return `<div class="slot s${seat}"><span class="tc empty" aria-hidden="true"></span>${lab}</div>`;
+  return `<div class="slot s${seat}"><span class="tc${red(S[c>>4])?' r':''}${win?' win':''}" role="img" aria-label="${SEATN[seat]}: ${cName(c)}${win?', winning':''}">${PRK[c&15]}<span>${SYM[S[c>>4]]}</span></span>${lab}</div>`;
+}
+function drawPlay(){
+  if(!PY.id){const d=PLAYD.find(x=>!(PY.rec[x.id]&&PY.rec[x.id].made))||PLAYD[0];PY.id=d.id;PY.plays=[];savePlay();pStep()}
+  const d=pDeal(),D=deckOf(d),st=replay(D,PY.plays),i=PLAYD.indexOf(d),need=needOf(d);
+  const shown=PY.plays.length>0,her=!st.done&&shown&&(st.toMove&1),legal=her?legalOf(st):[];
+  $('p-bar').innerHTML=`<span class="chip">Deal ${i+1} of ${PLAYD.length}</span><span class="chip">${col(d.name)}</span>`;
+  $('p-con').innerHTML=`Contract <b>${conHTML(d)}</b> by South (you) · ${VULT[d.vul]} · You need ${need} tricks`;
+  $('p-auc').innerHTML=aucHTML(d.calls,3);
+  /* North (dummy) */
+  const nTurn=her&&st.toMove===1,sTurn=her&&st.toMove===3;
+  $('p-n').className='phand'+(nTurn?' turn':'');
+  if(her&&!PY.status)PY.status=st.toMove===1?'Your turn: play from dummy.':'Your turn: play from your hand.';
+  $('p-n').innerHTML=`<div class="phd"><b>North · dummy</b><span>${nTurn?'Your turn':''}</span></div>`+
+    (shown?rowsHTML(st.h[1],1,nTurn,legal):`<p class="pwait">Dummy is shown after West's opening lead.</p>`);
+  $('p-s').className='phand'+(sTurn?' turn':'');
+  $('p-s').innerHTML=`<div class="phd"><b>South · you</b><span>${sTurn?'Your turn':''}</span></div>`+rowsHTML(st.h[3],3,sTurn,legal);
+  for(const [id,seat] of [['p-w',0],['p-e',2]]){
+    const n=st.h[seat].reduce((t,m)=>t+pCnt(m),0),turn=!st.done&&shown&&st.toMove===seat||(!shown&&seat===0);
+    $(id).className='pside'+(turn?' turn':'');
+    $(id).innerHTML=`<b>${SEATN[seat]}</b><span class="back" aria-hidden="true">${n}</span><span>${n} card${n===1?'':'s'}</span>`;
+  }
+  /* the trick on the table: the one in progress, or else the last one, with its winner */
+  let cards=[null,null,null,null],win=-1,cap='';
+  if(st.trick.length){st.trick.forEach((c,k)=>cards[(st.leader+k)&3]=c);cap=`Trick ${st.tricks.length+1}`}
+  else if(st.tricks.length){const t=st.tricks[st.tricks.length-1];t.cards.forEach((c,k)=>cards[(t.leader+k)&3]=c);win=t.win;cap=`${SEATN[t.win]} won trick ${st.tricks.length}`}
+  else cap='West leads';
+  $('p-trick').innerHTML=slotHTML(cards[1],1,win===1)+slotHTML(cards[0],0,win===0)+`<div class="pcen">${cap}</div>`+slotHTML(cards[2],2,win===2)+slotHTML(cards[3],3,win===3);
+  $('p-tk').innerHTML=`Tricks: your side <b>${st.ns}</b> · defenders <b>${st.ew}</b>`;
+  /* buttons */
+  let canUndo=false;for(let k=PY.plays.length-1;k>=1&&!canUndo;k--)canUndo=!!(pSeatAt(D,PY.plays,k)&1);
+  $('p-hintb').disabled=!her;$('p-undo').disabled=!canUndo;
+  $('p-all').hidden=!st.done;$('p-all').textContent=PY.showAll?'Hide all hands':'Show all hands';
+  $('p-all').setAttribute('aria-expanded',PY.showAll);
+  $('p-lead').innerHTML=shown?`<b>Opening lead:</b> ${pCardTxt(cCode(d.lead))}. ${col(d.leadWhy)}`:'';
+  $('p-plantext').innerHTML=col(d.plan);
+  drawStatus();drawHint();drawReview();drawAllHands();drawList();
+  if(her)focusTurn(false);
+}
+function drawStatus(){$('p-stat').textContent=PY.status}
+function drawHint(){$('p-hint').innerHTML=PY.hint?`<p>${PY.hint}</p>`:''}
+function drawAllHands(){
+  const d=pDeal(),st=replay(deckOf(d),PY.plays),on=PY.showAll&&st.done;
+  $('p-hands').hidden=!on;if(!on)return;
+  const line=t=>t.split('.').map((x,s)=>`<span>${col(SYM[S[s]])} ${x?x.split('').map(ch=>ch==='T'?'10':ch).join(' '):'—'}</span>`).join(' ');
+  $('p-hands').innerHTML=[['North (dummy)',d.N],['West',d.W],['East',d.E],['South (you)',d.S]].map(([n,h])=>`<div><b>${n}</b>${line(h)}</div>`).join('');
+}
+function drawReview(){
+  const d=pDeal(),st=replay(deckOf(d),PY.plays),R=PY.review,el=$('p-review');
+  if(!st.done||!R){el.innerHTML='';return}
+  const need=needOf(d),res=st.ns-need,sc=score(+d.con[0],d.con[1],0,pVul(d),res);
+  const head=res>=0?`You made ${conHTML(d)}${res?` with ${res} overtrick${res>1?'s':''}`:''}.`:`You went down ${-res} in ${conHTML(d)}.`;
+  let h=`<div class="result"><p class="verdict ${res>=0?'ok':'bad'}">${head}</p><p>Your side took ${st.ns} tricks and needed ${need}. Score for your side: <b>${res>=0?'+':'−'}${sc.total}</b> (${pVul(d)?'vulnerable':'not vulnerable'}).</p></div>`;
+  if(R.pending)h+=`<p class="hint">Checking your play with the solver.</p>`;
+  else if(R.error)h+=`<p class="hint">The card-by-card check is not available right now.</p>`;
+  else{
+    h+=`<h3 class="sub">Card-by-card check</h3><p class="hint">This check looks at all four hands and assumes best play by both sides from each point. After West's lead, best play gives your side ${R.first} tricks.</p>`;
+    h+=R.rows.length?`<ul class="prev">${R.rows.map(x=>`<li><b>Trick ${x.trick}, ${x.seat===1?'from dummy':'from your hand'}:</b> you played the ${pCardTxt(x.c)}. Before this card your side could take ${x.before} tricks; after it, ${x.after}. ${x.keep.length>1?'Cards':'The card'} that kept ${x.before}: ${col(x.keep.map(cTxt).join(', '))}.</li>`).join('')}</ul>`
+      :`<p>Every card you played kept the best result for your side.</p>`;
+  }
+  h+=`<h3 class="sub">The right line</h3><p>${col(d.right)}</p><h3 class="sub">The tempting mistake</h3><p>${col(d.wrong)}</p>`;
+  h+=`<p class="small">The defenders see only their own cards and dummy. They guess the rest from the auction, the lead and the cards played, so they do not always find the best defense.</p>`;
+  el.innerHTML=h;
+}
+function drawList(){
+  const made=PLAYD.filter(d=>PY.rec[d.id]&&PY.rec[d.id].made).length;
+  $('p-sum').textContent=`You have made ${made} of ${PLAYD.length} deals.`;
+  $('p-list').innerHTML=PLAYD.map((d,i)=>{const r=PY.rec[d.id];
+    const s=!r?'Not played yet':r.made?`Made (best ${r.best} tricks)`:`Played, not made yet (best ${r.best} tricks)`;
+    return `<li><button class="pdeal" data-deal="${d.id}"${d.id===PY.id?' aria-current="true"':''}><span><b>${i+1}. ${col(d.name)}</b><span>${conHTML(d)} · ${s}</span></span>${r&&r.made?'<span class="good" aria-hidden="true">✓</span>':''}</button></li>`}).join('');
+}
+/* move focus to the first card she can play, unless she is busy elsewhere on the page */
+function focusTurn(force){
+  const a=document.activeElement;
+  if(!force&&a&&a!==document.body&&!$('p-table').contains(a))return;
+  if(st.view!=='play')return;
+  const b=$('p-table').querySelector('.phand.turn .pc:not([disabled])');
+  if(b)b.focus({preventScroll:true});
+}
+
+$('p-table').addEventListener('click',e=>{
+  const b=e.target.closest('button.pc');if(!b||b.disabled)return;
+  const d=pDeal(),st=replay(deckOf(d),PY.plays),c=+b.dataset.c;
+  if(st.done||!(st.toMove&1)||!legalOf(st).includes(c))return;
+  pPlay(c);
+  if(!$('p-table').contains(document.activeElement))$('p-table').focus({preventScroll:true});
+});
+$('p-hintb').addEventListener('click',pHint);
+$('p-undo').addEventListener('click',pUndo);
+$('p-again').addEventListener('click',()=>{if(PY.id)startDeal(PY.id,false)});
+$('p-next').addEventListener('click',()=>{const i=PLAYD.findIndex(d=>d.id===PY.id);startDeal(PLAYD[(i+1)%PLAYD.length].id,true)});
+$('p-all').addEventListener('click',()=>{PY.showAll=!PY.showAll;drawPlay()});
+$('p-list').addEventListener('click',e=>{const b=e.target.closest('[data-deal]');if(b)startDeal(b.dataset.deal,true)});
 
 /* ---------- start ---------- */
 function start(data){
